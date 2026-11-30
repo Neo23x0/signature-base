@@ -1,8 +1,8 @@
-
 rule MAL_APT_Operation_ShadowHammer_MalSetup {
    meta:
       description = "Detects a malicious file used by BARIUM group in Operation ShadowHammer"
       date = "2019-03-25"
+      modified = "2026-11-30"
       author = "Florian Roth (Nextron Systems)"
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
       score = 80
@@ -17,6 +17,8 @@ rule MAL_APT_Operation_ShadowHammer_MalSetup {
    strings:
       $x1 = "\\AsusShellCode\\Release" ascii
       $x2 = "\\AsusShellCode\\Debug"
+
+      $xc1 = { 73 3A 2F 2F ?? ?? ?? 61 73 75 73 ?? ?? ?? 68 6F 74 66 ?? ?? ?? 69 78 2E 63 ?? ?? ?? 6F 6D 2F 6C ?? ?? ?? 6F 67 6F 2E ?? ?? ?? 6A 70 67 }
    condition:
       uint16(0) == 0x5a4d and 1 of them
 }
