@@ -2434,20 +2434,19 @@ rule sig_238_nbtdump {
       description = "Disclosed hacktool set (old stuff) - file nbtdump.exe"
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
       author = "Florian Roth (Nextron Systems)"
-      date = "23.11.14"
+      date = "2014-11-23"
       score = 60
       hash = "cfe82aad5fc4d79cf3f551b9b12eaf9889ebafd8"
       id = "fe490f72-a07d-57c2-b9bb-d791fab10ec6"
    strings:
-      $s0 = "Creation of results file - \"%s\" failed." fullword ascii
-      $s1 = "c:\\>nbtdump remote-machine" fullword ascii
-      $s7 = "Cerberus NBTDUMP" fullword ascii
-      $s11 = "<CENTER><H1>Cerberus Internet Scanner</H1>" fullword ascii
-      $s18 = "<P><H3>Account Information</H3><PRE>" fullword wide
-      $s19 = "%s's password is %s</H3>" fullword wide
-      $s20 = "%s's password is blank</H3>" fullword wide
+      $s0 = "Creation of results file - \"%s\" failed." ascii fullword
+      $s1 = "c:\\>nbtdump remote-machine" ascii fullword
+      $s7 = "Cerberus NBTDUMP" ascii fullword
+      $s11 = "<CENTER><H1>Cerberus Internet Scanner</H1>" ascii fullword
+      $s19 = "%s's password is %s</H3>" wide fullword
    condition:
-      5 of them
+      uint16(0) == 0x5a4d
+      and 1 of them
 }
 
 rule sig_238_Glass2k {
@@ -2568,17 +2567,18 @@ rule ArtTray_zip_Folder_ArtTray {
       description = "Disclosed hacktool set (old stuff) - file ArtTray.exe"
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
       author = "Florian Roth (Nextron Systems)"
-      date = "23.11.14"
+      date = "2014-11-23"
+      modified = "2026-11-30"
       score = 60
       hash = "ee1edc8c4458c71573b5f555d32043cbc600a120"
       id = "d29909a4-8663-54c7-8f0e-68b15def869f"
    strings:
-      $s0 = "http://www.brigsoft.com" fullword wide
-      $s2 = "ArtTrayHookDll.dll" fullword ascii
-      $s3 = "ArtTray Version 1.0 " fullword wide
-      $s16 = "TRM_HOOKCALLBACK" fullword ascii
+      $s1 = "ArtTrayHookDll.dll" ascii fullword
+      $s2 = "ArtTray Version 1.0 " wide fullword
+      $s3 = "TRM_HOOKCALLBACK" ascii fullword
    condition:
-      all of them
+      uint16(0) == 0x5a4d
+      and 1 of them
 }
 
 rule sig_238_findoor {
