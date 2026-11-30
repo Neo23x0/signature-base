@@ -46,7 +46,7 @@ rule PUA_VULN_Driver_Cpuid_Cpuzsys_Cpuidservice_0E85 {
 		hash = "e0b5a5f8333fc1213791af5c5814d7a99615b3951361ca75f8aa5022c9cfbc2b"
 		hash = "ff987c30ce822d99f3b4b4e23c61b88955f52406a95e6331570a2a13cbebc498"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "caf170d7-172f-56eb-beae-0c40e7ac78fa"
 	strings:
@@ -134,7 +134,7 @@ rule PUA_VULN_Driver_Zemanaltd_Zam_D7E0 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "d7e091e0d478c34232e8479b950c5513077b3a69309885cee4c61063e5f74ac0"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "62c2caf4-0f8e-5873-bc77-ea5a6b390e29"
 	strings:
@@ -218,7 +218,7 @@ rule PUA_VULN_Driver_Getactechnologycorporation_Mtcbsvsys_Getacsystemserviceprov
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "0abca92512fc98fe6c2e7d0a33935686fc3acbd0a4c68b51f4a70ece828c0664"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "c321b01f-a328-5fba-81d9-fa55af63ce5c"
 	strings:
@@ -299,7 +299,7 @@ rule PUA_VULN_Driver_Windowsrwinddkprovider_Lgdatacatchersys_Gameacc_07FB {
 		hash = "45b07a2f387e047a6bb0e59b7f22fb56182d57b50e84e386a38c2dbb7e773837"
 		hash = "516159871730b18c2bddedb1a9da110577112d4835606ee79bb80e7a58784a13"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "4d2f4d82-aa28-5be1-8e0a-9db164a4bb50"
 	strings:
@@ -323,7 +323,7 @@ rule PUA_VULN_Driver_Innotekgmbh_Vboxguest_Virtualboxguestadditions_D53F {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "d53f9111a5e6c94b37e3f39c5860897405cb250dd11aa91c3814a98b1759c055"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "f3412abe-99c6-5ced-823c-1c681f446bab"
 	strings:
@@ -348,7 +348,7 @@ rule PUA_VULN_Driver_Eldoscorporation_Elrawdsksys_Rawdisk_4744 {
 		hash = "4744df6ac02ff0a3f9ad0bf47b15854bbebb73c936dd02f7c79293a2828406f6"
 		hash = "5a826b4fa10891cf63aae832fc645ce680a483b915c608ca26cedbb173b1b80a"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "13de286c-92f2-5677-86ee-99c70a338c8e"
 	strings:
@@ -372,7 +372,7 @@ rule PUA_VULN_Driver_Gigabytetechnologycoltd_Gdrvsys_Gigabytesoftwaredriver_81AA
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "81aafae4c4158d0b9a6431aff0410745a0f6a43fb20a9ab316ffeb8c2e2ccac0"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "03cc80bd-699d-5c23-9acc-a523fa3110f3"
 	strings:
@@ -396,7 +396,7 @@ rule PUA_VULN_Driver_Advancedmicrodevices_Amdryzenmasterdriversys_Amdryzenmaster
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "f6cd7353cb6e86e98d387473ed6340f9b44241867508e209e944f548b9db1d5f"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "40d54ac5-209a-5f0e-b799-f492b7fcc973"
 	strings:
@@ -420,7 +420,7 @@ rule PUA_VULN_Driver_Avgtechnologiesczsro_Aswarpotsys_Avginternetsecuritysystem_
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "2594b3ef3675ca3a7b465b8ed4962e3251364bab13b12af00ebba7fa2211abb2"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "3d265316-2b94-581a-b44a-fe015d316eff"
 	strings:
@@ -521,7 +521,7 @@ rule PUA_VULN_Driver_Innotekgmbh_Vboxguest_Virtualboxguestadditions_9833 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "983310cdce8397c016bfcfcc9c3a8abbb5c928b235bc3c3ae3a3cc10ef24dfbd"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "b569d61f-4b07-50f7-8e3f-a63631a060a0"
 	strings:
@@ -624,7 +624,7 @@ rule PUA_VULN_Driver_Realixtm_Hwinfoisys_Hwinfoiakerneldriver_33C6 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "33c6c622464f80a8d8017a03ff3aa196840da8bb03bfb5212b51612b5cf953dc"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "04f7cd8f-1716-5b97-861c-0c8601774332"
 	strings:
@@ -648,7 +648,7 @@ rule PUA_VULN_Driver_Advancedmicrodevicesinc_Pdfwkrnlsys_Usbcpowerdeliveryfirmwa
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "6945077a6846af3e4e2f6a2f533702f57e993c5b156b6965a552d6a5d63b7402"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "84e31b9f-a36a-51c8-8f71-59748c8e9765"
 	strings:
@@ -697,7 +697,7 @@ rule PUA_VULN_Driver_Avastsoftware_Ngiodriversys_Avastng_42B3 {
 		hash = "42b31b850894bf917372ff50fbe1aff3990331e8bd03840d75e29dcc1026c180"
 		hash = "c0c52425dd90f36d110952c665e5b644bb1092f952942c07bb4da998c9ce6e5b"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "613560d6-26ea-5a38-8d88-95988af8371f"
 	strings:
@@ -721,7 +721,7 @@ rule PUA_VULN_Driver_Avgtechnologiesczsro_Aswarpot_Avginternetsecuritysystem_5BD
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "5bd41a29cbba0d24e639f49d1f201b9bd119b11f5e3b8a5fefa3a5c6f1e7692c"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "0cf3d047-c497-5957-b0d3-717220393501"
 	strings:
@@ -745,7 +745,7 @@ rule PUA_VULN_Driver_Innotekgmbh_Vboxusbsys_Virtualboxusbdriver_C509 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "c509935f3812ad9b363754216561e0a529fc2d5b8e86bfa7302b8d149b7d04aa"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "85270071-0faf-5672-9c20-1f8244bf18eb"
 	strings:
@@ -769,7 +769,7 @@ rule PUA_VULN_Driver_Netfiltersys_F171 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "f1718a005232d1261894b798a60c73d971416359b70d0e545d7e7a40ed742b71"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "7572033b-bb49-531f-a14a-decf9a50aab3"
 	strings:
@@ -843,7 +843,7 @@ rule PUA_VULN_Driver_Nvidiacorp_Nvoclocksys_Nvidiasystemutilitydriver_16AE {
 		hash = "16ae28284c09839900b99c0bdf6ce4ffcd7fe666cfd5cfb0d54a3ad9bea9aa9c"
 		hash = "d54ac69c438ba77cde88c6efd6a423491996d4e8a235666644b1db954eb1da9c"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "0c0b8367-fb93-5f0c-8fac-28bd19c20166"
 	strings:
@@ -867,7 +867,7 @@ rule PUA_VULN_Driver_Computerz_Computerzsys_Computerzsystemdriver_61F3 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "61f3b1c026d203ce94fab514e3d15090222c0eedc2a768cc2d073ec658671874"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "ca51c99d-79fe-57b3-9832-adfb2d1d59d4"
 	strings:
@@ -935,7 +935,7 @@ rule PUA_VULN_Driver_Windowsrwinddkprovider_Cpuzsys_Windowsrwinddkdriver_1F4D {
 		hash = "c673f2eed5d0eed307a67119d20a91c8818a53a3cb616e2984876b07e5c62547"
 		hash = "c7f64b27cd3be5af1c8454680529ea493dfbb09e634eec7e316445ad73499ae0"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "145b846a-8721-5a56-aa76-6d7d5dd16562"
 	strings:
@@ -959,7 +959,7 @@ rule PUA_VULN_Driver_Mitactechnologycorporation_Vdbsvsys_Mitacsystemserviceprovi
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "91afa3de4b70ee26a4be68587d58b154c7b32b50b504ff0dc0babc4eb56578f4"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "513c1b59-e721-5bbf-979a-31c25c4d566e"
 	strings:
@@ -987,7 +987,7 @@ rule PUA_VULN_Driver_Novellinc_Novellxtier_00B3 {
 		hash = "94c226a530dd3cd8d911901f702f3dab8200d1d4fdc73fcb269f7001f4e66915"
 		hash = "c08581e3e444849729c5b956d0d6030080553d0bc6e5ae7e9a348d45617b9746"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "638c6150-1380-57d7-b2a2-acfd4302e2b5"
 	strings:
@@ -1037,7 +1037,7 @@ rule PUA_VULN_Driver_Openlibsysorg_Winringsys_Winring_11BD {
 		hash = "11bd2c9f9e2397c9a16e0990e4ed2cf0679498fe0fd418a3dfdac60b5c160ee5"
 		hash = "a7b000abbcc344444a9b00cfade7aa22ab92ce0cadec196c30eb1851ae4fa062"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "370f3fc6-6199-5c19-a0b5-8c02fb89f30a"
 	strings:
@@ -1061,7 +1061,7 @@ rule PUA_VULN_Driver_Windowswinowsdriverkitsprovider_Hwrwdrvsys_Hardwarereadwrit
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "21ccdd306b5183c00ecfd0475b3152e7d94b921e858e59b68a03e925d1715f21"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "fa8e9fd9-7d07-5e05-a8d0-3769b9dd9157"
 	strings:
@@ -1085,7 +1085,7 @@ rule PUA_VULN_Driver_Avastsoftware_Aswarpot_Avastantivirus_AD8F {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "ad8ffccfde782bc287241152cf24245a8bf21c2530d81c57e17631b3c4adb833"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "25dc4405-52ae-51f9-9afd-49f2a9fcaa08"
 	strings:
@@ -1109,7 +1109,7 @@ rule PUA_VULN_Driver_Msi_Ntiolibsys_Ntiolib_3124 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "3124b0411b8077605db2a9b7909d8240e0d554496600e2706e531c93c931e1b5"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "25893130-a0b5-5c5c-b7d2-e22bf8eec311"
 	strings:
@@ -1133,7 +1133,7 @@ rule PUA_VULN_Driver_Windowsrwinddkprovider_Dcprotectsys_Dcprotectrwinxdriver_FF
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "ff55c1f308a5694eb66a3e9ba326266c826c5341c44958831a7a59a23ed5ecc8"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "4b402b27-36ca-5e2c-bb00-64ab93b8720f"
 	strings:
@@ -1181,7 +1181,7 @@ rule PUA_VULN_Driver_Realtek_Rtkiosys_Realtekiodriver_DB71 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "db711ec3f4c96b60e4ed674d60c20ff7212d80e34b7aa171ad626eaa8399e8c7"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "85b1e297-b9f8-5147-93e3-a084ec658782"
 	strings:
@@ -1205,7 +1205,7 @@ rule PUA_VULN_Driver_Iobit_Monitorsys_Advancedsystemcare_E4A7 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "e4a7da2cf59a4a21fc42b611df1d59cae75051925a7ddf42bf216cc1a026eadb"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "65b75be5-98a2-56ca-bb4a-cfd0c6871c0e"
 	strings:
@@ -1264,7 +1264,7 @@ rule PUA_VULN_Driver_Phoenixtechnologiesltd_Phlashnt_Winphlash_65DB {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "65db1b259e305a52042e07e111f4fa4af16542c8bacd33655f753ef642228890"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "7c0b1c20-b3ef-56e9-b2e2-e2542c7a85e3"
 	strings:
@@ -1288,7 +1288,7 @@ rule PUA_VULN_Driver_Arthurliberman_Alsysiosys_Alsysio_7196 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "7196187fb1ef8d108b380d37b2af8efdeb3ca1f6eefd37b5dc114c609147216d"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "3b631d10-d727-53f8-8f56-87695e305198"
 	strings:
@@ -1360,7 +1360,7 @@ rule PUA_VULN_Driver_Anticheatexpertcom_Acebase_Anticheatexpert_7326 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "7326aefff9ea3a32286b423a62baebe33b73251348666c1ee569afe62dd60e11"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "5a93b810-f40c-56eb-a3da-8075fb9b15a9"
 	strings:
@@ -1383,7 +1383,7 @@ rule PUA_VULN_Driver_Gigabytetechnologycoltd_Gdrvsys_Gigabytesoftwaredriver_133E
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "133e542842656197c5d22429bd56d57aa33c9522897fdf29853a6d321033c743"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "f1f06952-1500-57af-8486-eb127a90b110"
 	strings:
@@ -1408,7 +1408,7 @@ rule PUA_VULN_Driver_Avastsoftware_Ngiodriversys_Avastng_1072 {
 		hash = "1072beb3ff6b191b3df1a339e3a8c87a8dc5eae727f2b993ea51b448e837636a"
 		hash = "e8eb1c821dbf56bde05c0c49f6d560021628df89c29192058ce68907e7048994"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "8604d594-f5ab-5015-907a-4424cd2e62b8"
 	strings:
@@ -1483,7 +1483,7 @@ rule PUA_VULN_Driver_Cpuid_Cpuzsys_Cpuidservice_0D37 {
 		hash = "e51ec2876af3c9c3f1563987a9a35a10f091ea25ede16b1a34ba2648c53e9dfc"
 		hash = "e58bbf3251906ff722aa63415bf169618e78be85cb92c8263d3715c260491e90"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "46f31bf7-9e9f-5fe2-95cc-1b0be823c41b"
 	strings:
@@ -1507,7 +1507,7 @@ rule PUA_VULN_Driver_Proxydrvsys_Nn_C0E7 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "c0e74f565237c32989cb81234f4b5ad85f9dd731c112847c0a143d771021cb99"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "e50ded09-0134-5c76-85e5-9fed8302e1e8"
 	strings:
@@ -1557,7 +1557,7 @@ rule PUA_VULN_Driver_Netfiltersys_26D6 {
 		hash = "2fa78c2988f9580b0c18822b117d065fb419f9c476f4cfa43925ba6cd2dffac3"
 		hash = "6a234a2b8eb3844f7b5831ee048f88e8a76e9d38e753cc82f61b234c79fe1660"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "906cd223-3c34-5e3b-8a04-97b87e9e1752"
 	strings:
@@ -1607,7 +1607,7 @@ rule PUA_VULN_Driver_Trendmicroinc_Tmelsys_Trendmicroearlylaunchantimalwaredrive
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "dd628061d6e53f3f0b44f409ad914b3494c5d7b5ff6ff0e8fc3161aacec93e96"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "31dc7b9b-b8bd-5af5-be43-ad3bfdc2a5b3"
 	strings:
@@ -1631,7 +1631,7 @@ rule PUA_VULN_Driver_Intelcorp_Stdcdrvwssys_Selftestdatacollectordriverforwindow
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "70afdc0e11db840d5367afe53c35d9642c1cf616c7832ab283781d085988e505"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "8915229e-1b50-5c66-b20c-7221e3645c17"
 	strings:
@@ -1655,7 +1655,7 @@ rule PUA_VULN_Driver_Realteksemiconductorcorp_Rtportsys_Realtekportio_FF32 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "ff322cd0cc30976f9dbdb7a3681529aeab0de7b7f5c5763362b02c15da9657a1"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "4f6b5de0-26e8-50f8-b4a1-948b6acebb62"
 	strings:
@@ -1679,7 +1679,7 @@ rule PUA_VULN_Driver_Realtek_Rtkiosys_Realtekiodriver_A6F7 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "a6f7897cd08fe9de5e902bb204ff87215584a008f458357d019a50d6139ca4af"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "f8f7041b-7141-5f0e-9bec-aaf2b54e5c94"
 	strings:
@@ -1704,7 +1704,7 @@ rule PUA_VULN_Driver_Novellinc_Novellxtier_834A {
 		hash = "834a3d755b5ae798561f8e5fbb18cf28dfcae7a111dc6a03967888e9d10f6d78"
 		hash = "e89cb7217ec1568b43ad9ca35bf059b17c3e26f093e373ab6ebdeee24272db21"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "e37497ee-2ee8-5517-8cbe-8aa218770816"
 	strings:
@@ -1752,7 +1752,7 @@ rule PUA_VULN_Driver_Elaboratebytesag_Elbycdio_Cdrtools_F42E {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "f42eb29f5b2bcb2a70d796fd71fd1b259d5380b216ee672cf46dcdd4604b87ad"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "8368db29-0a16-5a24-9053-ec5b079c1afc"
 	strings:
@@ -1776,7 +1776,7 @@ rule PUA_VULN_Driver_Msi_Ntiolibsys_Ntiolib_CF4B {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "cf4b5fa853ce809f1924df3a3ae3c4e191878c4ea5248d8785dc7e51807a512b"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "61555f9e-6caf-5c8c-b4ee-01046e04f744"
 	strings:
@@ -1801,7 +1801,7 @@ rule PUA_VULN_Driver_Computerzsys_Ludashisystemdriver_3867 {
 		hash = "386745d23a841e1c768b5bdf052e0c79bb47245f9713ee64e2a63f330697f0c8"
 		hash = "5aee1bae73d056960b3a2d2e24ea07c44358dc7bc3f8ac58cc015cccc8f8d89c"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "759c6fa4-abce-5dfc-924c-9fbe2ab5d6ff"
 	strings:
@@ -1825,7 +1825,7 @@ rule PUA_VULN_Driver_Trendmicroinc_Tmcommsys_Trendmicroeyes_D783 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "d783ace822f8fe4e25d5387e5dd249cb72e62f62079023216dc436f1853a150f"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "12d08eab-49f0-5d40-bd2d-1a4834deaef1"
 	strings:
@@ -1849,7 +1849,7 @@ rule PUA_VULN_Driver_Avastsoftware_Aswarpot_Avastantivirus_4B52 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "4b5229b3250c8c08b98cb710d6c056144271de099a57ae09f5d2097fc41bd4f1"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "06a605d6-893e-5ee7-a3d7-bfb128363b81"
 	strings:
@@ -1873,7 +1873,7 @@ rule PUA_VULN_Driver_Insydesoftwarecorp_Segwindrvxsys_Segwindowsdriverx_38D6 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "38d6d90d543bf6037023c1b1b14212b4fa07731cbbb44bdb17e8faffc12b22e8"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "8ac8f353-494f-5940-a0f2-3f4ee61655e6"
 	strings:
@@ -1899,7 +1899,7 @@ rule PUA_VULN_Driver_Biostargroup_Iodriver_Biostariodriverfle_42E1 {
 		hash = "55fee54c0d0d873724864dc0b2a10b38b7f40300ee9cae4d9baaf8a202c4049a"
 		hash = "f929bead59e9424ab90427b379dcdd63fbfe0c4fb5e1792e3a1685541cd5ec65"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "eb5f5339-f11a-5502-8feb-4bfbd4698a31"
 	strings:
@@ -1923,7 +1923,7 @@ rule PUA_VULN_Driver_Elaboratebytes_Elbycdio_Cdrtools_07AF {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "07af8c5659ad293214364789df270c0e6d03d90f4f4495da76abc2d534c64d88"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "3e0bd3b4-4a9f-5d06-ae16-f0c3acf8643a"
 	strings:
@@ -1947,7 +1947,7 @@ rule PUA_VULN_Driver_Mitactechnologycorporation_Mtcbsvsys_Mitacsystemserviceprov
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "c9cf1d627078f63a36bbde364cd0d5f2be1714124d186c06db5bcdf549a109f8"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "36fcbeca-f19e-54b8-9687-121bd9809e9d"
 	strings:
@@ -1971,7 +1971,7 @@ rule PUA_VULN_Driver_Realixtm_Hwinfosys_Hwinfokerneldriver_7125 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "7125c9831a52d89d3d59fb28043b67fbe0068d69732da006fabb95550d1fa730"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "0a115fe0-135b-5087-97ef-c5631b50d13f"
 	strings:
@@ -1995,7 +1995,7 @@ rule PUA_VULN_Driver_Intelcorporation_Iqvwsys_Intelriqvwsys_5F65 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "5f6547e9823f94c5b94af1fb69a967c4902f72b6e0c783804835e6ce27f887b0"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "7b5d5036-d7ec-5722-a18c-9ccaeea8088e"
 	strings:
@@ -2019,7 +2019,7 @@ rule PUA_VULN_Driver_Tgsoftsas_Viragtsys_Viritagentsystem_58A7 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "58a74dceb2022cd8a358b92acd1b48a5e01c524c3b0195d7033e4bd55eff4495"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "5ea684cc-982c-5056-9e80-26fe74cb3a64"
 	strings:
@@ -2043,7 +2043,7 @@ rule PUA_VULN_Driver_Panyazilimbilisimteknolojileriticltdsti_Panmonfltxsys_Panca
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "06508aacb4ed0a1398a2b0da5fa2dbf7da435b56da76fd83c759a50a51c75caf"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "bc354ed5-befe-5421-9dbe-a5faef0cfa4a"
 	strings:
@@ -2091,7 +2091,7 @@ rule PUA_VULN_Driver_Avastsoftware_Aswarpotsys_Avastantivirus_0F17 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "0f17e5cfc5bdd74aff91bfb1a836071345ba2b5d1b47b0d5bf8e7e0d4d5e2dbf"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "a54ff7bf-30a8-5cfc-aaca-a172bee2062b"
 	strings:
@@ -2162,7 +2162,7 @@ rule PUA_VULN_Driver_Elaboratebytesag_Elbycdio_Cdrtools_AF16 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "af16c36480d806adca881e4073dcd41acb20c35ed0b1a8f9bd4331de655036e1"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "7863f53e-e2eb-5302-8a28-91966f3d8482"
 	strings:
@@ -2239,7 +2239,7 @@ rule PUA_VULN_Driver_Ncrcorporation_Radhwmgrsys_Ncrcorporationhardwaremanagerdri
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "7c8ad57b3a224fdc2aac9dd2d7c3624f1fcd3542d4db804de25a90155657e2cc"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "4d44aa9c-4f6d-5d70-886d-43a602c1d6d0"
 	strings:
@@ -2264,7 +2264,7 @@ rule PUA_VULN_Driver_Avaluetechnologyinc_Avalueio_Avalueio_A5A4 {
 		hash = "a5a4a3c3d3d5a79f3ed703fc56d45011c21f9913001fcbcc43a3f7572cff44ec"
 		hash = "defde359045213ae6ae278e2a92c5b4a46a74119902364c7957a38138e9c9bbd"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "e0e5d6b9-6e7e-5955-b7f0-a4c331fb19fc"
 	strings:
@@ -2341,7 +2341,7 @@ rule PUA_VULN_Driver_Almicosoftware_Sfdrvxsys_Speedfan_X_965D {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "965d4f981b54669a96c5ab02d09bf0a9850d13862425b8981f1a9271350f28bb"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "74533a7c-1b5b-5840-843c-455fc73c4e19"
 	strings:
@@ -2392,7 +2392,7 @@ rule PUA_VULN_Driver_Panyazilimbilisimteknolojileriticltdsti_Panioxsys_Paniolibr
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "6b830ea0db6546a044c9900d3f335e7820c2a80e147b0751641899d1a5aa8f74"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "c5eec4c9-0210-5e0e-b819-96a6943f270d"
 	strings:
@@ -2416,7 +2416,7 @@ rule PUA_VULN_Driver_Elaboratebytesag_Elbycdio_Cdrtools_82FB {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "82fbcb371d53b8a76a25fbbafaae31147c0d1f6b9f26b3ea45262c2267386989"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "db7c877e-4b76-5b66-8a4f-a33cb7c76d5a"
 	strings:
@@ -2440,7 +2440,7 @@ rule PUA_VULN_Driver_Entechtaiwan_Seasys_Softenginex_6CB5 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "6cb51ae871fbd5d07c5aad6ff8eea43d34063089528603ca9ceb8b4f52f68ddc"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "c6298a6f-761c-5e78-b97c-9713b29b0e00"
 	strings:
@@ -2464,7 +2464,7 @@ rule PUA_VULN_Driver_Avgtechnologiesczsro_Aswarpot_Avginternetsecuritysystem_0B5
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "0b542e47248611a1895018ec4f4033ea53464f259c74eb014d018b19ad818917"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "87caf882-a59a-55ca-89ce-a2c2115a1e50"
 	strings:
@@ -2514,7 +2514,7 @@ rule PUA_VULN_Driver_Avastsoftware_Aswarpotsys_Avastantivirus_1273 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "1273b74c3c1553eaa92e844fbd51f716356cc19cf77c2c780d4899ec7738fbd1"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "323e0a63-c74c-5d9c-b3af-c64d2bceb724"
 	strings:
@@ -2539,7 +2539,7 @@ rule PUA_VULN_Driver_Trendmicroinc_Tmcommsys_Trendmicroeyes_3854 {
 		hash = "385485e643aa611e97ceae6590c6a8c47155886123dbb9de1e704d0d1624d039"
 		hash = "b773511fdb2e370dec042530910a905472fcc2558eb108b246fd3200171b04d3"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "2c945052-bb7b-52be-9c11-18eedac5a28e"
 	strings:
@@ -2565,7 +2565,7 @@ rule PUA_VULN_Driver_Advancedmicrodevices_Aoddriversys_Amdoverdriveservicedriver
 		hash = "5a0b10a9e662a0b0eeb951ffd2a82cc71d30939a78daebd26b3f58bb24351ac9"
 		hash = "7a1105548bfc4b0a1b7b891cde0356d39b6633975cbcd0f2e2d8e31b3646d2ca"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "64eea295-1181-5364-a30a-3ee0e329a04d"
 	strings:
@@ -2589,7 +2589,7 @@ rule PUA_VULN_Driver_Windowsrcodenamelonghornddkprovider_Cpuzsys_Windowsrcodenam
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "eaa5dae373553024d7294105e4e07d996f3a8bd47c770cdf8df79bf57619a8cd"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "d7e481c0-695e-5536-8b06-b66d0f711f86"
 	strings:
@@ -2613,7 +2613,7 @@ rule PUA_VULN_Driver_Zemanaltd_Zam_8FE9 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "8fe9828bea83adc8b1429394db7a556a17f79846ad0bfb7f242084a5c96edf2a"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "45ac5fe9-25e2-5ee9-a410-95d19ec75e33"
 	strings:
@@ -2665,7 +2665,7 @@ rule PUA_VULN_Driver_Msi_Ntiolibsys_Ntiolib_3D9E {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "3d9e83b189fcf5c3541c62d1f54a0da0a4e5b62c3243d2989afc46644056c8e3"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "023a5c66-aae0-5583-95aa-0a62f3f27352"
 	strings:
@@ -2689,7 +2689,7 @@ rule PUA_VULN_Driver_Logitech_Lgcoretempsys_Lgcoretemp_E0CB {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "e0cb07a0624ddfacaa882af49e3783ae02c9fbd0ab232541a05a95b4a8abd8ef"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "148a795b-926c-50eb-8da4-bbf8d1ceb3bb"
 	strings:
@@ -2713,7 +2713,7 @@ rule PUA_VULN_Driver_Intelcorporation_Stdcdrvsys_Selftestdatacollector_3702 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "37022838c4327e2a5805e8479330d8ff6f8cd3495079905e867811906c98ea20"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "e9509179-09c1-58e7-a08c-ceffd1c6c05c"
 	strings:
@@ -2738,7 +2738,7 @@ rule PUA_VULN_Driver_Msi_Ntiolibsys_Ntiolib_2BBE {
 		hash = "2bbe65cbec3bb069e92233924f7ee1f95ffa16173fceb932c34f68d862781250"
 		hash = "e68d453d333854787f8470c8baef3e0d082f26df5aa19c0493898bcf3401e39a"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "fbe65027-5e7a-5944-bd8a-c0673cd165a1"
 	strings:
@@ -2763,7 +2763,7 @@ rule PUA_VULN_Driver_Gigabytetechnologycoltd_Gdrvsys_Gigabytesoftwaredriver_092D
 		hash = "092d04284fdeb6762e65e6ac5b813920d6c69a5e99d110769c5c1a78e11c5ba0"
 		hash = "0ce40a2cdd3f45c7632b858e8089ddfdd12d9acb286f2015a4b1b0c0346a572c"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "89160c3c-ff81-5425-a205-09be7fd5a412"
 	strings:
@@ -2787,7 +2787,7 @@ rule PUA_VULN_Driver_Windowsrddkprovider_Rtportsys_Windowsrddkprovider_3C0A {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "3c0a36990f7eef89b2d5f454b6452b6df1304609903f31f475502e4050241dd8"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "41080479-633a-5f9b-88c9-fba696c3205a"
 	strings:
@@ -2811,7 +2811,7 @@ rule PUA_VULN_Driver_Avastsoftware_Ngiodriversys_Avastng_5FAE {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "5fae7e491b0d919f0b551e15e0942ac7772f2889722684aea32cff369e975879"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "f80d2c53-58e9-5e76-94fc-9a86ea80cfc9"
 	strings:
@@ -2835,7 +2835,7 @@ rule PUA_VULN_Driver_Innotekgmbh_Vboxusbmonsys_Virtualboxusbmonitordriver_3D05 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "3d055be2671e136c937f361cef905e295ddb6983526341f1d5f80a16b7655b40"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "b765649a-a926-50cd-9772-86ed7538dd2e"
 	strings:
@@ -2859,7 +2859,7 @@ rule PUA_VULN_Driver_Avastsoftware_Ngiodriversys_Avastng_1A45 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "1a450ae0c9258ab0ae64f126f876b5feed63498db729ec61d06ed280e6c46f67"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "a9aae6dc-3328-5541-a437-509b5ac81261"
 	strings:
@@ -2884,7 +2884,7 @@ rule PUA_VULN_Driver_Trendmicroinc_Tmcommsys_Trendmicroeyes_62F5 {
 		hash = "62f5e13b2edc00128716cb93e6a9eddffea67ce83d2bb426f18f5be08ead89e0"
 		hash = "ee3ff12943ced401e2b6df9e66e8a0be8e449fa9326cab241f471b2d8ffefdd7"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "e66960f5-d39e-5b0b-b573-77ffeb276925"
 	strings:
@@ -2909,7 +2909,7 @@ rule PUA_VULN_Driver_Yyinc_Dianhu_80CB {
 		hash = "80cbba9f404df3e642f22c476664d63d7c229d45d34f5cd0e19c65eb41becec3"
 		hash = "bb50818a07b0eb1bd317467139b7eb4bad6cd89053fecdabfeae111689825955"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "166a402d-9679-54b8-9703-3e3b2b001236"
 	strings:
@@ -2957,7 +2957,7 @@ rule PUA_VULN_Driver_Avastsoftware_Aswarpotsys_Avastantivirus_A5A5 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "a5a50449e2cc4d0dbc80496f757935ae38bf8a1bebdd6555a3495d8c219df2ad"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "b68851b2-66b6-5b8a-9aaa-918a34934a92"
 	strings:
@@ -2981,7 +2981,7 @@ rule PUA_VULN_Driver_Windowsrwinddkprovider_Wnbiossys_Windowsrwinddkdriver_530D 
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "530d9223ec7e4123532a403abef96dfd1af5291eb49497392ff5d14d18fccfbb"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "98c36c7b-603b-5fe4-8774-7ea9ecf84ef9"
 	strings:
@@ -3005,7 +3005,7 @@ rule PUA_VULN_Driver_Elaboratebytes_Elbycdio_Cdrtools_98EC {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "98ec7cc994d26699f5d26103a0aeb361128cff3c2c4d624fc99126540e23e97e"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "67443d8d-b463-51f0-96fa-8ed06833286f"
 	strings:
@@ -3029,7 +3029,7 @@ rule PUA_VULN_Driver_Msi_Ntiolibsys_Ntiolib_591B {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "591bd5e92dfa0117b3daa29750e73e2db25baa717c31217539d30ffb1f7f3a52"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "b4f581f6-66e5-5b85-9b2d-b1532dd2defe"
 	strings:
@@ -3077,7 +3077,7 @@ rule PUA_VULN_Driver_Insydesoftwarecorp_Segwindrvxsys_Segwindowsdriverx_6532 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "65329dad28e92f4bcc64de15c552b6ef424494028b18875b7dba840053bc0cdd"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "b9a6e1e6-1bc5-587f-a31f-8dc55568ad9e"
 	strings:
@@ -3101,7 +3101,7 @@ rule PUA_VULN_Driver_Advancedmicrodevices_Amdryzenmasterdriversys_Amdryzenmaster
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "909de5f21837ea2b13fdc4e5763589e6bdedb903f7c04e1d0b08776639774880"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "8dcbf930-ae97-5389-9b68-793dc82b042b"
 	strings:
@@ -3179,7 +3179,7 @@ rule PUA_VULN_Driver_Avgtechnologiesczsro_Aswarpot_Avginternetsecuritysystem_0CD
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "0cd4ca335155062182608cad9ef5c8351a715bce92049719dd09c76422cd7b0c"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "6ee8fb67-896d-534f-9602-a0f46a43e5cd"
 	strings:
@@ -3203,7 +3203,7 @@ rule PUA_VULN_Driver_Trendmicroinc_Tmcommsys_Trendmicroaegis_3FA6 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "3fa6379951f08ed3cb87eeba9cf0c5f5e1d0317dcfcf003b810df9d795eeb73e"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "25f27f08-3aab-5b8f-bf59-37a40de4fb44"
 	strings:
@@ -3227,7 +3227,7 @@ rule PUA_VULN_Driver_Trendmicroinc_Tmcommsys_Trendmicroeyes_3E1D {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "3e1d47a497babbfd1c83905777b517ec87c65742bee7eb57a2273eca825d2272"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "d8d61d0b-d859-5e7e-9ef6-b232ab499560"
 	strings:
@@ -3251,7 +3251,7 @@ rule PUA_VULN_Driver_Avgtechnologiesczsro_Aswarpotsys_Avginternetsecuritysystem_
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "6fb5bc9c51f6872de116c7db8a2134461743908efc306373f6de59a0646c4f5d"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "a9926e8c-f504-5926-8be0-e4e9ccf3b971"
 	strings:
@@ -3278,7 +3278,7 @@ rule PUA_VULN_Driver_Novellinc_Novellxtier_3B71 {
 		hash = "87e094214feb56a482cd8ae7ee7c7882b5a8dccce7947fdaa04a660fa19f41e5"
 		hash = "d04c72fd31e7d36b101ad30e119e14f6df9cbc7a761526da9b77f9e0b9888bc4"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "da77918c-29d1-57f2-bf66-63f2759dc350"
 	strings:
@@ -3301,7 +3301,7 @@ rule PUA_VULN_Driver_Almicosoftware_Sfdrvxsys_Speedfan_X_0BD1 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "0bd1523a68900b80ed1bccb967643525cca55d4ff4622d0128913690e6bb619e"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "6710f3a1-8cec-57be-a854-f848e693290a"
 	strings:
@@ -3325,7 +3325,7 @@ rule PUA_VULN_Driver_Almicosoftware_Sfdrvxsys_Speedfan_X_1E94 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "1e94d4e6d903e98f60c240dc841dcace5f9e8bbb0802e6648a49ab80c23318cb"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "a869389f-4b07-5f15-8157-f8880a8c4bbf"
 	strings:
@@ -3349,7 +3349,7 @@ rule PUA_VULN_Driver_Hpdevelopmentcompany_Etdsuppsys_Hpetdidriverdll_F744 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "f744abb99c97d98e4cd08072a897107829d6d8481aee96c22443f626d00f4145"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "cfc5dca9-7ccc-590e-a79e-07f13cbbb080"
 	strings:
@@ -3403,7 +3403,7 @@ rule PUA_VULN_Driver_Realtek_Rtkiosys_Realtekiodriver_4ED2 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "4ed2d2c1b00e87b926fb58b4ea43d2db35e5912975f4400aa7bd9f8c239d08b7"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "a9729999-5b31-5b09-bdd1-9d47e4227ab5"
 	strings:
@@ -3429,7 +3429,7 @@ rule PUA_VULN_Driver_Netfiltersys_1265 {
 		hash = "1cd75de5f54b799b60789696587b56a4a793cf60775b81f236f0e65189d863af"
 		hash = "7ff8fe4c220cf6416984b70a7e272006a018e5662da3cedc2a88efeb6411b4a4"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "fde7c85f-96f3-536f-b0b5-0d12424c16a3"
 	strings:
@@ -3453,7 +3453,7 @@ rule PUA_VULN_Driver_Intelcorporation_Iqvwsys_Intelriqvwsys_1F81 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "1f8168036d636aad1680dd0f577ef9532dbb2dad3591d63e752b0ba3ee6fd501"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "9610cbd7-8521-54ea-a4db-c6d26048fb4b"
 	strings:
@@ -3477,7 +3477,7 @@ rule PUA_VULN_Driver_Iobit_Iobitunlockersys_Iobitunlocker_C79A {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "c79a2bb050af6436b10b58ef04dbc7082df1513cec5934432004eb56fba05e66"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "f81ad3f3-755f-546b-8246-2ee9dd885813"
 	strings:
@@ -3501,7 +3501,7 @@ rule PUA_VULN_Driver_Elaboratebytesag_Elbycdio_Cdrtools_16B5 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "16b591cf5dc1e7282fdb25e45497fe3efc8095cbe31c05f6d97c5221a9a547e1"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "82c31b8b-46ae-5202-9ea5-d243063f8522"
 	strings:
@@ -3577,7 +3577,7 @@ rule PUA_VULN_Driver_Tgsoftsas_Viragtsys_Viritagentsystem_D0E2 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "d0e25b879d830e4f867b09d6540a664b6f88bad353cd14494c33b31a8091f605"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "1ee0136e-73bc-5b88-ae0b-74f3f53fe93f"
 	strings:
@@ -3601,7 +3601,7 @@ rule PUA_VULN_Driver_Openlibsysorg_Openlibsyssys_Openlibsys_F060 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "f0605dda1def240dc7e14efa73927d6c6d89988c01ea8647b671667b2b167008"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "b6ebdc92-1ca5-5f13-beef-d6adf037e732"
 	strings:
@@ -3625,7 +3625,7 @@ rule PUA_VULN_Driver_Realixtm_Hwinfosys_Hwinfokerneldriver_4AC0 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "4ac08a6035cfcafdac712d7c3cf2eef6e10258f14cee6e80e1ef2f71f5045173"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "8839157b-8e6c-5929-8041-443ecccbb688"
 	strings:
@@ -3677,7 +3677,7 @@ rule PUA_VULN_Driver_Trendmicroinc_Tmcommsys_Trendmicroeyes_5027 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "5027fce41ed60906a0e76b97c95c2a5a83d57a2d1cd42de232a21f26c0d58e48"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "e46d3ca0-a605-503d-86ac-67ac7ac8c7cc"
 	strings:
@@ -3701,7 +3701,7 @@ rule PUA_VULN_Driver_Nvidiacorp_Nvoclocksys_Nvidiasystemutilitydriver_2203 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "2203bd4731a8fdc2a1c60e975fd79fd5985369e98a117df7ee43c528d3c85958"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "1c940da3-7e22-54eb-822b-8dad331e410e"
 	strings:
@@ -3750,7 +3750,7 @@ rule PUA_VULN_Driver_Ludashicom_Computerzsys_468B {
 		hash = "468b087a0901d7bd971ab564b03ded48c508840b1f9e5d233a7916d1da6d9bd5"
 		hash = "f93e0d776481c4ded177d5e4aebb27f30f0d47dcb4a1448aee8b66099ac686e1"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "e13ecd37-8ec8-5cc1-8a3a-c53fb10bf2dc"
 	strings:
@@ -3774,7 +3774,7 @@ rule PUA_VULN_Driver_Avgtechnologiesczsro_Aswarpot_Avginternetsecuritysystem_19D
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "19d0fc91b70d7a719f7a28b4ad929f114bf1de94a4c7cba5ad821285a4485da0"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "9d4595ab-29a2-5b71-b03b-9730db4eadca"
 	strings:
@@ -3798,7 +3798,7 @@ rule PUA_VULN_Driver_Advancedmicrodevices_Amdryzenmasterdriversys_Amdryzenmaster
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "9b1ac756e35f795dd91adbc841e78db23cb7165280f8d4a01df663128b66d194"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "9dd62c3a-8f3c-5df0-a6a2-fcaa72c4ed16"
 	strings:
@@ -3822,7 +3822,7 @@ rule PUA_VULN_Driver_Panyazilimbilisimteknolojileriticltdsti_Panmonfltsys_Pancaf
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "7e0124fcc7c95fdc34408cf154cb41e654dade8b898c71ad587b2090b1da30d7"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "1d9363a1-e32e-5989-8777-6e530efa6a55"
 	strings:
@@ -3870,7 +3870,7 @@ rule PUA_VULN_Driver_Lenovogrouplimitedr_Lenovodiagnosticsdriversys_Lenovodiagno
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "f05b1ee9e2f6ab704b8919d5071becbce6f9d0f9d0ba32a460c41d5272134abe"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "791da32a-272c-5bde-9722-cc4c68321ad7"
 	strings:
@@ -3894,7 +3894,7 @@ rule PUA_VULN_Driver_3F20 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "3f20ac5dac9171857fc5791865458fdb6eac4fab837d7eabc42cb0a83cb522fc"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "ab0247c7-eb20-5481-9fed-f9608dd4cb93"
 	strings:
@@ -3915,7 +3915,7 @@ rule PUA_VULN_Driver_Toshibacorporation_Nchgbiosxsys_Toshibabiospackage_7D4C {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "7d4ca5760b6ad2e4152080e115f040f9d42608d2c7d7f074a579f911d06c8cf8"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "f3c02bcb-2c9e-5319-a0ac-3773a81d68f6"
 	strings:
@@ -3939,7 +3939,7 @@ rule PUA_VULN_Driver_Dell_Dbutil_71FE {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "71fe5af0f1564dc187eea8d59c0fbc897712afa07d18316d2080330ba17cf009"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "172e8e13-e1ff-5caf-9759-d607ef072215"
 	strings:
@@ -3961,7 +3961,7 @@ rule PUA_VULN_Driver_Cn_Computerzsys_6D2C {
 		hash = "6d2cc7e1d95bb752d79613d0ea287ea48a63fb643dcb88c12b516055da56a11d"
 		hash = "8047859a7a886bcf4e666494bd03a6be9ce18e20dc72df0e5b418d180efef250"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "3a685339-ca77-557e-ad5d-94943d9b3ee1"
 	strings:
@@ -4008,7 +4008,7 @@ rule PUA_VULN_Driver_Asus_Asmmapsys_Atkgenericfunctionservice_025E {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "025e7be9fcefd6a83f4471bba0c11f1c11bd5047047d26626da24ee9a419cdc4"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "68572e19-5b92-57fb-b301-0224e00139cd"
 	strings:
@@ -4058,7 +4058,7 @@ rule PUA_VULN_Driver_Realtek_Rtkiosys_Realtekiodriver_7133 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "7133a461aeb03b4d69d43f3d26cd1a9e3ee01694e97a0645a3d8aa1a44c39129"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "1d9df905-34d9-5503-b08d-ea4ff2cd826a"
 	strings:
@@ -4083,7 +4083,7 @@ rule PUA_VULN_Driver_Lgelectronicsinc_Lhasys_Microsoftwindowsoperatingsystem_23B
 		hash = "23ba19352b1e71a965260bf4d5120f0200709ee8657ed381043bec9a938a1ade"
 		hash = "e75714f8e0ff45605f6fc7689a1a89c7dcd34aab66c6131c63fefaca584539cf"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "8af33121-526d-5f4c-8cde-6e427f36ad97"
 	strings:
@@ -4107,7 +4107,7 @@ rule PUA_VULN_Driver_Elitegroupcomputersystems_Ecsiodriversys_Ecsiodriver_2705 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "270547552060c6f4f5b2ebd57a636d5e71d5f8a9d4305c2b0fe5db0aa2f389cc"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "08f5ad86-8243-5591-9cc4-88bc0a0160fa"
 	strings:
@@ -4156,7 +4156,7 @@ rule PUA_VULN_Driver_Computerzsys_Ludashisystemdriver_C586 {
 		hash = "c586befc3fd561fcbf1cf706214ae2adaa43ce9ba760efd548d581f60deafc65"
 		hash = "dda2a604bb94a274e23f0005f0aa330d45ca1ea25111746fb46fa5ef6d155b1d"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "a407037f-0b6e-56a9-9562-592a2e0954c7"
 	strings:
@@ -4180,7 +4180,7 @@ rule PUA_VULN_Driver_Logmeininc_Lmiinfosys_Logmein_453B {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "453be8f63cc6b116e2049659e081d896491cf1a426e3d5f029f98146a3f44233"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "50e671ec-752c-5494-97bc-bd29cd7452f1"
 	strings:
@@ -4204,7 +4204,7 @@ rule PUA_VULN_Driver_Realixtm_Hwinfosys_Hwinfokerneldriver_76AF {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "76af3f9fa111d694e37058606f2636430bdd378c85b94f426fbfcd6666ebe6cc"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "f89b7e66-c5d6-576b-8487-1530a3e37121"
 	strings:
@@ -4228,7 +4228,7 @@ rule PUA_VULN_Driver_Sisoftware_Sandra_Sisoftwaresandra_1284 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "1284a1462a5270833ec7719f768cdb381e7d0a9c475041f9f3c74fa8eea83590"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "673660ad-6d19-5b50-b467-ea6a5a00fa76"
 	strings:
@@ -4253,7 +4253,7 @@ rule PUA_VULN_Driver_Rweverything_Asrsetupdrvsys_Asrsetupdrvdriver_9D93 {
 		hash = "9d9346e6f46f831e263385a9bd32428e01919cca26a035bbb8e9cb00bf410bc3"
 		hash = "a0728184caead84f2e88777d833765f2d8af6a20aad77b426e07e76ef91f5c3f"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "cfb5259e-deef-57db-ab34-fa909845043c"
 	strings:
@@ -4302,7 +4302,7 @@ rule PUA_VULN_Driver_Trendmicroinc_Tmelsys_Trendmicroearlylaunchantimalwaredrive
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "d0eb3ba0aff471d19260192784bf9f056d669b779b6eaff84e732b7124ce1d11"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "f5251fdb-8e6e-5ea7-abdd-3a85dfbda449"
 	strings:
@@ -4350,7 +4350,7 @@ rule PUA_VULN_Driver_Elaboratebytesag_Elbycdio_Cdrtools_2FBB {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "2fbbc276737047cb9b3ba5396756d28c1737342d89dce1b64c23a9c4513ae445"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "a688139a-c44f-5a93-933d-73369facec6c"
 	strings:
@@ -4374,7 +4374,7 @@ rule PUA_VULN_Driver_Sysinternalswwwsysinternalscom_Procexpsys_Processexplorer_B
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "bced04bdefad6a08c763265d6993f07aa2feb57d33ed057f162a947cf0e6668f"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "25dd8cda-6aa3-595c-8502-cc83e04b8235"
 	strings:
@@ -4398,7 +4398,7 @@ rule PUA_VULN_Driver_Realtek_Rtkiowxsys_Realtekiodriver_082C {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "082c39fe2e3217004206535e271ebd45c11eb072efde4cc9885b25ba5c39f91d"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "48446c71-f353-5f4f-a158-20bc7dec694f"
 	strings:
@@ -4427,7 +4427,7 @@ rule PUA_VULN_Driver_Novellinc_Novellxtier_1493 {
 		hash = "ce23c2dae4cca4771ea50ec737093dfafac06c64db0f924a1ccbbf687e33f5a2"
 		hash = "e4cf438838dc10b188b3d4a318fd9ba2479abb078458d7f97591c723e2d637ce"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "f1b0bccc-950b-5039-b181-fe4cee4e84b1"
 	strings:
@@ -4481,7 +4481,7 @@ rule PUA_VULN_Driver_Intelcorporation_Iqvwsys_Intelriqvwsys_D1F4 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "d1f4949f76d8ac9f2fa844d16b1b45fb1375d149d46e414e4a4c9424dc66c91f"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "c1e8abd1-14c1-5ddd-87cb-647dfcc652fd"
 	strings:
@@ -4529,7 +4529,7 @@ rule PUA_VULN_Driver_Intelcorporation_Iqvwsys_Intelriqvwsys_7CB4 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "7cb497abc44aad09a38160d6a071db499e05ff5871802ccc45d565d242026ee7"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "b578c798-3923-51b7-80c7-b4e123dc8747"
 	strings:
@@ -4553,7 +4553,7 @@ rule PUA_VULN_Driver_Safenetinc_Hostnt_Hostnt_07B6 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "07b6d69bafcfd767f1b63a490a8843c3bb1f8e1bbea56176109b5743c8f7d357"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "a1210220-529b-5103-888f-aaa707040eee"
 	strings:
@@ -4577,7 +4577,7 @@ rule PUA_VULN_Driver_Rivetnetworksllc_Kfecodrvsys_Killertrafficcontrol_9A91 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "9a91d6e83b8fdec536580f6617f10dfc64eedf14ead29a6a644eb154426622ba"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "a8c05c92-a133-5f8f-bc4e-ff7e21f262e0"
 	strings:
@@ -4601,7 +4601,7 @@ rule PUA_VULN_Driver_Nvidiacorp_Nvoclocksys_Nvidiasystemutilitydriver_848B {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "848b150ffcf1301b26634a41f28deacb5ccdd3117d79b590d515ed49849b8891"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "efe27764-9166-5ed5-8d08-1944e9fead43"
 	strings:
@@ -4625,7 +4625,7 @@ rule PUA_VULN_Driver_Zemanaltd_Zam_7CB5 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "7cb594af6a3655daebc9fad9c8abf2417b00ba31dcd118707824e5316fc0cc21"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "4af76d57-3f28-5d80-b72a-796f65942488"
 	strings:
@@ -4647,7 +4647,7 @@ rule PUA_VULN_Driver_Asrockincorporation_Asrautochkupddrvsys_Asrautochkupddrvdri
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "2aa1b08f47fbb1e2bd2e4a492f5d616968e703e1359a921f62b38b8e4662f0c4"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "78768248-afa1-5e3c-a9cd-c9ab73ea4f74"
 	strings:
@@ -4695,7 +4695,7 @@ rule PUA_VULN_Driver_Sisoftware_Sandra_Sisoftwaresandra_0EAB {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "0eab16c7f54b61620277977f8c332737081a46bc6bbde50742b6904bdd54f502"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "ca020c04-c1b4-5496-bbac-beb1ea4537aa"
 	strings:
@@ -4719,7 +4719,7 @@ rule PUA_VULN_Driver_Realtek_Rtkiosys_Realtekiodriver_8EF5 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "8ef59605ebb2cb259f19aba1a8c122629c224c58e603f270eaa72f516277620c"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "ccd6832d-72d2-599d-9eba-7616e59120e2"
 	strings:
@@ -4743,7 +4743,7 @@ rule PUA_VULN_Driver_Elaboratebytesag_Elbycdio_Cdrtools_1F15 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "1f15fd9b81092a98fabcc4ac95e45cec2d9ff3874d2e3faac482f3e86edad441"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "f24de207-322f-596a-94c0-ec3ef3f2b907"
 	strings:
@@ -4767,7 +4767,7 @@ rule PUA_VULN_Driver_Insydesoftwarecorp_Segwindrvxsys_Segwindowsdriverx_0452 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "0452a6e8f00bae0b79335c1799a26b2b77d603451f2e6cc3b137ad91996d4dec"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "2cd9eb8f-25c1-5bd2-a5be-ae295ee7179f"
 	strings:
@@ -4791,7 +4791,7 @@ rule PUA_VULN_Driver_Trendmicroinc_Tmcommsys_Trendmicroeyes_818E {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "818e396595d08d724666803cd29dac566dc7db23bf50e9919d04b33afa988c01"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "534b26bd-7298-5e16-ba49-f48b1bc405d7"
 	strings:
@@ -4815,7 +4815,7 @@ rule PUA_VULN_Driver_Trendmicroinc_Tmcommsys_Trendmicroeyes_6FFD {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "6ffdde6bc6784c13c601442e47157062941c47015891e7139c2aaba676ab59cc"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "b0799b63-2938-586a-8a10-c3d9916b3d01"
 	strings:
@@ -4919,7 +4919,7 @@ rule PUA_VULN_Driver_Windowsrserverddkprovider_Speedfansys_Windowsrserverddkdriv
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "22be050955347661685a4343c51f11c7811674e030386d2264cd12ecbf544b7c"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "c683be43-e577-5248-8a28-b13dbefd7f91"
 	strings:
@@ -4943,7 +4943,7 @@ rule PUA_VULN_Driver_Openlibsysorg_Openlibsyssys_Openlibsys_9131 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "91314768da140999e682d2a290d48b78bb25a35525ea12c1b1f9634d14602b2c"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "94026bd4-e66c-551c-b054-b3b5191a5bb2"
 	strings:
@@ -4967,7 +4967,7 @@ rule PUA_VULN_Driver_Tgsoftsas_Viragtsys_Viritagentsystem_E4EC {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "e4eca7db365929ff7c5c785e2eab04ef8ec67ea9edcf7392f2b74eccd9449148"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "888a2b05-46c1-54b2-a996-14fb9fae5779"
 	strings:
@@ -4991,7 +4991,7 @@ rule PUA_VULN_Driver_Asustekcomputerinc_Atsziosys_Atsziodriver_FB6B {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "fb6b0d304433bf88cc7d57728683dbb4b9833459dc33528918ead09b3907ff22"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "106afe18-1312-559d-87f5-319d67d36435"
 	strings:
@@ -5016,7 +5016,7 @@ rule PUA_VULN_Driver_Sysinternalswwwsysinternalscom_Procexpsys_Processexplorer_0
 		hash = "075de997497262a9d105afeadaaefc6348b25ce0e0126505c24aa9396c251e85"
 		hash = "cdfbe62ef515546f1728189260d0bdf77167063b6dbb77f1db6ed8b61145a2bc"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "e58174ba-c931-549b-bf5d-bdc9aeb362cc"
 	strings:
@@ -5065,7 +5065,7 @@ rule PUA_VULN_Driver_Vektortsecurityservice_Vboxdrv_Antidetectpublic_3724 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "3724b39e97936bb20ada51c6119aded04530ed86f6b8d6b45fbfb2f3b9a4114b"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "1305b627-146c-5ec6-9e27-abac84f5a2f4"
 	strings:
@@ -5089,7 +5089,7 @@ rule PUA_VULN_Driver_Elaboratebytesag_Elbycdio_Cdrtools_2380 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "238046cfe126a1f8ab96d8b62f6aa5ec97bab830e2bae5b1b6ab2d31894c79e4"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "24415567-6904-52b1-964d-1a0a4aefe08e"
 	strings:
@@ -5162,7 +5162,7 @@ rule PUA_VULN_Driver_Msi_Ntiolibxsys_Ntiolibx_1E8B {
 		hash = "1e8b0c1966e566a523d652e00f7727d8b0663f1dfdce3b9a09b9adfaef48d8ee"
 		hash = "5d530e111400785d183057113d70623e17af32931668ab7c7fc826f0fd4f91a3"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "208dd67e-2d2d-5104-a497-1311cea9e223"
 	strings:
@@ -5187,7 +5187,7 @@ rule PUA_VULN_Driver_Featureintegrationtechnologyinc_Fintekpciecom_81FB {
 		hash = "81fbc9d02ef9e05602ea9c0804d423043d0ea5a06393c7ece3be03459f76a41d"
 		hash = "ebf0e56a1941e3a6583aab4a735f1b04d4750228c18666925945ed9d7c9007e1"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "d741c03b-0ad5-5cf7-8fcd-3267c3f40d64"
 	strings:
@@ -5235,7 +5235,7 @@ rule PUA_VULN_Driver_Sysinternalswwwsysinternalscom_Procexpsys_Processexplorer_7
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "7a48f92a9c2d95a72e18055cac28c1e7e6cad5f47aa735cbea5c3b82813ccfaf"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "7c796850-8413-53b0-bbbd-4991c1af6626"
 	strings:
@@ -5259,7 +5259,7 @@ rule PUA_VULN_Driver_Zemanaltd_Zam_45F4 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "45f42c5d874369d6be270ea27a5511efcca512aeac7977f83a51b7c4dee6b5ef"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "56dc2fa5-c19c-5a77-9590-e7a957ccb27f"
 	strings:
@@ -5287,7 +5287,7 @@ rule PUA_VULN_Driver_Intelcorporation_Iqvwsys_Intelriqvwsys_4D05 {
 		hash = "d74755311d127d0eb7454e56babc2db8dbaa814bc4ba8e2a7754d3e0224778e1"
 		hash = "ff115cefe624b6ca0b3878a86f6f8b352d1915b65fbbdc33ae15530a96ebdaa7"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "e52c22aa-347f-5618-93b8-b4dab3f04b35"
 	strings:
@@ -5311,7 +5311,7 @@ rule PUA_VULN_Driver_Avastsoftware_Aswarpotsys_Avastantivirus_86A1 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "86a1b1bacc0c51332c9979e6aad84b5fba335df6b9a096ccb7681ab0779a8882"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "57b41ebc-6c75-5ba3-b2fc-0bb50e92207b"
 	strings:
@@ -5335,7 +5335,7 @@ rule PUA_VULN_Driver_Trendmicroinc_Tmcommsys_Aegis_61BE {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "61befeef14783eb0fed679fca179d2f5c33eb2dcbd40980669ca2ebeb3bf11cf"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "8242879f-ce39-5f05-b43e-ec2c6b185e82"
 	strings:
@@ -5385,7 +5385,7 @@ rule PUA_VULN_Driver_Filseclabcorporation_Fildds_Filseclabdynamicdefensesystem_F
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "f8c07b6e2066a5a22a92d9f521ecdeb8c68698c400e4b83e0501b9f340957c22"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "6a9cf1b0-8d2c-522b-8fca-7f81f2aead8d"
 	strings:
@@ -5409,7 +5409,7 @@ rule PUA_VULN_Driver_Avastsoftware_Aswarpotsys_Avastantivirus_BE8D {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "be8dd2d39a527649e34dc77ef8bc07193a4234b38597b8f51e519dadc5479ec2"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "e655289a-61d1-5908-b495-ce2c00caae3c"
 	strings:
@@ -5433,7 +5433,7 @@ rule PUA_VULN_Driver_Elaboratebytesag_Elbycdio_Cdrtools_3E85 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "3e85cf32562a47d51827b21ab1e7f8c26c0dbd1cd86272f3cc64caae61a7e5fb"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "fde3f78e-f20e-5172-bede-b089c0851680"
 	strings:
@@ -5457,7 +5457,7 @@ rule PUA_VULN_Driver_Msi_Ntiolibsys_Ntiolib_3070 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "30706f110725199e338e9cc1c940d9a644d19a14f0eb8847712cba4cacda67ab"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "38ae805f-4be8-526f-b3b3-d644b05c2b25"
 	strings:
@@ -5481,7 +5481,7 @@ rule PUA_VULN_Driver_Msi_Ntiolibsys_Ntiolib_CC58 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "cc586254e9e89e88334adee44e332166119307e79c2f18f6c2ab90ce8ba7fc9b"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "cfb96174-106f-5ad0-875b-1be75f70ce51"
 	strings:
@@ -5530,7 +5530,7 @@ rule PUA_VULN_Driver_Nmscommunications_Cgkwinksys_Ctaccess_223F {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "223f61c3f443c5047d1aeb905b0551005a426f084b7a50384905e7e4ecb761a1"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "0de735b8-bbaf-551c-91f0-245740c1c78b"
 	strings:
@@ -5554,7 +5554,7 @@ rule PUA_VULN_Driver_Trendmicroinc_Tmcommsys_Trendmicroeyes_E4D9 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "e4d9f037411284e996a002b15b49bc227d085ee869ae1cd91ba54ff7c244f036"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "b0ef62c7-b223-5d70-883d-1a6a3d28dc0d"
 	strings:
@@ -5578,7 +5578,7 @@ rule PUA_VULN_Driver_Insydesoftwarecorp_Segwindrvxsys_Segwindowsdriverx_B9AE {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "b9ae1d53a464bc9bb86782ab6c55e2da8804c80a361139a82a6c8eef30fddd7c"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "33a0b3ee-4ea1-54ba-95ef-cebfcaa7945d"
 	strings:
@@ -5602,7 +5602,7 @@ rule PUA_VULN_Driver_Windowsrwinddkprovider_Cupfixerxsys_Windowsrwinddkdriver_8C
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "8c748ae5dcc10614cc134064c99367d28f3131d1f1dda0c9c29e99279dc1bdd9"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "32559d4c-eef4-5b67-a74c-f89589bc446b"
 	strings:
@@ -5627,7 +5627,7 @@ rule PUA_VULN_Driver_Advancedmicrodevicesinc_Pdfwkrnlsys_Usbcpowerdeliveryfirmwa
 		hash = "0cf84400c09582ee2911a5b1582332c992d1cd29fcf811cb1dc00fcd61757db0"
 		hash = "f190919f1668652249fa23d8c0455acbde9d344089fde96566239b1a18b91da2"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "2eb54e4c-3e7b-5b75-895e-5985c8536282"
 	strings:
@@ -5651,7 +5651,7 @@ rule PUA_VULN_Driver_Asustekcomputerinc_Eiosys_Asusvgakernelmodedriver_B175 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "b17507a3246020fa0052a172485d7b3567e0161747927f2edf27c40e310852e0"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "1c0669aa-b156-580f-9bb0-d69502af6a7f"
 	strings:
@@ -5675,7 +5675,7 @@ rule PUA_VULN_Driver_Nvidiacorp_Nvoclocksys_Nvidiasystemutilitydriver_4D77 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "4d777a9e2c61e8b55b3c34c5265b301454bb080abe7ffb373e7800bd6a498f8d"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "5edd8373-0756-59cf-8079-8cfd5b1fd454"
 	strings:
@@ -5699,7 +5699,7 @@ rule PUA_VULN_Driver_Trendmicroinc_Tmcommsys_Trendmicroeyes_2AFD {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "2afdb3278a7b57466a103024aef9ff7f41c73a19bab843a8ebf3d3c4d4e82b30"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "4dc89f62-c0e0-5abf-9774-3ca21f8a1d8e"
 	strings:
@@ -5723,7 +5723,7 @@ rule PUA_VULN_Driver_Cn_Computerzsys_00D9 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "00d9781d0823ab49505ef9c877aa6fa674e19ecc8b02c39ee2728f298bc92b03"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "608b2435-4923-5979-9fbd-1a4cff95a450"
 	strings:
@@ -5747,7 +5747,7 @@ rule PUA_VULN_Driver_Windowsrwinddkprovider_Dcprotectsys_Dcprotectrwinxdriver_C3
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "c35cab244bd88bf0b1e7fc89c587d82763f66cf1108084713f867f72cc6f3633"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "52742e0b-0e2f-5a83-9993-b3cde1a5cb5e"
 	strings:
@@ -5771,7 +5771,7 @@ rule PUA_VULN_Driver_Asustekcomputerinc_Iomapsys_Asuskernelmodedriverfornt_EA85 
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "ea85bbe63d6f66f7efee7007e770af820d57f914c7f179c5fee3ef2845f19c41"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "8b2fbab4-4b54-57dc-9591-1d993e844dc0"
 	strings:
@@ -5795,7 +5795,7 @@ rule PUA_VULN_Driver_Tgsoftsas_Viragtsys_Viritagentsystem_E05E {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "e05eeb2b8c18ad2cb2d1038c043d770a0d51b96b748bc34be3e7fc6f3790ce53"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "71c7a688-d20a-57c3-b4c5-b8344e936900"
 	strings:
@@ -5819,7 +5819,7 @@ rule PUA_VULN_Driver_Avgtechnologiesczsro_Aswarpotsys_Avginternetsecuritysystem_
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "e4522e2cfa0b1f5d258a3cf85b87681d6969e0572f668024c465d635c236b5d9"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "15332784-229c-5b5e-b06c-2ea6cff64113"
 	strings:
@@ -5867,7 +5867,7 @@ rule PUA_VULN_Driver_Getactechnologycorporation_Mtcbsvsys_Getacsystemserviceprov
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "e6023b8fd2ce4ad2f3005a53aa160772e43fe58da8e467bd05ab71f3335fb822"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "b8357662-5966-55fc-801f-a82f137edcd4"
 	strings:
@@ -5891,7 +5891,7 @@ rule PUA_VULN_Driver_Genitlkiwibenjaminxxxxx_Titidrv_Titidrvtiticatz_208E {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "208ea38734979aa2c86332eba1ea5269999227077ff110ac0a0d411073165f85"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "06cdecba-e002-5354-ac4a-09bd8178ae37"
 	strings:
@@ -5915,7 +5915,7 @@ rule PUA_VULN_Driver_Advancedmicrodevicesinc_Pdfwkrnlsys_Usbcpowerdeliveryfirmwa
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "5df689a62003d26df4aefbaed41ec1205abbf3a2e18e1f1d51b97711e8fcdf00"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "c43c80e9-64c4-553a-8c2e-1b32cee12673"
 	strings:
@@ -5939,7 +5939,7 @@ rule PUA_VULN_Driver_Elaboratebytesag_Elbycdio_Cdrtools_B9AD {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "b9ad7199c00d477ebbc15f2dcf78a6ba60c2670dad0ef0994cebccb19111f890"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "b5b42779-0d81-5133-864f-f36337593c81"
 	strings:
@@ -5964,7 +5964,7 @@ rule PUA_VULN_Driver_Cn_Computerzsys_348D {
 		hash = "348dc502ac57d7362c7f222e656c52e630c90bef92217a3bd20e49193b5a69f1"
 		hash = "c186967cc4f2a0cb853c9796d3ea416d233e48e735f02b1bb013967964e89778"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "4856e997-d5de-5bae-a35b-88ab55b77ae7"
 	strings:
@@ -5988,7 +5988,7 @@ rule PUA_VULN_Driver_Mydriverscom_Hwm_Drivergenius_08EB {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "08eb2d2aa25c5f0af4e72a7e0126735536f6c2c05e9c7437282171afe5e322c6"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "a944a7a1-f938-548e-8788-a4733d777850"
 	strings:
@@ -6012,7 +6012,7 @@ rule PUA_VULN_Driver_Sisoftware_Sandra_Sisoftwaresandra_3E27 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "3e274df646f191d2705c0beaa35eeea84808593c3b333809f13632782e27ad75"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "5e116c70-6da1-5397-9b73-32955086c886"
 	strings:
@@ -6036,7 +6036,7 @@ rule PUA_VULN_Driver_Evgatechnologyinc_Windowsvistasmartiodevice_Windowsvistasma
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "3c95ebf3f1a87f67d2861dbd1c85dc26c118610af0c9fbf4180428e653ac3e50"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "a5b9f906-4250-52f7-84ba-ad8f6a5ebabc"
 	strings:
@@ -6060,7 +6060,7 @@ rule PUA_VULN_Driver_Elaboratebytesag_Elbycdio_Cdrtools_033C {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "033c4634ab1a43bc3247384864f3380401d3b4006a383312193799dded0de4c7"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "13af3aa3-b338-57ac-b803-f811b695717e"
 	strings:
@@ -6084,7 +6084,7 @@ rule PUA_VULN_Driver_Sunmicrosystemsinc_Vboxusbsys_Virtualboxusbdriver_5B26 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "5b26c4678ecd37d1829513f41ff9e9df9ef1d1d6fea9e3d477353c90cc915291"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "66da7fa1-1387-5a73-858f-05a877f810a9"
 	strings:
@@ -6108,7 +6108,7 @@ rule PUA_VULN_Driver_Avastsoftware_Aswarpot_Avastantivirus_3B6E {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "3b6e85c8fed9e39b21b2eab0b69bc464272b2c92961510c36e2e2df7aa39861b"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "d2e411b6-da38-5ff0-a24a-78064a5fafcf"
 	strings:
@@ -6133,7 +6133,7 @@ rule PUA_VULN_Driver_Trendmicroinc_Tmcommsys_Trendmicroeyes_7C73 {
 		hash = "7c731c0ea7f28671ab7787800db69739ea5cd6be16ea21045b4580cf95cbf73b"
 		hash = "fca10cde7d331b7f614118682d834d46125a65888e97bd9fda2df3f15797166c"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "ab7574a5-acba-5e3d-9259-e5833d43d195"
 	strings:
@@ -6157,7 +6157,7 @@ rule PUA_VULN_Driver_Wistroncorporation_Wirwadrvsys_Wistronrwadriver_D8FC {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "d8fc8e3a1348393c5d7c3a84bcbae383d85a4721a751ad7afac5428e5e579b4e"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "67b74d38-f26d-56b9-8a92-c923ad1f797e"
 	strings:
@@ -6181,7 +6181,7 @@ rule PUA_VULN_Driver_Avastsoftware_Aswarpotsys_Avastantivirus_1A42 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "1a42ebde59e8f63804eaa404f79ee93a16bb33d27fb158c6bfbe6143226899a0"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "d776ad80-318f-5e3c-b006-daa70a14aff4"
 	strings:
@@ -6229,7 +6229,7 @@ rule PUA_VULN_Driver_Trendmicroinc_Tmcommsys_Trendmicroeyes_EC5F {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "ec5fac0b6bb267a2bd10fc80c8cca6718439d56e82e053d3ff799ce5f3475db5"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "1d73baba-017c-527d-9eb8-0eb9865656b6"
 	strings:
@@ -6253,7 +6253,7 @@ rule PUA_VULN_Driver_Avgtechnologiesczsro_Aswarpot_Avginternetsecuritysystem_34E
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "34e0364a4952d914f23f271d36e11161fb6bb7b64aea22ff965a967825a4a4bf"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "11164331-fdba-5e7d-a2ea-4621b438060a"
 	strings:
@@ -6277,7 +6277,7 @@ rule PUA_VULN_Driver_Msi_Ntiolibsys_Ntiolib_D0BD {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "d0bd1ae72aeb5f3eabf1531a635f990e5eaae7fdd560342f915f723766c80889"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "81712338-7518-565a-8004-4708808d93ee"
 	strings:
@@ -6301,7 +6301,7 @@ rule PUA_VULN_Driver_Windowsrwinddkprovider_Atlaccesssys_Windowsrwinddkdriver_0B
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "0b57569aaa0f4789d9642dd2189b0a82466b80ad32ff35f88127210ed105fe57"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "1c6be4ef-90f7-5b77-8490-0362233c02d9"
 	strings:
@@ -6325,7 +6325,7 @@ rule PUA_VULN_Driver_Nvidiacorp_Nvoclocksys_Nvidiasystemutilitydriver_909F {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "909f6c4b8f779df01ef91e549679aa4600223ac75bc7f3a3a79a37cee2326e77"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "f6ca1049-6a11-5bdb-a9b7-79200c57e339"
 	strings:
@@ -6349,7 +6349,7 @@ rule PUA_VULN_Driver_Zemanaltd_Zam_3C18 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "3c18ae965fba56d09a65770b4d8da54ccd7801f979d3ebd283397bc99646004b"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "94b7a58c-0092-5d81-985f-330599efe25a"
 	strings:
@@ -6370,7 +6370,7 @@ rule PUA_VULN_Driver_Tgsoftsas_Viragtsys_Viritagentsystem_2B4C {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "2b4c7d3820fe08400a7791e2556132b902a9bbadc1942de57077ecb9d21bf47a"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "a337e8f1-1473-51a4-9098-69719f0c48e4"
 	strings:
@@ -6394,7 +6394,7 @@ rule PUA_VULN_Driver_Innotekgmbh_Iprt_Virtualboxguestadditions_BBF5 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "bbf564a02784d53b8006333406807c3539ee4a594585b1f3713325904cb730ec"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "a1a4e7d1-5a54-5265-8911-117e50071c7e"
 	strings:
@@ -6419,7 +6419,7 @@ rule PUA_VULN_Driver_Tenasyscorporation_Rtifsys_Intime_9399 {
 		hash = "9399f35b90f09b41f9eeda55c8e37f6d1cb22de6e224e54567d1f0865a718727"
 		hash = "a66b4420fa1df81a517e2bbea1a414b57721c67a4aa1df1967894f77e81d036e"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "30c2cc30-6613-5158-8cd1-b80eac8d6fbc"
 	strings:
@@ -6443,7 +6443,7 @@ rule PUA_VULN_Driver_Dtresearchinc_Iomemsys_Iomemsys_3D23 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "3d23bdbaf9905259d858df5bf991eb23d2dc9f4ecda7f9f77839691acef1b8c4"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "b29e4411-a408-5bd5-a763-73c18b85e2b2"
 	strings:
@@ -6467,7 +6467,7 @@ rule PUA_VULN_Driver_Sisoftware_Sandra_Sisoftwaresandra_496F {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "496f4a4021226fb0f1b5f71a7634c84114c29faa308746a12c2414adb6b2a40b"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "7754e086-1936-5e47-9576-ee940453c5e7"
 	strings:
@@ -6492,7 +6492,7 @@ rule PUA_VULN_Driver_Sysinternalswwwsysinternalscom_Procexpsys_Processexplorer_1
 		hash = "1b00d6e5d40b1b84ca63da0e99246574cdd2a533122bc83746f06c0d66e63a6e"
 		hash = "51e91dd108d974ae809e5fc23f6fbd16e13f672f86aa594dae4a5c4bc629b0b5"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "d29981ff-6c7b-55fb-a77e-c16755e988ab"
 	strings:
@@ -6516,7 +6516,7 @@ rule PUA_VULN_Driver_Multitheftauto_Mtasanandreas_9F4C {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "9f4ce6ab5e8d44f355426d9a6ab79833709f39b300733b5b251a0766e895e0e5"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "a7059f0e-ae46-506f-a3c0-8ecb6911cd1d"
 	strings:
@@ -6538,7 +6538,7 @@ rule PUA_VULN_Driver_Avastsoftware_Aswarpotsys_Avastantivirus_2732 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "2732050a7d836ae0bdc5c0aea4cdf8ce205618c3e7f613b8139c176e86476d0c"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "ec2c7c9f-d4cd-5497-9de5-4948767ba125"
 	strings:
@@ -6610,7 +6610,7 @@ rule PUA_VULN_Driver_Realixtm_Hwinfosys_Hwinfokerneldriver_7702 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "7702f240800528d8186e3e6a26e2680486fed65a6fb5a2a000ad12c1fb61a398"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "2388fb25-1e77-5225-864e-ef38c9b52007"
 	strings:
@@ -6634,7 +6634,7 @@ rule PUA_VULN_Driver_Tgsoftsas_Viragtsys_Viritagentsystem_EF6D {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "ef6d3c00f9d0aa31a218094480299ef73fc85146adf62fd0c2f4f88972c5c850"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "28e934c7-1705-5dd7-967f-ac259af3809e"
 	strings:
@@ -6658,7 +6658,7 @@ rule PUA_VULN_Driver_Microfocus_Microfocusxtier_95D5 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "95d50c69cdbf10c9c9d61e64fe864ac91e6f6caa637d128eb20e1d3510e776d3"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "394be6fa-5c49-5af2-ac20-d0da0ffe7624"
 	strings:
@@ -6681,7 +6681,7 @@ rule PUA_VULN_Driver_Z_Computerzsys_Zwuqisystemdriver_61E7 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "61e7f9a91ef25529d85b22c39e830078b96f40b94d00756595dded9d1a8f6629"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "c691fecf-9556-5b70-9a84-b645b053cfc0"
 	strings:
@@ -6705,7 +6705,7 @@ rule PUA_VULN_Driver_Realixtm_Hwinfosys_Hwinfokerneldriver_8DCE {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "8dcec67a1f4903981c3e0ab938784c2f241e041e26748e1c22059e0e507cfb37"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "176b70cc-3b8c-57f2-82be-42d9a9b9069f"
 	strings:
@@ -6729,7 +6729,7 @@ rule PUA_VULN_Driver_Trendmicroinc_Tmcommsys_Trendmicroeyes_E3EF {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "e3eff841ea0f2786e5e0fed2744c0829719ad711fc9258eeaf81ed65a52a8918"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "3778fe25-a5d5-5cb0-8f03-9ceed5d71aa9"
 	strings:
@@ -6753,7 +6753,7 @@ rule PUA_VULN_Driver_Arthurliberman_Alsysiosys_Alsysio_7F37 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "7f375639a0df7fe51e5518cf87c3f513c55bc117db47d28da8c615642eb18bfa"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "f523949b-aff9-532a-9f13-983f4a47635d"
 	strings:
@@ -6777,7 +6777,7 @@ rule PUA_VULN_Driver_Panyazilimbilisimteknolojileriticltdsti_Paniosys_Paniolibra
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "f596e64f4c5d7c37a00493728d8756b243cfdc11e3372d6d6dfeffc13c9ab960"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "098abff0-1471-5793-8366-89df85dc216c"
 	strings:
@@ -6802,7 +6802,7 @@ rule PUA_VULN_Driver_Novellinc_Novellxtier_6C5A {
 		hash = "6c5aef14613b8471f5f4fdeb9f25b5907c2335a4bc18b3c2266fb1ffd8f1741d"
 		hash = "ec1307356828426d60eab78ffb5fc48a06a389dea6e7cc13621f1fa82858a613"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "eb1ea3d1-6435-5ca6-b16a-111befaf2000"
 	strings:
@@ -6825,7 +6825,7 @@ rule PUA_VULN_Driver_Avastsoftware_Aswarpot_Avastantivirus_1768 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "17687cba00ec2c9036dd3cb5430aa1f4851e64990dafb4c8f06d88de5283d6ca"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "4d79b72a-0848-5fe4-89fe-b16ab03d18d3"
 	strings:
@@ -6851,7 +6851,7 @@ rule PUA_VULN_Driver_Cn_Computerzsys_3913 {
 		hash = "3e758221506628b116e88c14e71be99940894663013df3cf1a9e0b6fb18852b9"
 		hash = "a34e45e5bbec861e937aefb3cbb7c8818f72df2082029e43264c2b361424cbb1"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "26b781e0-c148-5506-b135-9b0b8fbf7cf3"
 	strings:
@@ -6876,7 +6876,7 @@ rule PUA_VULN_Driver_Cn_Computerzsys_767E {
 		hash = "767ef5c831f92d92f2bfc3e6ea7fd76d11999eeea24cb464fd62e73132ed564b"
 		hash = "d9a73df5ac5c68ef5b37a67e5e649332da0f649c3bb6828f70b65c0a2e7d3a23"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "b4b9dbcc-b5bd-5a9b-b190-10e20afc5220"
 	strings:
@@ -6900,7 +6900,7 @@ rule PUA_VULN_Driver_Avgtechnologiesczsro_Aswarpotsys_Avginternetsecuritysystem_
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "9a54ef5cfbe6db599322967ee2c84db7daabcb468be10a3ccfcaa0f64d9173c7"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "17496639-ec11-519b-8143-2d43568e09cd"
 	strings:
@@ -6924,7 +6924,7 @@ rule PUA_VULN_Driver_Oti_Otipcibussys_Kernelmodedrivertoaccessphysicalmemoryandp
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "4e3eb5b9bce2fd9f6878ae36288211f0997f6149aa8c290ed91228ba4cdfae80"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "71052609-e8a3-5611-ad92-8cf43a0fddf0"
 	strings:
@@ -6947,7 +6947,7 @@ rule PUA_VULN_Driver_Avastsoftware_Aswarpotsys_Avastantivirus_DCB8 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "dcb815eb8e9016608d0d917101b6af8c84b96fb709dc0344bceed02cbc4ed258"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "72ff75ea-c085-51bc-806e-1a43127d1c64"
 	strings:
@@ -6971,7 +6971,7 @@ rule PUA_VULN_Driver_Micsystechnologycoltd_Msiosys_Msiodriverversion_X_CFCF {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "cfcf32f5662791f1f22a77acb6dddfbc970fe6e99506969b3ea67c03f67687ab"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "a4c49dca-e35c-5326-9b30-729ecf65653c"
 	strings:
@@ -6995,7 +6995,7 @@ rule PUA_VULN_Driver_Windowsrwinddkprovider_Dcprotectsys_Dcprotectrwinxdriver_F8
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "f8d45fa03f56e2ea14920b902856666b8d44f1f1b16644baf8c1ae9a61851fb6"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "2de9949d-830d-5540-8b4f-1d1262b8b76c"
 	strings:
@@ -7044,7 +7044,7 @@ rule PUA_VULN_Driver_Nvidiacorp_Nvoclocksys_Nvidiasystemutilitydriver_77DA {
 		hash = "77da3e8c5d70978b287d433ae1e1236c895b530a8e1475a9a190cdcc06711d2f"
 		hash = "837d3b67d3e66ef1674c9f1a47046e1617ed13f73ee08441d95a6de3d73ee9f2"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "5a49351a-0d32-55e6-acb8-f55a861a7da2"
 	strings:
@@ -7069,7 +7069,7 @@ rule PUA_VULN_Driver_Ludashicom_Computerzsys_0368 {
 		hash = "03680068ec41bbe725e1ed2042b63b82391f792e8e21e45dc114618641611d5d"
 		hash = "66f851b309bada6d3e4b211baa23b534165b29ba16b5cbf5e8f44eaeb3ca86ea"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "eda7e3e6-6fbe-59cd-af4d-159113c685b1"
 	strings:
@@ -7093,7 +7093,7 @@ rule PUA_VULN_Driver_Nvidiacorp_Nvoclocksys_Nvidiasystemutilitydriver_B0DC {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "b0dcdbdc62949c981c4fc04ccea64be008676d23506fc05637d9686151a4b77f"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "225ebe9f-c453-5d4b-89af-d6fcffa254cc"
 	strings:
@@ -7117,7 +7117,7 @@ rule PUA_VULN_Driver_Radiantsystemsinc_Radhwmgrsys_Radiantsystemsinchardwaremana
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "7c79e5196c2f51d2ab16e40b9d5725a8bf6ae0aaa70b02377aedc0f4e93ca37f"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "6d37a9e4-e1b3-5e4a-bc33-1621c32b82dc"
 	strings:
@@ -7141,7 +7141,7 @@ rule PUA_VULN_Driver_Dtresearchinc_Iomemsys_Iomemsys_DD4A {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "dd4a1253d47de14ef83f1bc8b40816a86ccf90d1e624c5adf9203ae9d51d4097"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "65abda74-40d3-57c2-ade1-463b3e1ad1ef"
 	strings:
@@ -7165,7 +7165,7 @@ rule PUA_VULN_Driver_Pchuntersys_Pchunter_1B7F {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "1b7fb154a7b7903a3c81f12f4b094f24a3c60a6a8cffca894c67c264ab7545fa"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "229e07ae-2358-5b7e-843d-a0038c57dcd0"
 	strings:
@@ -7189,7 +7189,7 @@ rule PUA_VULN_Driver_Avastsoftware_Aswarpotsys_Avastantivirus_6500 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "65008817eb97635826a8708a6411d7b50f762bab81304e457119d669382944c3"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "87ed66d7-4903-5334-9bdb-90ba882c3e98"
 	strings:
@@ -7214,7 +7214,7 @@ rule PUA_VULN_Driver_Cn_Computerzsys_0FC3 {
 		hash = "0fc3bc6e81b04dcaa349f59f04d6c85c55a2fea5db8fa0ba53d3096a040ce5a7"
 		hash = "40eef1f52c7b81750cee2b74b5d2f4155d4e58bdde5e18ea612ab09ed0864554"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "df483112-63ae-51a2-9ebe-795c8ede056f"
 	strings:
@@ -7263,7 +7263,7 @@ rule PUA_VULN_Driver_Zemanaltd_Zam_E428 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "e428ddf9afc9b2d11e2271f0a67a2d6638b860c2c12d4b8cc63d33f3349ee93f"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "3a87403b-9df1-566b-af2d-e22732584b63"
 	strings:
@@ -7284,7 +7284,7 @@ rule PUA_VULN_Driver_Windowsrserverddkprovider_Cpuzsys_Windowsrserverddkdriver_B
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "be683cd38e64280567c59f7dc0a45570abcb8a75f1d894853bbbd25675b4adf7"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "5eede083-38a6-50f5-b31e-a4880d4b4304"
 	strings:
@@ -7308,7 +7308,7 @@ rule PUA_VULN_Driver_Trendmicroinc_Tmcommsys_Trendmicroeyes_0909 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "0909005d625866ef8ccd8ae8af5745a469f4f70561b644d6e38b80bccb53eb06"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "e1be6d99-bee6-5208-976b-04a2fde0602b"
 	strings:
@@ -7333,7 +7333,7 @@ rule PUA_VULN_Driver_Nvidiacorp_Nvoclocksys_Nvidiasystemutilitydriver_3CB1 {
 		hash = "3cb111fdedc32f2f253aacde4372b710035c8652eb3586553652477a521c9284"
 		hash = "9bfd24947052bfe9f2979113a7941e40bd7e3a82eaa081a32ad4064159f07c91"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "0f9615f9-4cb9-5be7-bc88-4965e143da3e"
 	strings:
@@ -7357,7 +7357,7 @@ rule PUA_VULN_Driver_Watchdogdevelopmentcomllc_Wsdkdsys_Wsdkd_6278 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "6278bc785113831b2ec3368e2c9c9e89e8aca49085a59d8d38dac651471d6440"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "4beb5c5a-5bdf-513e-9d43-00c30289eddb"
 	strings:
@@ -7382,7 +7382,7 @@ rule PUA_VULN_Driver_Huawei_Hwosec_Huaweimatebook_B179 {
 		hash = "b179e1ab6dc0b1aee783adbcad4ad6bb75a8a64cb798f30c0dd2ee8aaf43e6de"
 		hash = "bb1135b51acca8348d285dc5461d10e8f57260e7d0c8cc4a092734d53fc40cbc"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "7fdaa5bb-7874-51cc-90a0-d718b5ad7ac8"
 	strings:
@@ -7406,7 +7406,7 @@ rule PUA_VULN_Driver_Hpinc_Hpportioxsys_Hpportio_A468 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "a4680fabf606d6580893434e81c130ff7ec9467a15e6534692443465f264d3c9"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "ee20509d-fdf5-5c5a-8f49-5392c6f015ad"
 	strings:
@@ -7429,7 +7429,7 @@ rule PUA_VULN_Driver_Zemanaltd_Zam_7661 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "76614f2e372f33100a8d92bf372cdbc1e183930ca747eed0b0cf2501293b990a"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "cf60dd6e-f13e-5498-b3e1-b28c4b469f10"
 	strings:
@@ -7450,7 +7450,7 @@ rule PUA_VULN_Driver_Gigabytetechnologycoltd_Gdrvsys_Gigabytesoftwaredriver_8B92
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "8b92cdb91a2e2fab3881d54f5862e723826b759749f837a11c9e9d85d52095a2"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "158dd78f-3665-59d6-8528-f4489791d55e"
 	strings:
@@ -7474,7 +7474,7 @@ rule PUA_VULN_Driver_Sisoftware_Sandra_Sisoftwaresandra_881B {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "881bca6dc2dafe1ae18aeb59216af939a3ac37248c13ed42ad0e1048a3855461"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "926f0aef-ede3-554e-874d-7b617efbf2bd"
 	strings:
@@ -7498,7 +7498,7 @@ rule PUA_VULN_Driver_Trendmicroinc_Tmcommsys_Trendmicroeyes_5192 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "5192ec4501d0fe0b1c8f7bf9b778f7524a7a70a26bbbb66e5dab8480f6fdbb8b"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "63cc2959-9cfa-575d-894f-fbb63349a4e7"
 	strings:
@@ -7523,7 +7523,7 @@ rule PUA_VULN_Driver_Radiantsystemsinc_Radhwmgrsys_Radiantsystemsinchardwaremana
 		hash = "0f30ecd4faec147a2335a4fc031c8a1ac9310c35339ebeb651eb1429421951a0"
 		hash = "903d6d71da64566b1d9c32d4fb1a1491e9f91006ad2281bb91d4f1ee9567ef7b"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "17bc5473-e539-503d-8805-957c4384a0d7"
 	strings:
@@ -7547,7 +7547,7 @@ rule PUA_VULN_Driver_Insydesoftware_Insydeflash_Insydeflashutilitybitdriver_CE0A
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "ce0a4430d090ba2f1b46abeaae0cb5fd176ac39a236888fa363bf6f9fd6036d9"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "76578c75-a19c-54b1-b956-c26b8fe6e4ad"
 	strings:
@@ -7571,7 +7571,7 @@ rule PUA_VULN_Driver_Trendmicroinc_Tmcommsys_Trendmicroeyes_80A5 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "80a59ca71fc20961ccafc0686051e86ae4afbbd4578cb26ad4570b9207651085"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "80e3827b-44e7-5b59-a7db-c7daf0e38664"
 	strings:
@@ -7595,7 +7595,7 @@ rule PUA_VULN_Driver_Microfocus_Microfocusxtier_5351 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "5351c81b4ec5a0d79c39d24bac7600d10eac30c13546fde43d23636b3f421e7c"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "e2d580c9-79e6-53f1-ab4a-77e2715b6f91"
 	strings:
@@ -7619,7 +7619,7 @@ rule PUA_VULN_Driver_Sunmicrosystemsinc_Vboxdrvsys_Sunvirtualbox_R_7882 {
 		hash = "78827fa00ea48d96ac9af8d1c1e317d02ce11793e7f7f6e4c7aac7b5d7dd490f"
 		hash = "c26b51b4c37330800cff8519252e110116c3aaade94ceb9894ec5bfb1b8f9924"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "c367a41e-58e4-59cd-a3f4-dfcd001e7040"
 	strings:
@@ -7692,7 +7692,7 @@ rule PUA_VULN_Driver_Nvidiacorp_Nvoclocksys_Nvidiasystemutilitydriver_060D {
 		hash = "060d25126e45309414b380ee29f900840b689eae4217a8e621563f130c1d457f"
 		hash = "b8321471be85dc8a67ac18a2460cab50e7c41cb47252f9a7278b1e69d6970f25"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "3efdeeef-8fe7-57a7-9424-505b46fb75e4"
 	strings:
@@ -7741,7 +7741,7 @@ rule PUA_VULN_Driver_Overclockingtool_Atillksys_Overclockingtool_11A9 {
 		hash = "11a9787831ac4f0657aeb5e7019c23acc39d8833faf28f85bd10d7590ea4cc5f"
 		hash = "d2182b6ef3255c7c1a69223cd3c2d68eb8ba3112ce433cd49cd803dc76412d4b"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "9b7e6787-abbf-5bfb-a833-a0b078566ed7"
 	strings:
@@ -7765,7 +7765,7 @@ rule PUA_VULN_Driver_Tgsoftsas_Viragtsys_Viritagentsystem_2A62 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "2a6212f3b68a6f263e96420b3607b31cfdfe51afff516f3c87d27bf8a89721e8"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "7c67b2a6-a2da-56ce-8ed4-017838ea7673"
 	strings:
@@ -7789,7 +7789,7 @@ rule PUA_VULN_Driver_Avastsoftware_Aswarpotsys_Avastantivirus_AAA3 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "aaa3459bcac25423f78ed72dbae4d7ef19e7c5c65770cbe5210b14e33cd1816c"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "9b0770d3-d004-552f-be65-6dcc14f06cc7"
 	strings:
@@ -7813,7 +7813,7 @@ rule PUA_VULN_Driver_Avastsoftware_Aswvmmsys_Avastantivirus_3650 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "36505921af5a09175395ebaea29c72b2a69a3a9204384a767a5be8a721f31b10"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "1b3abcb0-5317-58f0-bb7a-6bc1996483fa"
 	strings:
@@ -7837,7 +7837,7 @@ rule PUA_VULN_Driver_Gigabytetechnologycoltd_Gdrvsys_Gdrv_FF67 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "ff6729518a380bf57f1bc6f1ec0aa7f3012e1618b8d9b0f31a61d299ee2b4339"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "b5062d65-a4bc-5d0e-9883-7c1fa54138e8"
 	strings:
@@ -7861,7 +7861,7 @@ rule PUA_VULN_Driver_Sysinternalswwwsysinternalscom_Procexpsys_Processexplorer_4
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "440883cd9d6a76db5e53517d0ec7fe13d5a50d2f6a7f91ecfc863bc3490e4f5c"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "d5bbf94d-394a-599e-93f3-6f9d79cca02f"
 	strings:
@@ -7885,7 +7885,7 @@ rule PUA_VULN_Driver_Rivetnetworksllc_Kfecodrvsys_Killertrafficcontrol_B583 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "b583414fcee280128788f7b39451c511376fe821f455d4f3702795e96d560704"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "eff26fc8-a458-5c15-8a0b-86773f8f6289"
 	strings:
@@ -7909,7 +7909,7 @@ rule PUA_VULN_Driver_Nvidiacorp_Nvoclocksys_Nvidiasystemutilitydriver_3D00 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "3d008e636e74c846fe7c00f90089ff725561cb3d49ce3253f2bbfbc939bbfcb2"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "1ffe9a5e-5cdc-5db4-8247-e9726ee15428"
 	strings:
@@ -7933,7 +7933,7 @@ rule PUA_VULN_Driver_Trendmicroinc_Tmcommsys_Trendmicroaegis_ED2F {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "ed2f33452ec32830ffef2d5dc832985db9600c306ed890c47f3f33ccbb335c39"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "288ce092-a3f2-57d0-9d28-a0c4b6faa52f"
 	strings:
@@ -7957,7 +7957,7 @@ rule PUA_VULN_Driver_Msi_Ntiolibxsys_Ntiolib_09BE {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "09bedbf7a41e0f8dabe4f41d331db58373ce15b2e9204540873a1884f38bdde1"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "30b7487c-d5b7-52b1-a209-f6eb01f0f406"
 	strings:
@@ -7981,7 +7981,7 @@ rule PUA_VULN_Driver_Trendmicroinc_Tmcommsys_Aegis_A802 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "a8027daa6facf1ff81405daf6763249e9acf232a1a191b6bf106711630e6188e"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "9cb0be23-e1d9-5698-bde2-81a870f81f83"
 	strings:
@@ -8005,7 +8005,7 @@ rule PUA_VULN_Driver_Avgtechnologiesczsro_Aswarpotsys_Avginternetsecuritysystem_
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "0f016c80c4938fbcd47a47409969b3925f54292eba2ce01a8e45222ce8615eb8"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "0328757c-e561-567c-b7ad-7e6bcba19bb5"
 	strings:
@@ -8029,7 +8029,7 @@ rule PUA_VULN_Driver_Sunmicrosystemsinc_Vboxdrvsys_Sunvirtualbox_R_7539 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "7539157df91923d4575f7f57c8eb8b0fd87f064c919c1db85e73eebb2910b60c"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "5ccaf486-04c4-5066-b307-e76b6e484d01"
 	strings:
@@ -8053,7 +8053,7 @@ rule PUA_VULN_Driver_Interfacecorporation_Cpxcsys_Gpcxc_1183 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "11832c345e9898c4f74d3bf8f126cf84b4b1a66ad36135e15d103dbf2ac17359"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "cd8eccb8-d106-514c-8b92-7d5016d9a182"
 	strings:
@@ -8077,7 +8077,7 @@ rule PUA_VULN_Driver_Trendmicroinc_Tmcommsys_Trendmicroeyes_478D {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "478d855b648ef4501d3b08b3b10e94076ac67546b0ce86b454324f1bf9a78aa0"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "13ee4d76-b778-593e-85e6-8402d01352e8"
 	strings:
@@ -8101,7 +8101,7 @@ rule PUA_VULN_Driver_Trendmicroinc_Tmcommsys_Activeclean_A903 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "a903f329b70f0078197cb7683aae1bb432eaf58572fe572f7cb4bc2080042d7e"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "3142d323-869f-5e25-b860-da2c34f659ce"
 	strings:
@@ -8126,7 +8126,7 @@ rule PUA_VULN_Driver_Sysinternalswwwsysinternalscom_Procexpsys_Processexplorer_3
 		hash = "3ff39728f1c11d1108f65ec5eb3d722fd1a1279c530d79712e0d32b34880baaa"
 		hash = "86721ee8161096348ed3dbe1ccbf933ae004c315b1691745a8af4a0df9fed675"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "ce58b5cb-437a-56b2-8ccb-9399ce2ef6c3"
 	strings:
@@ -8150,7 +8150,7 @@ rule PUA_VULN_Driver_Realixtm_Hwinfosys_Hwinfokerneldriver_1B17 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "1b17d12076d047e74d15e6e51e10497ad49419bec7fbe93386c57d3efbaadc0b"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "f9c35fdf-7048-53b3-bff2-b30f283eadc6"
 	strings:
@@ -8174,7 +8174,7 @@ rule PUA_VULN_Driver_Novellinc_Novellxtier_6CF1 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "6cf1cac0e97d30bb445b710fd8513879678a8b07be95d309cbf29e9b328ff259"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "4226b41f-4828-558b-b990-fd63dbc5b2e3"
 	strings:
@@ -8197,7 +8197,7 @@ rule PUA_VULN_Driver_Tenasyscorporation_Rtifsys_Intime_EAE5 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "eae5c993b250dcc5fee01deeb30045b0e5ee7cf9306ef6edd8c58e4dc743a8ed"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "bd54bf19-8af7-5afb-b861-e1ecb145ca1a"
 	strings:
@@ -8221,7 +8221,7 @@ rule PUA_VULN_Driver_Sysinternalswwwsysinternalscom_Procexpsys_Processexplorer_B
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "bdbceca41e576841cad2f2b38ee6dbf92fd77fbbfdfe6ecf99f0623d44ef182c"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "a101f69b-ca19-5aeb-a168-1a10dbd6ec12"
 	strings:
@@ -8245,7 +8245,7 @@ rule PUA_VULN_Driver_Databaseharborsoftware_Sysinfodetectorxsys_Sysinfodetector_
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "45e5977b8d5baec776eb2e62a84981a8e46f6ce17947c9a76fa1f955dc547271"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "5d65c0b6-176b-5c11-996d-2caae24c95af"
 	strings:
@@ -8271,7 +8271,7 @@ rule PUA_VULN_Driver_Elaboratebytesag_Elbycdio_Cdrtools_7048 {
 		hash = "d80714d87529bb0bc7abcc12d768c43a697fbca59741c38fa0b46900da4db30e"
 		hash = "fed0fe2489ae807913be33827b3b11359652a127e33b64464cc570c05abd0d17"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "adc55873-9711-5304-97d4-037174c036ff"
 	strings:
@@ -8295,7 +8295,7 @@ rule PUA_VULN_Driver_Trendmicroinc_Tmcommsys_Trendmicroeyes_7837 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "7837cb350338c4958968d06b105466da6518f5bb522a6e70e87c0cad85128408"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "47963173-d9a8-5a16-9959-d99e6e8920f3"
 	strings:
@@ -8319,7 +8319,7 @@ rule PUA_VULN_Driver_Trendmicroinc_Tmelsys_Trendmicroearlylaunchantimalwaredrive
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "e505569892551b2ba79d8792badff0a41faea033e8d8f85c3afea33463c70bd9"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "03f8b653-0ecc-5161-935e-5f670fd54bb1"
 	strings:
@@ -8343,7 +8343,7 @@ rule PUA_VULN_Driver_Ncrcorporation_Radhwmgrsys_Ncrcorporationhardwaremanagerdri
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "df96d844b967d404e58a12fc57487abc24cd3bd1f8417acfe1ce1ee4a0b0b858"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "e5a0a70b-13ea-584f-a7f8-387ca23b9ecd"
 	strings:
@@ -8367,7 +8367,7 @@ rule PUA_VULN_Driver_Avgtechnologiesczsro_Aswarpotsys_Avginternetsecuritysystem_
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "0b2ad05939b0aabbdc011082fad7960baa0c459ec16a2b29f37c1fa31795a46d"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "9e448b85-4455-5a80-9147-e6c83b1427aa"
 	strings:
@@ -8391,7 +8391,7 @@ rule PUA_VULN_Driver_Tenasyscorporation_Rtifsys_Intime_BA40 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "ba40b1fc798c2f78165e78997b4baf3d99858ee39a372ca6fbc303057793e50d"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "a932bccb-6c13-5d78-afab-ecca0d072815"
 	strings:
@@ -8415,7 +8415,7 @@ rule PUA_VULN_Driver_Elaboratebytesag_Elbycdio_Cdrtools_828A {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "828a18b16418c021b6c4aa8c6d54cef4e815efca0d48b9ff14822f9ccb69dff2"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "0ff55ef5-4de8-53e9-b10e-2c3eda501fa7"
 	strings:
@@ -8439,7 +8439,7 @@ rule PUA_VULN_Driver_Sunmicrosystemsinc_Vboxusbmonsys_Virtualboxusbmonitordriver
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "8a2482e19040d591c7cec5dfc35865596ce0154350b5c4e1c9eecc86e7752145"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "f1c042e9-1bbe-5a21-9a46-519c93cb7b2c"
 	strings:
@@ -8463,7 +8463,7 @@ rule PUA_VULN_Driver_Copyright_Advancedmalwareprotection_6F55 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "6f55c148bb27c14408cf0f16f344abcd63539174ac855e510a42d78cfaec451c"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "6eb82ac7-9544-5554-b7af-557dd843d29d"
 	strings:
@@ -8486,7 +8486,7 @@ rule PUA_VULN_Driver_Elaboratebytesag_Elbycdio_Cdrtools_0DC4 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "0dc4ff96d7e7db696e0391c5a1dda92a0b0aedbf1b0535bf5d62ebeec5b2311c"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "80f3a10e-1943-522d-a881-4e67bc908de3"
 	strings:
@@ -8534,7 +8534,7 @@ rule PUA_VULN_Driver_Elaboratebytesag_Elbycdio_Cdrtools_EEA5 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "eea53103e7a5a55dc1df79797395a2a3e96123ebd71cdd2db4b1be80e7b3f02b"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "2942b5b0-7270-5b7a-98f7-beee11e7aa57"
 	strings:
@@ -8558,7 +8558,7 @@ rule PUA_VULN_Driver_Elaboratebytesag_Elbycdio_Cdrtools_9CA5 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "9ca586b49135166eea00c6f83329a2d134152e0e9423822a51c13394265b6340"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "41660c6a-2c4c-5362-94cc-f701eb939870"
 	strings:
@@ -8582,7 +8582,7 @@ rule PUA_VULN_Driver_Realixtm_Hwinfosys_Hwinfokerneldriver_4E54 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "4e54e98df13110aac41f3207e400cce2a00df29ce18c32186e536c1de25a75ce"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "d6f57b92-e6fe-5723-9fbf-ee7ccc3aa5a2"
 	strings:
@@ -8606,7 +8606,7 @@ rule PUA_VULN_Driver_Intelcorporation_Iqvwsys_Intelriqvwsys_2D2C {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "2d2c7ee9547738a8a676ab785c151e8b48ed40fe7cf6174650814c7f5f58513b"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "f2aefc0c-b851-5341-acee-20d02c838548"
 	strings:
@@ -8630,7 +8630,7 @@ rule PUA_VULN_Driver_Almicosoftware_Sfdrvxsys_Speedfan_X_F4EE {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "f4ee803eefdb4eaeedb3024c3516f1f9a202c77f4870d6b74356bbde32b3b560"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "efacff94-b2cd-55b8-94ef-076b29aba00d"
 	strings:
@@ -8654,7 +8654,7 @@ rule PUA_VULN_Driver_Elaboratebytesag_Elbycdio_Cdrtools_5CFA {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "5cfad3d473961763306d72c12bd5ae14183a1a5778325c9acacca764b79ca185"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "a563b3de-1a05-55bf-ae93-03e84ef1cb26"
 	strings:
@@ -8703,7 +8703,7 @@ rule PUA_VULN_Driver_Nvidiacorp_Nvoclocksys_Nvidiasystemutilitydriver_AFDA {
 		hash = "afda5af5f210336061bff0fab0ed93ee495312bed639ec5db56fbac0ea8247d3"
 		hash = "b2364c3cf230648dad30952701aef90acfc9891541c7e154e30c9750da213ed1"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "9a6e76da-aff1-5944-a5ce-a056f3f013c4"
 	strings:
@@ -8728,7 +8728,7 @@ rule PUA_VULN_Driver_Interfacecorporation_Cpxcsys_Gpcxcdiobmpcicpci_6386 {
 		hash = "63865f04c1150655817ed4c9f56ad9f637d41ebd2965b6127fc7c02757a7800e"
 		hash = "9c8ed1506b3e35f5eea6ac539e286d46ef76ddbfdfc5406390fd2157c762ce91"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "b6d09923-9ea3-56a0-9692-ee2cf00545e7"
 	strings:
@@ -8777,7 +8777,7 @@ rule PUA_VULN_Driver_Arthurliberman_Alsysiosys_Alsysio_119C {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "119c48b79735fda0ecd973d77d9bdc6b329960caed09b38ab454236ca039d280"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "abb75d3f-eeb2-5ae7-976a-3f9e8627d6ca"
 	strings:
@@ -8801,7 +8801,7 @@ rule PUA_VULN_Driver_Tgsoftsas_Viragtsys_Viritagentsystem_263E {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "263e8f1e20612849aea95272da85773f577fd962a7a6d525b53f43407aa7ad24"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "2ff1ee8e-cd67-58e7-b301-e1f7712b6031"
 	strings:
@@ -8825,7 +8825,7 @@ rule PUA_VULN_Driver_Almicosoftware_Sfdrvxsys_Speedfan_X_88FB {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "88fb0a846f52c3b680c695cd349bf56151a53a75a07b8b0b4fe026ab8aa0a9af"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "b97c6cc0-76f2-56a2-9725-672ac9f6aa9b"
 	strings:
@@ -8849,7 +8849,7 @@ rule PUA_VULN_Driver_Msi_Ntiolibsys_Ntiolib_E839 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "e83908eba2501a00ef9e74e7d1c8b4ff1279f1cd6051707fd51824f87e4378fa"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "8a7a82a3-f24e-5887-9d95-a997179616d9"
 	strings:
@@ -8873,7 +8873,7 @@ rule PUA_VULN_Driver_Hilschergesellschaftfrsystemaoutomationmbh_Physmemsys_Physi
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "c299063e3eae8ddc15839767e83b9808fd43418dc5a1af7e4f44b97ba53fbd3d"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "1759efbf-dabf-5790-a624-9e344884f98c"
 	strings:
@@ -8897,7 +8897,7 @@ rule PUA_VULN_Driver_Tenasyscorporation_Rtifsys_Intime_4CE8 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "4ce8583768720be90fae66eed3b6b4a8c7c64e033be53d4cd98246d6e06086d0"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "b9e35ec1-d960-5b7a-9461-93b206ded648"
 	strings:
@@ -8921,7 +8921,7 @@ rule PUA_VULN_Driver_Advancedmicrodevices_Amdryzenmasterdriversys_Amdryzenmaster
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "af1011c76a22af7be97a0b3e0ce11aca0509820c59fa7c8eeaaa1b2c0225f75a"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "f80640c2-ec8d-5350-ba26-4dc6974816f2"
 	strings:
@@ -8945,7 +8945,7 @@ rule PUA_VULN_Driver_Elaboratebytesag_Elbycdio_Cdrtools_ADA4 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "ada4e42bf5ef58ef1aad94435441003b1cc1fcaa5d38bfdbe1a3d736dc451d47"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "55ef1733-e9e8-5c60-8461-233e4fa4f0ae"
 	strings:
@@ -8969,7 +8969,7 @@ rule PUA_VULN_Driver_Tgsoftsas_Viragtsys_Viritagentsystem_9B2F {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "9b2f051ac901ab47d0012a1002cb8b2db28c14e9480c0dd55e1ac11c81ba9285"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "d2e1c8d4-b8a7-5a0d-817a-f68ddda1c652"
 	strings:
@@ -9016,7 +9016,7 @@ rule PUA_VULN_Driver_Cyreninc_Amp_Cyrenamp_CBB8 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "cbb8239a765bf5b2c1b6a5c8832d2cab8fef5deacadfb65d8ed43ef56d291ab6"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "a2b01649-d98b-5d99-9fb3-e9a648db62ad"
 	strings:
@@ -9040,7 +9040,7 @@ rule PUA_VULN_Driver_Netfiltersdkcom_Lgdcatchersys_Netfiltersdk_0C42 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "0c42fe45ffa9a9c36c87a7f01510a077da6340ffd86bf8509f02c6939da133c5"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "3659a46f-25cf-5f9f-9ac5-578e2ffa6e45"
 	strings:
@@ -9064,7 +9064,7 @@ rule PUA_VULN_Driver_Supermicrocomputerinc_Superbmc_Superbmc_F843 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "f8430bdc6fd01f42217d66d87a3ef6f66cb2700ebb39c4f25c8b851858cc4b35"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "bf870b5d-ab2d-587d-a7ce-da7a02960d2c"
 	strings:
@@ -9088,7 +9088,7 @@ rule PUA_VULN_Driver_Avgtechnologiesczsro_Aswarpotsys_Avginternetsecuritysystem_
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "1023dcd4c80db19e9f82f95b1c5e1ddb60db7ac034848dd5cc1c78104a6350f4"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "45f59f43-b8eb-5c58-a386-a7bb19a88253"
 	strings:
@@ -9136,7 +9136,7 @@ rule PUA_VULN_Driver_Nvidiacorp_Nvoclocksys_Nvidiasystemutilitydriver_AE3A {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "ae3a6a0726f667658fc3e3180980609dcb31bdbf833d7cb76ba5d405058d5156"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "9c9c668c-f83c-5166-a4ae-717709df5e70"
 	strings:
@@ -9160,7 +9160,7 @@ rule PUA_VULN_Driver_Almicosoftware_Sfdrvxsys_Speedfan_X_AD23 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "ad23d77a38655acb71216824e363df8ac41a48a1a0080f35a0d23aa14b54460b"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "df1de7d1-dd2a-5c6c-980d-a080b343f4f7"
 	strings:
@@ -9184,7 +9184,7 @@ rule PUA_VULN_Driver_Windowsrddkprovider_Rtportsys_Windowsrddkdriver_6F80 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "6f806a9de79ac2886613c20758546f7e9597db5a20744f7dd82d310b7d6457d0"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "8ed20998-ff6a-56d1-aa40-b6b35f308cbd"
 	strings:
@@ -9208,7 +9208,7 @@ rule PUA_VULN_Driver_Realtek_Rtkiowxsys_Realtekiodriver_B205 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "b205835b818d8a50903cf76936fcf8160060762725bd74a523320cfbd091c038"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "0246761e-08b5-557b-950c-598083488d4f"
 	strings:
@@ -9232,7 +9232,7 @@ rule PUA_VULN_Driver_Filseclabcorporation_Filnk_Filseclabdynamicdefensesystem_AE
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "ae55a0e93e5ef3948adecf20fa55b0f555dcf40589917a5bfbaa732075f0cc12"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "cedb7acf-a1a9-566c-becd-f3e9952a9a3d"
 	strings:
@@ -9256,7 +9256,7 @@ rule PUA_VULN_Driver_Sisoftware_Sandra_Sisoftwaresandra_CBF7 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "cbf74bed1a4d3d5819b7c50e9d91e5760db1562d8032122edac6f0970f427183"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "b6cf6e40-1414-57a4-839a-7bd45e33b6c8"
 	strings:
@@ -9280,7 +9280,7 @@ rule PUA_VULN_Driver_Nvidiacorp_Nvoclocksys_Nvidiasystemutilitydriver_A475 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "a47555d04b375f844073fdcc71e5ccaa1bbb201e24dcdebe2399e055e15c849f"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "54901649-06c2-5bcb-a725-8a4d206dc00c"
 	strings:
@@ -9305,7 +9305,7 @@ rule PUA_VULN_Driver_Novellinc_Novellxtier_66F8 {
 		hash = "66f8bd2b29763acfbb7423f4c3c9c3af9f3ca4113bd580ab32f6e3ee4a4fc64e"
 		hash = "7f84f009704bc36f0e97c7be3de90648a5e7c21b4f870e4f210514d4418079a0"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "4ced2cc9-9068-5e5f-a9c6-f091b4550028"
 	strings:
@@ -9328,7 +9328,7 @@ rule PUA_VULN_Driver_Windowsrwinddkprovider_Dcprotectsys_Dcprotectrwinxdriver_55
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "55b5bcbf8fb4e1ce99d201d3903d785888c928aa26e947ce2cdb99eefd0dae03"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "91f857f9-14eb-5b6d-8aed-41c2dae736e1"
 	strings:
@@ -9379,7 +9379,7 @@ rule PUA_VULN_Driver_Filseclabcorporation_Filwfp_Filseclabfirewall_490C {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "490cfbb540dcd70b7bff4fdd62e7ed7400bbfebaf5083523d49f7184670f7b9a"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "ca80dd10-59cc-576d-a077-01dff115016f"
 	strings:
@@ -9403,7 +9403,7 @@ rule PUA_VULN_Driver_Asrockincorporation_Asrautochkupddrvsys_Asrautochkupddrvdri
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "4ae42c1f11a98dee07a0d7199f611699511f1fb95120fabc4c3c349c485467fe"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "64fed65f-7b98-54a9-b84d-00401c4e4094"
 	strings:
@@ -9427,7 +9427,7 @@ rule PUA_VULN_Driver_Razerinc_Rzpnk_Rzpnk_9E34 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "9e3430d5e0e93bc4a5dccc985053912065e65722bfc2eaf431bc1da91410434c"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "17aba336-885e-556a-a05e-9cba2ddbf656"
 	strings:
@@ -9475,7 +9475,7 @@ rule PUA_VULN_Driver_Trendmicroinc_Tmcommsys_Trendmicroeyes_BCFC {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "bcfc2c9883e6c1b8429be44cc4db988a9eecb544988fbd756d18cfca6201876f"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "aabd529a-516f-5e7f-85e2-b7fa207b89cd"
 	strings:
@@ -9523,7 +9523,7 @@ rule PUA_VULN_Driver_Trendmicroinc_Tmcommsys_Trendmicroeyes_DBC6 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "dbc604b4e01362a3e51357af4a87686834fe913852a4e0a8c0d4c1a0f7d076ed"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "9a004873-765d-5db7-87e1-8796286635e3"
 	strings:
@@ -9547,7 +9547,7 @@ rule PUA_VULN_Driver_Corsairmemoryinc_Corsairllaccess_Corsairllaccess_F15A {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "f15ae970e222ce06dbf3752b223270d0e726fb78ebec3598b4f8225b5a0880b1"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "ec067130-dde8-58a8-884f-eeda3c7adf57"
 	strings:
@@ -9571,7 +9571,7 @@ rule PUA_VULN_Driver_Trendmicroinc_Tmcommsys_Trendmicroeyes_4E37 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "4e37592a2a415f520438330c32cfbdbd6af594deef5290b2fa4b9722b898ff69"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "c827a2fc-e533-5113-a7e5-8ae4f5718d63"
 	strings:
@@ -9595,7 +9595,7 @@ rule PUA_VULN_Driver_Trendmicroinc_Tmcommsys_Trendmicroeyes_ECD0 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "ecd07df7ad6fee9269a9e9429eb199bf3e24cf672aa1d013b7e8d90d75324566"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "f683f7c5-15cb-5e1b-9d6e-4261c85a581a"
 	strings:
@@ -9619,7 +9619,7 @@ rule PUA_VULN_Driver_Realixtm_Hwinfosys_Hwinfokerneldriver_6701 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "6701433861742c08eb50f1e785962378143ad5b6c374ac29118168599f8a0f1c"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "89f292a0-04cd-5c07-9c43-9fef78748ef4"
 	strings:
@@ -9643,7 +9643,7 @@ rule PUA_VULN_Driver_Radiantsystemsinc_Radhwmgrsys_Radiantsystemsinchardwaremana
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "00c3e86952eebb113d91d118629077b3370ebc41eeacb419762d2de30a43c09c"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "1903bced-7391-5d95-a71b-a2657286b5cd"
 	strings:
@@ -9691,7 +9691,7 @@ rule PUA_VULN_Driver_Avastsoftware_Aswarpot_Avastantivirus_36E3 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "36e3127f045ef1fa7426a3ff8c441092d3b66923d2b69826034e48306609e289"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "6ea52f09-df49-5bc4-a3bc-34a80e78b739"
 	strings:
@@ -9715,7 +9715,7 @@ rule PUA_VULN_Driver_Trendmicroinc_Tmcommsys_Trendmicroeyes_FDA9 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "fda93c6e41212e86af07f57ca95db841161f00b08dae6304a51b467056e56280"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "d405ca94-8b2c-57cd-b6da-8dbfd5f8d858"
 	strings:
@@ -9739,7 +9739,7 @@ rule PUA_VULN_Driver_Realixtm_Hwinfosys_Hwinfokerneldriver_6E9E {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "6e9e9e0b9a23deec5f28dc45f0bbe7423565f037f74be2957e82e5f72c886094"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "8ec4875c-4f84-5706-81c8-9dd94dccb962"
 	strings:
@@ -9763,7 +9763,7 @@ rule PUA_VULN_Driver_Elaboratebytesag_Elbycdio_Cdrtools_1228 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "1228d0b6b4f907384346f64e918cc28021fe1cd7d4e39687bca34a708998261a"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "a46d53f7-ddac-5597-be0d-0e05232bbaec"
 	strings:
@@ -9787,7 +9787,7 @@ rule PUA_VULN_Driver_Biostargroup_Iodriver_Biostariodriver_D205 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "d205286bffdf09bc033c09e95c519c1c267b40c2ee8bab703c6a2d86741ccd3e"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "ea90277d-696d-5674-b679-9a340359e853"
 	strings:
@@ -9812,7 +9812,7 @@ rule PUA_VULN_Driver_Windowsrwinddkprovider_Amifldrvsys_Windowsrwinddkdriver_38D
 		hash = "38d87b51f4b69ba2dae1477684a1415f1a3b578eee5e1126673b1beaefee9a20"
 		hash = "ffc72f0bde21ba20aa97bee99d9e96870e5aa40cce9884e44c612757f939494f"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "9c05031d-2062-53fb-982c-f874bf902b48"
 	strings:
@@ -9861,7 +9861,7 @@ rule PUA_VULN_Driver_Adlicesoftware_Truesight_Truesight_BFC2 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "bfc2ef3b404294fe2fa05a8b71c7f786b58519175b7202a69fe30f45e607ff1c"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "89e4602a-9233-5955-9edb-c09fb2b01376"
 	strings:
@@ -9885,7 +9885,7 @@ rule PUA_VULN_Driver_Nvidiacorp_Nvoclocksys_Nvidiasystemutilitydriver_87B4 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "87b4c5b7f653b47c9c3bed833f4d65648db22481e9fc54aa4a8c6549fa31712b"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "3c2a3d3b-ec7f-509d-a00a-0bb1b73f50cf"
 	strings:
@@ -9934,7 +9934,7 @@ rule PUA_VULN_Driver_Trendmicroinc_Tmcommsys_Trendmicroeyes_12ED {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "12eda8b65ed8c1d80464a0c535ea099dffdb4981c134294cb0fa424efc85ee56"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "d8599978-d388-5b67-99ff-d4bde156b433"
 	strings:
@@ -9958,7 +9958,7 @@ rule PUA_VULN_Driver_Realixtm_Hwinfosys_Hwinfokerneldriver_FF1C {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "ff1ccef7374a1a5054a6f4437e3e0504b14ed76e17090cc6b1a4ec0e2da427a5"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "2c04159c-312f-52a5-8a6c-3fc8346dda5e"
 	strings:
@@ -9982,7 +9982,7 @@ rule PUA_VULN_Driver_Avastsoftware_Aswarpotsys_Avastantivirus_EBE2 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "ebe2e9ec6d5d94c2d58fbcc9d78c5f0ee7a2f2c1aed6d1b309f383186d11dfa3"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "6d854b08-4675-53c5-9d7f-753c94310df0"
 	strings:
@@ -10006,7 +10006,7 @@ rule PUA_VULN_Driver_Novellinc_Novellxtierforwindows_V_CA34 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "ca34f945117ec853a713183fa4e8cf85ea0c2c49ca26e73d869fee021f7b491d"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "326a5e40-0706-5daf-b1a5-8bcff8b3fcae"
 	strings:
@@ -10032,7 +10032,7 @@ rule PUA_VULN_Driver_Razerinc_Rzpnk_Rzpnk_46D1 {
 		hash = "d59cc3765a2a9fa510273dded5a9f9ac5190f1edf24a00ffd6a1bbd1cb34c757"
 		hash = "dafa4459d88a8ab738b003b70953e0780f6b8f09344ce3cd631af70c78310b53"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "af2cb913-c98c-5d29-9822-095df2e8c270"
 	strings:
@@ -10080,7 +10080,7 @@ rule PUA_VULN_Driver_Trendmicroinc_Tmcommsys_Trendmicroeyes_1C12 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "1c1251784e6f61525d0082882a969cb8a0c5d5359be22f5a73e3b0cd38b51687"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "14390895-6fae-5e00-9d0d-76347782873c"
 	strings:
@@ -10104,7 +10104,7 @@ rule PUA_VULN_Driver_Trendmicroinc_Tmcommsys_Trendmicroaegis_4BC0 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "4bc0921ffd4acc865525d3faf98961e8decc5aec4974552cbbf2ae8d5a569de4"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "da911735-e7b3-5721-8254-958f25b0efa1"
 	strings:
@@ -10128,7 +10128,7 @@ rule PUA_VULN_Driver_Iobitinformationtechnology_Iobitunlockersys_Unlocker_F85C {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "f85cca4badff17d1aa90752153ccec77a68ad282b69e3985fdc4743eaea85004"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "a9cbfdc3-6c84-5c6f-98a9-8cf77cc32d9d"
 	strings:
@@ -10152,7 +10152,7 @@ rule PUA_VULN_Driver_Novellinc_Novellxtierforwindows_V_C190 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "c190e4a7f1781ec9fa8c17506b4745a1369dcdf174ce07f85de1a66cf4b5ed8a"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "9a9903d6-bdab-5694-9e26-66a797e299d5"
 	strings:
@@ -10175,7 +10175,7 @@ rule PUA_VULN_Driver_Sysinternalswwwsysinternalscom_Procexpsys_Processexplorer_9
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "9b6a84f7c40ea51c38cc4d2e93efb3375e9d98d4894a85941190d94fbe73a4e4"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "8fc2f891-9898-551b-8a21-5222af319764"
 	strings:
@@ -10199,7 +10199,7 @@ rule PUA_VULN_Driver_Avgtechnologiesczsro_Aswarpotsys_Avginternetsecuritysystem_
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "7d43769b353d63093228a59eb19bba87ce6b552d7e1a99bf34a54eee641aa0ea"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "6c041a1a-b6f2-50f1-a079-1a4abc0c1f37"
 	strings:
@@ -10224,7 +10224,7 @@ rule PUA_VULN_Driver_Avastsoftware_Ngiodriversys_Avastng_7337 {
 		hash = "733789d0a253e8d80cc3240e365b8d4274e510e36007f6e4b5fd13b07b084c3e"
 		hash = "d1463b7fec911c10a8c96d84eb7c0f9e95fa488d826647a591a38c0593f812a4"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "69622a5d-bccf-51cc-8e8b-f1792c89275a"
 	strings:
@@ -10248,7 +10248,7 @@ rule PUA_VULN_Driver_Trendmicroinc_Tmcommsys_Aegis_ADC1 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "adc10de960f40fa9f6e28449748250fa9ddfd331115b77a79809a50c606753ee"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "77819373-6f49-56bc-8636-d25cd75491b7"
 	strings:
@@ -10273,7 +10273,7 @@ rule PUA_VULN_Driver_Windowsrwinddkprovider_Sbiosiosys_Samsungrbiosiodriver_1E24
 		hash = "1e24c45ce2672ee403db34077c88e8b7d7797d113c6fd161906dce3784da627d"
 		hash = "39336e2ce105901ab65021d6fdc3932d3d6aab665fe4bd55aa1aa66eb0de32f0"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "e8515bb1-cf81-510a-9d48-7fd353c6c37a"
 	strings:
@@ -10297,7 +10297,7 @@ rule PUA_VULN_Driver_Avgtechnologiesczsro_Aswarpot_Avginternetsecuritysystem_949
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "94911fe6f2aba9683b10353094caf71ee4a882de63b4620797629d79f18feec5"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "1ac2562c-9d06-5372-bc45-e9491a7bfeea"
 	strings:
@@ -10321,7 +10321,7 @@ rule PUA_VULN_Driver_Fujitsulimited_Advdrvsys_Microsoftrwindowsroperatingsystem_
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "04a85e359525d662338cae86c1e59b1d7aa9bd12b920e8067503723dc1e03162"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "fa878fd1-9d19-561e-bd01-b4693a48f480"
 	strings:
@@ -10344,7 +10344,7 @@ rule PUA_VULN_Driver_Advancedmicrodevices_Amdryzenmasterdriversys_Amdryzenmaster
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "ff9623317287358440ec67da9ba79994d9b17b99ffdd709ec836478fe1fc22a5"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "aa757ead-9ab0-5c5f-ba50-f310130e3d08"
 	strings:
@@ -10368,7 +10368,7 @@ rule PUA_VULN_Driver_Sunmicrosystemsinc_Vboxtapsys_Virtualboxhostinterfacenetwor
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "cfa28e2f624f927d4cbd2952306570d86901d2f24e3d07cc6277e98289d09783"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "657161e9-b714-5bd9-bbb7-5ad7df6a83c5"
 	strings:
@@ -10393,7 +10393,7 @@ rule PUA_VULN_Driver_Generalelectriccompany_Gedevicedriver_Proficymachineedition
 		hash = "a369942ce8d4b70ebf664981e12c736ec980dbe5a74585dd826553c4723b1bce"
 		hash = "ae73dd357e5950face9c956570088f334d18464cd49f00c56420e3d6ff47e8dc"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "c9951c04-1a18-53df-abaa-bfcd7c0a1aec"
 	strings:
@@ -10417,7 +10417,7 @@ rule PUA_VULN_Driver_Avastsoftware_Ngiodriversys_Avastng_85FD {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "85fdd255c5d7add25fd7cd502221387a5e11f02144753890218dd31a8333a1a3"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "50552007-935f-5476-a596-6052030c08c4"
 	strings:
@@ -10441,7 +10441,7 @@ rule PUA_VULN_Driver_Elaboratebytesag_Elbycdio_Cdrtools_7CF7 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "7cf756afcaf2ce4f8fb479fdede152a17eabf4c5c7c329699dab026a4c1d4fd0"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "7114725c-9cca-53c3-8902-79d83386fef4"
 	strings:
@@ -10465,7 +10465,7 @@ rule PUA_VULN_Driver_Sysinternalswwwsysinternalscom_Procexpsys_7795 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "77950e2a40ac0447ae7ee1ee3ef1242ce22796a157074e6f04e345b1956e143c"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "84866b07-19cc-5c75-acc3-7640adcf68e8"
 	strings:
@@ -10489,7 +10489,7 @@ rule PUA_VULN_Driver_Sisoftware_Sandra_Sisoftwaresandra_B019 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "b019ebd77ac19cdd72bba3318032752649bd56a7576723a8ae1cccd70ee1e61a"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "4edbf604-a98c-5877-8385-eff85575daa4"
 	strings:
@@ -10513,7 +10513,7 @@ rule PUA_VULN_Driver_Advancedmicrodevicesinc_Amdpowerprofilersys_Amduprof_0AF5 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "0af5ccb3d33a9ba92071c9637be6254030d61998733a5eb3583e865e17844e05"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "6475e885-711f-53ea-9ab6-cdb45b3a0917"
 	strings:
@@ -10537,7 +10537,7 @@ rule PUA_VULN_Driver_Realtek_Rtkiosys_Realtekiodriver_074A {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "074ae477c8c7ae76c6f2b0bf77ac17935a8e8ee51b52155d2821d93ab30f3761"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "2cb53106-382d-5645-a72c-28a64112bb47"
 	strings:
@@ -10561,7 +10561,7 @@ rule PUA_VULN_Driver_Msi_Ntiolibsys_Ntiolib_98B7 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "98b734dda78c16ebcaa4afeb31007926542b63b2f163b2f733fa0d00dbb344d8"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "f827cf5e-23c7-5db8-9949-14382788bbdd"
 	strings:
@@ -10585,7 +10585,7 @@ rule PUA_VULN_Driver_Novellinc_Novellxtierforwindows_V_7A2C {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "7a2cd1dc110d014165c001ce65578da0c0c8d7d41cc1fa44f974e8a82296fc25"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "eae98a64-3478-55fc-b839-7a1ec0f1521d"
 	strings:
@@ -10608,7 +10608,7 @@ rule PUA_VULN_Driver_Zemanaltd_Zam_9A95 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "9a95a70f68144980f2d684e96c79bdc93ebca1587f46afae6962478631e85d0c"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "de7c3f85-1101-58c2-882b-e7e59d95fdd8"
 	strings:
@@ -10629,7 +10629,7 @@ rule PUA_VULN_Driver_Intelcorporation_Iqvwsys_Intelriqvwsys_19BF {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "19bf0d0f55d2ad33ef2d105520bde8fb4286f00e9d7a721e3c9587b9408a0775"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "4e733353-21f8-5a32-b735-fccd3ffba831"
 	strings:
@@ -10653,7 +10653,7 @@ rule PUA_VULN_Driver_Zemanaltd_Zam_2BBC {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "2bbc6b9dd5e6d0327250b32305be20c89b19b56d33a096522ee33f22d8c82ff1"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "171ebc5a-3e8a-5771-8960-b623f6581759"
 	strings:
@@ -10674,7 +10674,7 @@ rule PUA_VULN_Driver_Logitechinc_Lvavsys_Logitechwebcamsoftware_E86C {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "e86cb77de7b6a8025f9a546f6c45d135f471e664963cf70b381bee2dfd0fdef4"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "3402e3fc-82be-577d-a297-fcae7539bcfc"
 	strings:
@@ -10698,7 +10698,7 @@ rule PUA_VULN_Driver_Getactechnologycorporation_Mtcbsvsys_Getacsystemserviceprov
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "e6d1ee0455068b74cf537388c874acb335382876aa9d74586efb05d6cc362ae5"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "8634c295-d4b3-5f35-8ed3-4b11936593f9"
 	strings:
@@ -10722,7 +10722,7 @@ rule PUA_VULN_Driver_Hpinc_Hpportioxsys_Hpportio_C505 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "c5050a2017490fff7aa53c73755982b339ddb0fd7cef2cde32c81bc9834331c5"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "2fb75598-3743-50c5-b9cf-d0e928f0c57c"
 	strings:
@@ -10746,7 +10746,7 @@ rule PUA_VULN_Driver_Realtek_Rtkiowxsys_Realtekiodriver_AB8F {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "ab8f2217e59319b88080e052782e559a706fa4fb7b8b708f709ff3617124da89"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "fd0941e8-747f-5337-aaf2-f819e32b8884"
 	strings:
@@ -10770,7 +10770,7 @@ rule PUA_VULN_Driver_Avgtechnologiesczsro_Aswarpot_Avginternetsecuritysystem_2CE
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "2ce81759bfa236913bbbb9b2cbc093140b099486fd002910b18e2c6e31fdc4f1"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "e7cfd1c7-bd56-5fb1-8e6a-bc49b67b7c2c"
 	strings:
@@ -10794,7 +10794,7 @@ rule PUA_VULN_Driver_Innotekgmbh_Vboxtapsys_Virtualboxhostinterfacenetworkingdri
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "994f322def98c99aec7ea0036ef5f4b802120458782ae3867d116d55215c56e4"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "3e90f336-734c-53bd-bc82-5045a9eb1ed2"
 	strings:
@@ -10818,7 +10818,7 @@ rule PUA_VULN_Driver_Msi_Ntiolibsys_Ntiolib_9254 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "9254f012009d55f555418ff85f7d93b184ab7cb0e37aecdfdab62cfe94dea96b"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "ac7837d9-055e-502d-a497-fe96b0aa701d"
 	strings:
@@ -10842,7 +10842,7 @@ rule PUA_VULN_Driver_Windowsrwinddkprovider_Dcprotectsys_Dcprotectrwinxdriver_3A
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "3af9c376d43321e813057ecd0403e71cafc3302139e2409ab41e254386c33ecb"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "b44afa7f-6a0d-5cbd-ab2c-910d211f5cb0"
 	strings:
@@ -10867,7 +10867,7 @@ rule PUA_VULN_Driver_Intelcorporation_Iqvwsys_Intelriqvwsys_4429 {
 		hash = "4429f32db1cc70567919d7d47b844a91cf1329a6cd116f582305f3b7b60cd60b"
 		hash = "a59c40e7470b7003e8adfee37c77606663e78d7e3f2ebb8d60910af19924d8df"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "0ffa7a9b-5174-53df-a332-e8b9e460eb1b"
 	strings:
@@ -10891,7 +10891,7 @@ rule PUA_VULN_Driver_Realtek_Rtkiowxsys_Realtekiodriver_32E1 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "32e1a8513eee746d17eb5402fb9d8ff9507fb6e1238e7ff06f7a5c50ff3df993"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "52d07201-6af3-5675-a5f0-9b6a7bb39b28"
 	strings:
@@ -10915,7 +10915,7 @@ rule PUA_VULN_Driver_Micsystechnologycoltd_Msiosys_Msiodriverversion_X_43BA {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "43ba8d96d5e8e54cab59d82d495eeca730eeb16e4743ed134cdd495c51a4fc89"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "6db1af54-b12d-5213-b184-7df7f628882e"
 	strings:
@@ -10939,7 +10939,7 @@ rule PUA_VULN_Driver_Avgtechnologiesczsro_Aswarpotsys_Avginternetsecuritysystem_
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "1078af0c70e03ac17c7b8aa5ee03593f5decfef2f536716646a4ded1e98c153c"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "30ef7f0d-e6f4-5a98-87c2-286ac64c3886"
 	strings:
@@ -10963,7 +10963,7 @@ rule PUA_VULN_Driver_Gigabytetechnologycoltd_Gdrvsys_Gigabytesoftwaredriver_26C2
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "26c28746e947389856543837aa59a5b1f4697e5721a04d00aa28151a2659b097"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "dba48ad5-9b35-555e-814e-73b74f157b66"
 	strings:
@@ -10988,7 +10988,7 @@ rule PUA_VULN_Driver_Interfacecorporation_Cpxcsys_Gpcxcdiobmpcicpci_05C1 {
 		hash = "05c15a75d183301382a082f6d76bf3ab4c520bf158abca4433d9881134461686"
 		hash = "4b4ea21da21a1167c00b903c05a4e3af6c514ea3dfe0b5f371f6a06305e1d27f"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "da7c0052-5ff9-5257-a65f-7856f772b4c6"
 	strings:
@@ -11012,7 +11012,7 @@ rule PUA_VULN_Driver_Trendmicroinc_Tmcommsys_Trendmicroeyes_CC68 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "cc687fe3741bbde1dd142eac0ef59fd1d4457daee43cdde23bb162ef28d04e64"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "14971376-05dc-59c2-bce7-498eabb52678"
 	strings:
@@ -11036,7 +11036,7 @@ rule PUA_VULN_Driver_Tgsoftsas_Viragtsys_Viritagentsystem_A209 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "a2096b460e31451659b0dde752264c362f47254c8191930bc921ff16a4311641"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "e38fec7b-bc36-5fa5-a32e-fd82aa05dd19"
 	strings:
@@ -11060,7 +11060,7 @@ rule PUA_VULN_Driver_Windowsrcodenamelonghornddkprovider_Cpudriver_Windowsrcoden
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "159e7c5a12157af92e0d14a0d3ea116f91c09e21a9831486e6dc592c93c10980"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "4ca1b53c-7539-5e0e-8309-224a4a859480"
 	strings:
@@ -11084,7 +11084,7 @@ rule PUA_VULN_Driver_Proxydrvsys_Nn_0B20 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "0b205838a8271daea89656b1ec7c5bb7244c42a8b8000d7697e92095da6b9b94"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "cf4d7446-a97e-58b5-aea7-c77516abacf5"
 	strings:
@@ -11108,7 +11108,7 @@ rule PUA_VULN_Driver_Msi_Ntiolibsys_Ntiolib_1DDF {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "1ddfe4756f5db9fb319d6c6da9c41c588a729d9e7817190b027b38e9c076d219"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "54f03573-22a0-51ea-b3cd-201d27459cf1"
 	strings:
@@ -11132,7 +11132,7 @@ rule PUA_VULN_Driver_Trendmicroinc_Tmcommsys_Trendmicroeyes_654C {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "654c5ba47f74008c8f49cbb97988017eec8c898adc3bb851bc6e1fdf9dcf54ad"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "c2883a08-8832-514d-a472-e53370fe9a88"
 	strings:
@@ -11180,7 +11180,7 @@ rule PUA_VULN_Driver_Avgtechnologiesczsro_Aswarpotsys_Avginternetsecuritysystem_
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "6e0aa67cfdbe27a059cbd066443337f81c5b6d37444d14792d1c765d9d122dcf"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "140374de-63f5-5ea2-9546-9356d697f971"
 	strings:
@@ -11204,7 +11204,7 @@ rule PUA_VULN_Driver_Avgtechnologiesczsro_Aswarpotsys_Avginternetsecuritysystem_
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "a2f45d95d54f4e110b577e621fefa0483fa0e3dcca14c500c298fb9209e491c1"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "c7b13c18-84a2-5362-bd10-a80c001c6efc"
 	strings:
@@ -11228,7 +11228,7 @@ rule PUA_VULN_Driver_Advancedmicrodevices_Aoddriversys_Amdoverdriveservicedriver
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "81d54ebef1716e195955046ffded498a5a7e325bf83e7847893aa3b0b3776d05"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "8ad51684-d220-51ff-ab94-3a4326f514ab"
 	strings:
@@ -11252,7 +11252,7 @@ rule PUA_VULN_Driver_Realixtm_Hwinfosys_Hwinfokerneldriver_EC9B {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "ec9bd7fb90c3a2aa4605bd73fe1f74399e2cda75fd4c5fff84660ad4f797c4fe"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "a77a77da-6373-5298-86c3-88503aa6a7e5"
 	strings:
@@ -11276,7 +11276,7 @@ rule PUA_VULN_Driver_Sisoftware_Sandra_Sisoftwaresandra_D7C7 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "d7c79238f862b471740aff4cc3982658d1339795e9ec884a8921efe2e547d7c3"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "37c763dd-7375-518a-afc8-d3ca5623987e"
 	strings:
@@ -11300,7 +11300,7 @@ rule PUA_VULN_Driver_Nvidiacorporation_Nvflash_Nvidiaflashdriver_AFDD {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "afdd66562dea51001c3a9de300f91fc3eb965d6848dfce92ccb9b75853e02508"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "f8e2c69d-d3fb-58f8-bc03-3ad5ce67f0bf"
 	strings:
@@ -11324,7 +11324,7 @@ rule PUA_VULN_Driver_Elaboratebytesag_Elbycdio_Cdrtools_F85E {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "f85eb576acb5db0d2f48e5f09a7244165a876fa1ca8697ebb773e4d7071d4439"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "43ea92d7-a820-5ccc-b37f-05b96ead1246"
 	strings:
@@ -11348,7 +11348,7 @@ rule PUA_VULN_Driver_Vektortsecurityservice_Vboxdrv_Antidetectpublicbyvektortrev
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "26f41e4268be59f5de07552b51fa52d18d88be94f8895eb4a16de0f3940cf712"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "1ee8489d-ef29-5d5b-80f5-8f0a206eda3f"
 	strings:
@@ -11372,7 +11372,7 @@ rule PUA_VULN_Driver_Trendmicroinc_Tmcommsys_Trendmicroeyes_3C42 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "3c4207c90c97733fae2a08679d63fbbe94dfcf96fdfdf88406aa7ab3f80ea78f"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "e4c649d8-941e-57d8-9193-a7e5c3de4671"
 	strings:
@@ -11397,7 +11397,7 @@ rule PUA_VULN_Driver_Asustekcomputerinc_Atsziosys_Atsziodriver_55A1 {
 		hash = "55a1535e173c998fbbc978009b02d36ca0c737340d84ac2a8da73dfc2f450ef9"
 		hash = "c64d4ac416363c7a1aa828929544d1c1d78cf032b39769943b851cfc4c0faafc"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "3bd64a09-bfa9-5b87-8048-60e61c1a61f7"
 	strings:
@@ -11445,7 +11445,7 @@ rule PUA_VULN_Driver_Sisoftware_Sandra_Sisoftwaresandra_1AAF {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "1aaf4c1e3cb6774857e2eef27c17e68dc1ae577112e4769665f516c2e8c4e27b"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "9fc423bb-451b-52e8-ba81-7113cd1621c8"
 	strings:
@@ -11469,7 +11469,7 @@ rule PUA_VULN_Driver_Windowsrwinddkprovider_Dcprotectsys_Dcprotectrwinxdriver_16
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "1698ba7eeee6ff9272cc25b242af89190ff23fd9530f21aa8f0f3792412594f3"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "4be3fa3a-dec2-5906-99b0-024c8ed059a5"
 	strings:
@@ -11493,7 +11493,7 @@ rule PUA_VULN_Driver_Trendmicroinc_Tmcommsys_Aegis_C901 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "c9014b03866bf37faa8fdb16b6af7cfec976aaef179fd5797d0c0bf8079d3a8c"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "a1c33a78-bef9-59fc-8976-876c1fe68aff"
 	strings:
@@ -11517,7 +11517,7 @@ rule PUA_VULN_Driver_Symanteccorporation_Vproeventmonitorsys_Symanteceventmonito
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "7877c1b0e7429453b750218ca491c2825dae684ad9616642eff7b41715c70aca"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "84fa4df8-ac81-5de0-994d-9d754642a01e"
 	strings:
@@ -11541,7 +11541,7 @@ rule PUA_VULN_Driver_Wj_Kprocesshacker_C725 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "c725919e6357126d512c638f993cf572112f323da359645e4088f789eb4c7b8c"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "53a8740a-65a5-5eb5-afc5-b86058982071"
 	strings:
@@ -11564,7 +11564,7 @@ rule PUA_VULN_Driver_Avastsoftware_Aswarpot_Avastantivirus_7AD0 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "7ad0ab23023bc500c3b46f414a8b363c5f8700861bc4745cecc14dd34bcee9ed"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "e9db51b4-48a2-53a9-999d-5676d0a4aa91"
 	strings:
@@ -11588,7 +11588,7 @@ rule PUA_VULN_Driver_Elaboratebytesag_Elbycdio_Cdrtools_83A1 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "83a1fabf782d5f041132d7c7281525f6610207b38f33ff3c5e44eb9444dd0cbc"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "5164ae7c-795d-55fd-837a-e45a054fdd3e"
 	strings:
@@ -11612,7 +11612,7 @@ rule PUA_VULN_Driver_Trendmicroinc_Tmcommsys_Trendmicroeyes_C082 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "c082514317bf80a2f5129d84a5a55e411a95e32d03a4df1274537704c80e41dd"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "36d4d011-edf0-53e8-9665-b75520140df3"
 	strings:
@@ -11636,7 +11636,7 @@ rule PUA_VULN_Driver_Creativetechnologyinnovationcoltd_Ctiiosys_Ctiiodriverversi
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "2121a2bb8ebbf2e6e82c782b6f3c6b7904f686aa495def25cf1cf52a42e16109"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "3cc780a4-7b9c-516e-91a1-705f785922d2"
 	strings:
@@ -11660,7 +11660,7 @@ rule PUA_VULN_Driver_Ssmartsoftwaresolutionsgmbh_Sysdrvs_Sysdrvs_0E53 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "0e53b58415fa68552928622118d5b8a3a851b2fc512709a90b63ba46acda8b6b"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "9ace902a-a3bf-56fa-8eb8-99a82c1adf0b"
 	strings:
@@ -11684,7 +11684,7 @@ rule PUA_VULN_Driver_Avastsoftware_Aswarpotsys_Avastantivirus_14AD {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "14adbf0bc43414a7700e5403100cff7fc6ade50bebfab16a17acf2fdda5a9da8"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "0501fc8b-cc72-5c03-97cf-411051119ccf"
 	strings:
@@ -11732,7 +11732,7 @@ rule PUA_VULN_Driver_Windowsrserverddkprovider_Cpuzsys_Windowsrserverddkdriver_3
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "3871e16758a1778907667f78589359734f7f62f9dc953ec558946dcdbe6951e3"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "ddcb8217-640d-598d-9afd-a1c15d1bbb8c"
 	strings:
@@ -11756,7 +11756,7 @@ rule PUA_VULN_Driver_Lowleveldriver_F941 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "f9418b5e90a235339a4a1a889490faca39cd117a51ba4446daa1011da06c7ecd"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "a65168c0-5f0e-5871-867b-bab6f42b3c21"
 	strings:
@@ -11777,7 +11777,7 @@ rule PUA_VULN_Driver_Intelcorporation_Iqvwsys_Intelriqvwsys_37C6 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "37c637a74bf20d7630281581a8fae124200920df11ad7cd68c14c26cc12c5ec9"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "f4b17a75-3160-5a73-afe6-531c41fae197"
 	strings:
@@ -11801,7 +11801,7 @@ rule PUA_VULN_Driver_Toshibacorporation_Nchgbiosxsys_Toshibabiospackage_3143 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "314384b40626800b1cde6fbc51ebc7d13e91398be2688c2a58354aa08d00b073"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "c0a7d14e-65aa-51e1-a2c1-88a7c56dce57"
 	strings:
@@ -11826,7 +11826,7 @@ rule PUA_VULN_Driver_Zemanaltd_Zam_5439 {
 		hash = "543991ca8d1c65113dff039b85ae3f9a87f503daec30f46929fd454bc57e5a91"
 		hash = "ab2632a4d93a7f3b7598c06a9fdc773a1b1b69a7dd926bdb7cf578992628e9dd"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "f35db7b6-8a4b-5c26-9e00-da5c1c7780e8"
 	strings:
@@ -11847,7 +11847,7 @@ rule PUA_VULN_Driver_Sysinternalswwwsysinternalscom_Procexpsys_Processexplorer_3
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "30abc0cc700fdebc74e62d574addc08f6227f9c7177d9eaa8cbc37d5c017c9bb"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "cd4dd891-8d86-5afa-83ed-1ad0997608de"
 	strings:
@@ -11871,7 +11871,7 @@ rule PUA_VULN_Driver_Zemanaltd_Zam_DE8F {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "de8f8006d8ee429b5f333503defa54b25447f4ed6aeade5e4219e23f3473ef1c"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "245da08c-d629-53cb-83fb-476f4fdd1512"
 	strings:
@@ -11892,7 +11892,7 @@ rule PUA_VULN_Driver_Nvidiacorp_Nvoclocksys_Nvidiasystemutilitydriver_0FC0 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "0fc0644085f956706ea892563309ba72f0986b7a3d4aa9ae81c1fa1c35e3e2d3"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "00b4e2c2-cb2b-5de7-be7f-67fd1ed5bb1f"
 	strings:
@@ -11916,7 +11916,7 @@ rule PUA_VULN_Driver_Supermicrocomputerinc_Phymem_Phymem_1963 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "1963d5a0e512b72353953aadbe694f73a9a576f0241a988378fa40bf574eda52"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "19673477-eb54-52d7-886e-ebf3216aa77b"
 	strings:
@@ -11941,7 +11941,7 @@ rule PUA_VULN_Driver_Sysinternalswwwsysinternalscom_Procexpsys_Processexplorer_1
 		hash = "16a2e578bc8683f17a175480fea4f53c838cfae965f1d4caa47eaf9e0b3415c1"
 		hash = "98a123b314cba2de65f899cdbfa386532f178333389e0f0fbd544aff85be02eb"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "826ee893-06af-5dee-9436-ec3ea7ddd8d9"
 	strings:
@@ -11965,7 +11965,7 @@ rule PUA_VULN_Driver_Vektortsecurityservice_Vboxdrv_Antidetectpublic_CFB7 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "cfb7af8ac67a379e7869289aeee21837c448ea6f8ab6c93988e7aa423653bd40"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "e80a43d2-d96f-5fed-a5e1-3e1ea617542a"
 	strings:
@@ -11989,7 +11989,7 @@ rule PUA_VULN_Driver_Sunmicrosystemsinc_Vboxdrvsys_Sunvirtualbox_R_C894 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "c8940e2e9b069ec94f9f711150b313b437f8429f78d522810601b6ee8b52bada"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "b4cef531-b146-5c20-b429-a90beaad5712"
 	strings:
@@ -12013,7 +12013,7 @@ rule PUA_VULN_Driver_Pinduoduoltdcorp_Vboxdrv_Pinduoduosecurevdi_9DAB {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "9dab4b6fddc8e1ec0a186aa8382b184a5d52cfcabaaf04ff9e3767021eb09cf4"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "44e2c561-b9f4-5840-9e0c-53ffee5a3bd1"
 	strings:
@@ -12037,7 +12037,7 @@ rule PUA_VULN_Driver_Tgsoftsas_Viragtsys_Viritagentsystem_18DE {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "18deed37f60b6aa8634dda2565a0485452487d7bce88afb49301a7352db4e506"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "c3b0b3b0-9281-5d90-bf26-6c4c46c4143b"
 	strings:
@@ -12061,7 +12061,7 @@ rule PUA_VULN_Driver_Avgtechnologiesczsro_Aswarpotsys_Avginternetsecuritysystem_
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "8cfd5b2102fbc77018c7fe6019ec15f07da497f6d73c32a31f4ba07e67ec85d9"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "4affbef6-26ac-5087-a881-32fad34fd192"
 	strings:
@@ -12085,7 +12085,7 @@ rule PUA_VULN_Driver_Avastsoftware_Aswarpotsys_Avastantivirus_D5C4 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "d5c4ff35eaa74ccdb80c7197d3d113c9cd38561070f2aa69c0affe8ed84a77c9"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "9994e1c0-b86b-578d-8002-554584e1de2b"
 	strings:
@@ -12109,7 +12109,7 @@ rule PUA_VULN_Driver_Wj_Kprocesshacker_7021 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "70211a3f90376bbc61f49c22a63075d1d4ddd53f0aefa976216c46e6ba39a9f4"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "dd2a2bfd-12be-5cdb-8293-c51220015bd9"
 	strings:
@@ -12132,7 +12132,7 @@ rule PUA_VULN_Driver_Trendmicroinc_Tmcommsys_Trendmicroeyes_76E8 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "76e807b6c0214e66455f09a8de8faad40b738982ca84470f0043de0290449524"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "2d26b107-7fcb-5acd-94e4-ed18c399ad66"
 	strings:
@@ -12156,7 +12156,7 @@ rule PUA_VULN_Driver_Elaboratebytesag_Elbycdio_Cdrtools_5148 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "51480eebbbfb684149842c3e19a8ffbd3f71183c017e0c4bc6cf06aacf9c0292"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "8685ea34-689e-5b00-8aeb-8f15dd7b3f25"
 	strings:
@@ -12180,7 +12180,7 @@ rule PUA_VULN_Driver_Biostargroup_Iodriver_Biostariodriver_1D03 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "1d0397c263d51e9fc95bcc8baf98d1a853e1c0401cd0e27c7bf5da3fba1c93a8"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "ea157129-3347-5ba0-a115-928b4aef345f"
 	strings:
@@ -12204,7 +12204,7 @@ rule PUA_VULN_Driver_Avgtechnologiesczsro_Aswarpotsys_Avginternetsecuritysystem_
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "e2e79f1e696f27fa70d72f97e448081b1fa14d59cbb89bb4a40428534dd5c6f6"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "ec02c434-7918-5212-85f6-5ee417940b7c"
 	strings:
@@ -12228,7 +12228,7 @@ rule PUA_VULN_Driver_Windowsrwinddkprovider_Dcprotectsys_Dcprotectrwinxdriver_B2
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "b2247e68386c1bdfd48687105c3728ebbad672daffa91b57845b4e49693ffd71"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "d5d84ed9-f0c5-54a8-8a7d-0006c1c98f1d"
 	strings:
@@ -12252,7 +12252,7 @@ rule PUA_VULN_Driver_Intelcorporation_Iqvwsys_Intelriqvwsys_5F69 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "5f69d6b167a1eeca3f6ac64785c3c01976ee7303171faf998d65852056988683"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "04fdd9f7-605b-54ee-849d-44a50ef732d2"
 	strings:
@@ -12276,7 +12276,7 @@ rule PUA_VULN_Driver_Avastsoftware_Ngiodriversys_Avastng_5E3B {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "5e3bc2d7bc56971457d642458563435c7e5c9c3c7c079ef5abeb6a61fb4d52ea"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "f454f9bf-3dd3-5bb1-a5b5-c00f5356bd25"
 	strings:
@@ -12300,7 +12300,7 @@ rule PUA_VULN_Driver_Windowsrwinddkprovider_Dcprotectsys_Dcprotectrwinxdriver_9D
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "9dee9c925f7ea84f56d4a2ad4cf9a88c4dac27380887bf9ac73e7c8108066504"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "38c59d28-a35d-57f5-ad0e-7822e3381b53"
 	strings:
@@ -12324,7 +12324,7 @@ rule PUA_VULN_Driver_Elaboratebytesag_Elbycdio_Cdrtools_9679 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "9679758455c69877fce866267d60c39d108b495dca183954e4af869902965b3d"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "a1b5efd0-2dd2-5c54-86b6-12684d6ea56b"
 	strings:
@@ -12348,7 +12348,7 @@ rule PUA_VULN_Driver_Elaboratebytesag_Elbycdio_Cdrtools_8137 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "8137ce22d0d0fc5ea5b174d6ad3506a4949506477b1325da2ccb76511f4c4f60"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "0e696bff-b5da-5116-a5a7-341b6c3098b8"
 	strings:
@@ -12372,7 +12372,7 @@ rule PUA_VULN_Driver_Asmediatechnologyinc_Asmiosys_Asmediapcidriver_E465 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "e4658d93544f69f5cb9aa6d9fec420fecc8750cb57e1e9798da38c139d44f2eb"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "196ff2dc-bbf5-5728-bcc9-29fa774b1e84"
 	strings:
@@ -12396,7 +12396,7 @@ rule PUA_VULN_Driver_Avastsoftware_Aswarpotsys_Avastantivirus_4DA0 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "4da08c0681fbe028b60a1eaf5cb8890bd3eba4d0e6a8b976495ddcd315e147ba"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 40
 		id = "bde91bb0-9211-5fea-b725-d556c5a3ccc9"
 	strings:

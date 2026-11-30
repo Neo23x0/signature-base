@@ -316,7 +316,7 @@ rule MAL_Driver_Sensecorp_42B2 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "42b22faa489b5de936db33f12184f6233198bdf851a18264d31210207827ba25"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 70
 		id = "6b64ff77-866b-5d77-b2cf-5e507acc6cb9"
 	strings:
@@ -337,7 +337,7 @@ rule MAL_Driver_Legalcorp_Pciexpressvideocapture_FD22 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "fd223833abffa9cd6cc1848d77599673643585925a7ee51259d67c44d361cce8"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 70
 		id = "c9b28922-d4c7-5c09-9df8-b7b8d8ffc2e8"
 	strings:
@@ -361,7 +361,7 @@ rule MAL_Driver_Gmer_Gmersys_Gmer_0052 {
 		hash = "0052aa88e42055a2eed5ddd17c3499c692360155e5e031a211edfcef577acce3"
 		hash = "18c909a2b8c5e16821d6ef908f56881aa0ecceeaccb5fa1e54995935fcfd12f7"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 70
 		id = "a2197304-4455-52bb-ac73-9218b310bb99"
 	strings:
@@ -385,7 +385,7 @@ rule MAL_Driver_Mimidrv_Mimidrvmimikatz_2FAF {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "2faf95a3405578d0e613c8d88d534aa7233da0a6217ce8475890140ab8fb33c8"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 70
 		id = "0160f2aa-f60f-5590-be0a-6751487eab92"
 	strings:
@@ -506,7 +506,7 @@ rule MAL_Driver_Gentilkiwibenjamindelpy_Mimidrv_Mimidrvmimikatz_30E0 {
 		hash = "30e083cd7616b1b969a92fd18cf03097735596cce7fcf3254b2ca344e526acc2"
 		hash = "a906251667a103a484a6888dca3e9c8c81f513b8f037b98dfc11440802b0d640"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 70
 		id = "888de0dc-5643-5e55-8272-9363cc55bfcf"
 	strings:
@@ -530,7 +530,7 @@ rule MAL_Driver_Microsoftcorporation_Wantdsys_Microsoftwindowsoperatingsystem_69
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "6908ebf52eb19c6719a0b508d1e2128f198d10441551cbfb9f4031d382f5229f"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 70
 		id = "3bd8b888-8170-5da6-ba1c-f13c1ca27e6f"
 	strings:
@@ -554,7 +554,7 @@ rule MAL_Driver_Microsoftcorporation_Srvnetsys_Microsoftwindowsoperatingsystem_F
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "f6c316e2385f2694d47e936b0ac4bc9b55e279d530dd5e805f0d963cb47c3c0d"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 70
 		id = "3559718f-59d7-5bff-860c-6a073f4c05d9"
 	strings:
@@ -578,7 +578,7 @@ rule MAL_Driver_Microsoftcorporation_Wantdsys_Microsoftwindowsoperatingsystem_81
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "81c7bb39100d358f8286da5e9aa838606c98dfcc263e9a82ed91cd438cb130d1"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 70
 		id = "43ae822a-c4c4-5525-bfd3-a05d1ec50bd0"
 	strings:
@@ -602,7 +602,7 @@ rule MAL_Driver_773B {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "773b4a1efb9932dd5116c93d06681990759343dfe13c0858d09245bc610d5894"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 70
 		id = "f47ab2f1-86f6-5550-939e-4477ec1c367c"
 	strings:
@@ -621,7 +621,7 @@ rule MAL_Driver_Sensecorp_7F45 {
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "7f4555a940ce1156c9bcea9a2a0b801f9a5e44ec9400b61b14a7b1a6404ffdf6"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 70
 		id = "6c1f5ba4-fd14-5069-9d99-e3072b2dbbc2"
 	strings:
@@ -642,7 +642,7 @@ rule MAL_Driver_Microsoftcorporation_Ndislansys_Microsoftwindowsoperatingsystem_
 		reference = "https://github.com/magicsword-io/LOLDrivers"
 		hash = "b0eb4d999e4e0e7c2e33ff081e847c87b49940eb24a9e0794c6aa9516832c427"
 		date = "2025-09-18"
-		modified = "2026-04-28"
+		modified = "2026-11-30"
 		score = 70
 		id = "c94adcf3-2ea6-5856-9327-2e5ed1c49b22"
 	strings:
