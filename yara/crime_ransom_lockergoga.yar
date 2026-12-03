@@ -22,5 +22,5 @@ rule Ransom_LockerGoga_Mar19_1 {
                69 6F 6E }
       $rn1 = "This may lead to the impossibility of recovery of the certain files." wide
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 4000KB and 1 of ($x*) ) or $rn1
+      ( uint16(0) == 0x5a4d and filesize < 4096KB and 1 of ($x*) ) or $rn1
 }

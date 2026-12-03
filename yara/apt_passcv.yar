@@ -178,5 +178,5 @@ rule PassCV_Sabre_Malware_5 {
       $s4 = "SERVICECORE" fullword wide
       $s5 = "SHARECONTROL" fullword wide
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 4000KB and 1 of ($x*) or all of ($s*) )
+      ( uint16(0) == 0x5a4d and filesize < 4096KB and 1 of ($x*) or all of ($s*) )
 }

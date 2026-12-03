@@ -82,7 +82,7 @@ rule APT_MAL_IR_DruidFly_Wiper_Jun25 {
       $s2 = "\\DosDevices\\sectorio" wide fullword
    condition:
       uint16(0) == 0x5a4d
-      and filesize < 2000KB
+      and filesize < 2MB
       and ( 
          1 of ($x*)
          or 2 of them

@@ -110,7 +110,7 @@ rule SUSP_Reversed_Hacktool_Author : FILE {
       $x1 = "iwiklitneg" fullword ascii wide
       $x2 = " eetbus@ " ascii wide
    condition:
-      filesize < 4000KB and
+      filesize < 4096KB and
       1 of them
 }
 

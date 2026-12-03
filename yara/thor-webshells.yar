@@ -3538,7 +3538,7 @@ rule webshell_webshell_123 {
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
       author = "Florian Roth (Nextron Systems)"
       date = "2014-03-28"
-      modified = "2023-01-27"
+      modified = "2026-12-03"
       score = 70
       hash = "2782bb170acaed3829ea9a04f0ac7218"
       id = "ec897867-98a2-4a7c-95ab-a5982432399e"
@@ -3546,7 +3546,7 @@ rule webshell_webshell_123 {
       $s0 = "// Web Shell!!" fullword
       $s1 = "@preg_replace(\"/.*/e\",\"\\x65\\x76\\x61\\x6C\\x28\\x67\\x7A\\x69\\x6E\\x66\\x6"
       $s3 = "$default_charset = \"UTF-8\";" fullword
-      $s4 = "// url:http://www.weigongkai.com/shell/"
+      $s4 = "// url:http://www.weigongkai.com/shell/" fullword
    condition:
       2 of them
 }
