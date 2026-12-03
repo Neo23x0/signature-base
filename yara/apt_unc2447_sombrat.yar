@@ -5,14 +5,14 @@ rule APT_UNC2447_MAL_SOMBRAT_May21_1 {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://www.fireeye.com/blog/threat-research/2021/04/unc2447-sombrat-and-fivehands-ransomware-sophisticated-financial-threat.html"
       date = "2021-05-01"
-      modified = "2023-01-07"
+      modified = "2026-12-03"
       hash1 = "61e286c62e556ac79b01c17357176e58efb67d86c5d17407e128094c3151f7f9"
       hash2 = "99baffcd7a6b939b72c99af7c1e88523a50053ab966a079d9bf268aff884426e"
       id = "78b46bed-4fd4-596f-bba7-12243f467af3"
    strings:
       $x1 = "~arungvc" ascii fullword
 
-      $s1 = "plugin64_" ascii
+      $s1 = "plugin64_" ascii fullword
       $s2 = "0xUnknown" ascii fullword
       $s3 = "b%x.%s" ascii fullword
       $s4 = "/news" ascii

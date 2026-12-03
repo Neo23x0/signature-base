@@ -27,7 +27,7 @@ rule ps1_toolkit_PowerUp {
 		$s7 = "Write-Verbose \"Executing command '$Cmd'\"" fullword ascii
 		$s8 = "Write-Warning \"[!] Target service" fullword ascii
 	condition:
-		( uint16(0) == 0xbbef and filesize < 4000KB and 1 of them ) or ( 3 of them )
+		( uint16(0) == 0xbbef and filesize < 4096KB and 1 of them ) or ( 3 of them )
 }
 
 rule ps1_toolkit_Inveigh_BruteForce {

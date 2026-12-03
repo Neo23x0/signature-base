@@ -24,5 +24,5 @@ rule SeaDuke_Sample {
 		$s3 = "Crypto.Cipher.AES(" ascii /* PEStudio Blacklist: strings */
 		$s4 = "mod is NULL - %s" fullword ascii
 	condition:
-		uint16(0) == 0x5a4d and filesize < 4000KB and all of them
+		uint16(0) == 0x5a4d and filesize < 4096KB and all of them
 }

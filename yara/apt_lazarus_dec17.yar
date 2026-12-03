@@ -25,7 +25,7 @@ rule Lazarus_Dec_17_1 {
               62 65 20 49 6D 61 67 65 52 65 61 64 79 71 }
       $s4 = "bUEeYE" fullword ascii
    condition:
-      uint16(0) == 0x5449 and filesize < 4000KB and all of them
+      uint16(0) == 0x5449 and filesize < 4096KB and all of them
 }
 
 rule Lazarus_Dec_17_2 {

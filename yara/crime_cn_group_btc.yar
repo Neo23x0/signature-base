@@ -41,7 +41,7 @@ rule CN_Actor_RA_Tool_Ammyy_mscorsvw {
       $s2 = "Die Zugriffsanforderung wurde vom Remotecomputer abgelehnt" fullword ascii
       $s3 = "It will automatically be run the next time this computer is restart or you can start it manually" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 4000KB and 3 of them )
+      ( uint16(0) == 0x5a4d and filesize < 4096KB and 3 of them )
 }
 
 rule CN_Actor_AmmyyAdmin {

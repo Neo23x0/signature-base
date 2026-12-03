@@ -300,13 +300,14 @@ rule update_PcInit {
 		author = "Florian Roth (Nextron Systems)"
 		reference = "http://tools.zjqhr.com/"
 		date = "2015-06-13"
+		modified = "2026-12-03"
 		hash = "a6facc4453f8cd81b8c18b3b3004fa4d8e2f5344"
 		id = "71c34049-97a2-5611-a081-21a85f8631d9"
 	strings:
 		$s1 = "\\svchost.exe" ascii
 		$s2 = "%s%08x.001" fullword ascii
 		$s3 = "Global\\ps%08x" fullword ascii
-		$s4 = "drivers\\" ascii /* Goodware String - occured 2 times */
+		$s4 = "drivers\\" ascii fullword /* Goodware String - occured 2 times */
 		$s5 = "StrStrA" fullword ascii /* Goodware String - occured 43 times */
 		$s6 = "StrToIntA" fullword ascii /* Goodware String - occured 44 times */
 	condition:
@@ -2113,11 +2114,12 @@ rule unknown2 {
 		author = "Florian Roth (Nextron Systems)"
 		reference = "http://tools.zjqhr.com/"
 		date = "2015-06-13"
+		modified = "2026-12-03"
 		hash = "32508d75c3d95e045ddc82cb829281a288bd5aa3"
 		id = "af7ddcbf-1cba-51a9-b435-9a267320f502"
 	strings:
 		$s1 = "http://md5.com.cn/index.php/md5reverse/index/md/" wide
-		$s2 = "http://www.md5decrypter.co.uk/feed/api.aspx?" wide
+		$s2 = "http://www.md5decrypter.co.uk/feed/api.aspx?" wide fullword
 		$s3 = "http://www.md5.com.cn" fullword wide
 		$s4 = "1.5.exe" fullword wide
 		$s5 = "\\Set.ini" wide

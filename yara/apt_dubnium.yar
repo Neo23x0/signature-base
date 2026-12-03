@@ -103,7 +103,7 @@ rule Dubnium_Sample_6 {
 		$s2 = "e_$0[bW\\RZY\\jb\\ZY[nimiRc[jRZ]" fullword ascii
 		$s3 = "f_RIdJ0W9RFb[$Fbc9[k_?Wn" fullword ascii
 	condition:
-		uint16(0) == 0x5a4d and filesize < 4000KB and all of them
+		uint16(0) == 0x5a4d and filesize < 4096KB and all of them
 }
 
 rule Dubnium_Sample_7 {
