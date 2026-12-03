@@ -342,14 +342,14 @@ rule SUSP_ServU_SSH_Error_Pattern_Jul21_1 {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://www.solarwinds.com/trust-center/security-advisories/cve-2021-35211#FAQ"
       date = "2021-07-12"
+      modified = "2026-12-03"
       score = 60
       id = "1a89f0b0-445c-5867-94cd-f07ba1becad6"
    strings:
       $s1 = "EXCEPTION: C0000005;" ascii
       $s2 = "CSUSSHSocket::ProcessReceive();" ascii
    condition:
-      filename == "DebugSocketlog.txt"
-      and all of ($s*)
+      (filename == "DebugSocketlog.txt" or filename == "DebugSocketLog.txt") and all of ($s*)
 }
 
 rule SUSP_ServU_Known_Mal_IP_Jul21_1 {
@@ -358,6 +358,7 @@ rule SUSP_ServU_Known_Mal_IP_Jul21_1 {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://www.solarwinds.com/trust-center/security-advisories/cve-2021-35211#FAQ"
       date = "2021-07-12"
+      modified = "2026-12-03"
       score = 60
       id = "118272a7-7ec9-568b-99e0-8cfe97f3f64e"
    strings:
@@ -367,7 +368,10 @@ rule SUSP_ServU_Known_Mal_IP_Jul21_1 {
       $xip4 = "144.34.179.162" ascii fullword
       $xip5 = "97.77.97.58" ascii fullword
    condition:
-      filename == "DebugSocketlog.txt"
+      (
+         filename == "DebugSocketlog.txt"
+         or filename == "DebugSocketLog.txt"
+      )
       and 1 of them
 }
 

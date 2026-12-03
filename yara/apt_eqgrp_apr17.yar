@@ -1,4 +1,3 @@
-
 /*
    Yara Rule Set
    Author: Florian Roth
@@ -26,7 +25,7 @@ rule EquationGroup_emptycriss {
       $s2 = "Cut and paste the following to the telnet prompt:" fullword ascii
       $s8 = "environ define TTYPROMPT abcdef" fullword ascii
    condition:
-      ( filesize < 50KB and 1 of them )
+      (filesize < 50KB and 1 of them)
 }
 
 rule EquationGroup_scripme {
@@ -44,7 +43,7 @@ rule EquationGroup_scripme {
       $x3 = "$ENV{EXPLOIT_SCRIPME}" ascii
       $x4 = "$opetc/scripme.override" ascii
    condition:
-      ( filesize < 30KB and 1 of them )
+      (filesize < 30KB and 1 of them)
 }
 
 rule EquationGroup_cryptTool {
@@ -60,7 +59,7 @@ rule EquationGroup_cryptTool {
       $s1 = "The encryption key is " fullword ascii
       $s2 = "___tempFile2.out" ascii
    condition:
-      ( uint16(0) == 0x457f and filesize < 200KB and all of them )
+      (uint16(0) == 0x457f and filesize < 200KB and all of them)
 }
 
 rule EquationGroup_dumppoppy {
@@ -78,7 +77,7 @@ rule EquationGroup_dumppoppy {
 
       $l1 = "End of $destfile determined by \"^Connection closed by foreign host"
    condition:
-      ( filesize < 20KB and 1 of them )
+      (filesize < 20KB and 1 of them)
 }
 
 rule EquationGroup_Auditcleaner {
@@ -98,7 +97,7 @@ rule EquationGroup_Auditcleaner {
       $l1 = "Here is the first good cron session from" fullword ascii
       $l2 = "No need to clean LOGIN lines." fullword ascii
    condition:
-      ( filesize < 300KB and 1 of them )
+      (filesize < 300KB and 1 of them)
 }
 
 rule EquationGroup_reverse_shell {
@@ -114,7 +113,7 @@ rule EquationGroup_reverse_shell {
       $s1 = "sh >/dev/tcp/" ascii
       $s2 = " <&1 2>&1" fullword ascii
    condition:
-      ( filesize < 1KB and all of them )
+      (filesize < 1KB and all of them)
 }
 
 rule EquationGroup_tnmunger {
@@ -130,7 +129,7 @@ rule EquationGroup_tnmunger {
       $s1 = "TEST: mungedport=%6d  pp=%d  unmunged=%6d" fullword ascii
       $s2 = "mungedport=%6d  pp=%d  unmunged=%6d" fullword ascii
    condition:
-      ( uint16(0) == 0x457f and filesize < 10KB and 1 of them )
+      (uint16(0) == 0x457f and filesize < 10KB and 1 of them)
 }
 
 rule EquationGroup_ys_ratload {
@@ -147,7 +146,7 @@ rule EquationGroup_ys_ratload {
       $x2 = "-x [ port to start mini X server on DEFAULT = 12121 ]\"" fullword ascii
       $x3 = "CALLBACK_PORT=32177" fullword ascii
    condition:
-      ( uint16(0) == 0x2123 and filesize < 3KB and 1 of them )
+      (uint16(0) == 0x2123 and filesize < 3KB and 1 of them)
 }
 
 rule EquationGroup_eh_1_1_0 {
@@ -164,7 +163,7 @@ rule EquationGroup_eh_1_1_0 {
       $x2 = "TYPE=licxfer&ftp=%s&source=/var/home/ftp/pub&version=NA&licfile=" ascii
       $x3 = "[-l Log File] [-m save MAC time file(s)] [-p Server Port]" fullword ascii
    condition:
-      ( uint16(0) == 0x457f and filesize < 100KB and 1 of them )
+      (uint16(0) == 0x457f and filesize < 100KB and 1 of them)
 }
 
 rule EquationGroup_evolvingstrategy_1_0_1 {
@@ -184,7 +183,7 @@ rule EquationGroup_evolvingstrategy_1_0_1 {
 
       $x1 = "EXE=$DIR/sbin/ey_vrupdate" fullword ascii
    condition:
-      ( filesize < 4KB and 1 of them )
+      (filesize < 4KB and 1 of them)
 }
 
 rule EquationGroup_toast_v3_2_0 {
@@ -201,7 +200,7 @@ rule EquationGroup_toast_v3_2_0 {
       $s5 = "Roasting ->%s<- at ->%d:%d<-" ascii
       $s6 = "rbnoil -Roasting ->" fullword ascii
    condition:
-      ( uint16(0) == 0x457f and filesize < 50KB and 1 of them )
+      (uint16(0) == 0x457f and filesize < 50KB and 1 of them)
 }
 
 rule EquationGroup_sshobo {
@@ -219,7 +218,7 @@ rule EquationGroup_sshobo {
       $x3 = "~#  - list forwarded connections" fullword ascii
       $x4 = "packet_inject_ignore: block" fullword ascii
    condition:
-      ( uint16(0) == 0x457f and filesize < 600KB and all of them )
+      (uint16(0) == 0x457f and filesize < 600KB and all of them)
 }
 
 rule EquationGroup_magicjack_v1_1_0_0_client_1_1_0_0 {
@@ -235,7 +234,7 @@ rule EquationGroup_magicjack_v1_1_0_0_client_1_1_0_0 {
       $x1 = "result = self.send_command(\"ls -al %s\" % self.options.DIR)" fullword ascii
       $x2 = "cmd += \"D=-l%s \" % self.options.LISTEN_PORT" fullword ascii
    condition:
-      ( uint16(0) == 0x2123 and filesize < 80KB and 1 of them )
+      (uint16(0) == 0x2123 and filesize < 80KB and 1 of them)
 }
 
 rule EquationGroup_packrat {
@@ -252,7 +251,7 @@ rule EquationGroup_packrat {
       $x3 = "$ratremotename && " fullword ascii
       $x5 = "$command = \"$nc$bindto -vv -l -p $port < ${ratremotename}\" ;" fullword ascii
    condition:
-      ( filesize < 70KB and 1 of them )
+      (filesize < 70KB and 1 of them)
 }
 
 rule EquationGroup_telex {
@@ -270,7 +269,7 @@ rule EquationGroup_telex {
       $s3 = "Sending final buffer: evil_blocks and shellcode..." fullword ascii
       $s4 = "Timeout waiting for daemon to die.  Exploit probably failed." fullword ascii
    condition:
-      ( uint16(0) == 0x457f and filesize < 50KB and 1 of them )
+      (uint16(0) == 0x457f and filesize < 50KB and 1 of them)
 }
 
 rule EquationGroup_calserver {
@@ -287,7 +286,7 @@ rule EquationGroup_calserver {
       $x2 = "Writing your %s to target." fullword ascii
       $x3 = "(e)xploit, (r)ead, (m)ove and then write, (w)rite" fullword ascii
    condition:
-      ( uint16(0) == 0x457f and filesize < 30KB and 1 of them )
+      (uint16(0) == 0x457f and filesize < 30KB and 1 of them)
 }
 
 rule EquationGroup_porkclient {
@@ -304,7 +303,7 @@ rule EquationGroup_porkclient {
       $s2 = "Cannot combine shell command mode with args to do socket reuse" fullword ascii
       $s3 = "-r: Reuse socket for Nopen connection (requires -t, -d, -f, -n, NO -c)" fullword ascii
    condition:
-      ( uint16(0) == 0x457f and filesize < 30KB and 1 of them )
+      (uint16(0) == 0x457f and filesize < 30KB and 1 of them)
 }
 
 rule EquationGroup_electricslide {
@@ -322,7 +321,7 @@ rule EquationGroup_electricslide {
       $x3 = "Usage: eslide   [options] <-t profile> <-l listenerip> <targetip>" fullword ascii
       $x4 = "-------- Delete Key - Remove a *closed* tab" fullword ascii
    condition:
-      ( uint16(0) == 0x457f and filesize < 2000KB and 1 of them )
+      (uint16(0) == 0x457f and filesize < 2000KB and 1 of them)
 }
 
 rule EquationGroup_libXmexploit2 {
@@ -339,7 +338,7 @@ rule EquationGroup_libXmexploit2 {
       $s2 = "sizeof shellcode = %d" fullword ascii
       $s3 = "Execve failed!" fullword ascii
    condition:
-      ( uint16(0) == 0x457f and filesize < 40KB and 1 of them )
+      (uint16(0) == 0x457f and filesize < 40KB and 1 of them)
 }
 
 rule EquationGroup_wrap_telnet {
@@ -356,7 +355,7 @@ rule EquationGroup_wrap_telnet {
       $s2 = "-x [ port to start mini X server on DEFAULT = 12121 ]\"" fullword ascii
       $s3 = "echo \"Call back port2 = ${SPORT}\"" fullword ascii
    condition:
-      ( uint16(0) == 0x2123 and filesize < 4KB and 1 of them )
+      (uint16(0) == 0x2123 and filesize < 4KB and 1 of them)
 }
 
 rule EquationGroup_elgingamble {
@@ -393,7 +392,7 @@ rule EquationGroup_cmsd {
       $s1 = "port=%d connected! " fullword ascii
       $s2 = "xxx.XXXXXX" fullword ascii
    condition:
-      ( uint16(0) == 0x457f and filesize < 30KB and 1 of ($x*) ) or ( 2 of them )
+      (uint16(0) == 0x457f and filesize < 30KB and 1 of ($x*)) or (2 of them)
 }
 
 rule EquationGroup_ebbshave {
@@ -411,7 +410,7 @@ rule EquationGroup_ebbshave {
       $s3 = "version 1 - Start with option #18 first, if it fails then try this option" fullword ascii
       $s4 = "%s is a wrapper program for ebbnew_linux exploit for Sparc Solaris RPC services" fullword ascii
    condition:
-      ( uint16(0) == 0x457f and filesize < 20KB and 1 of them ) or ( 2 of them )
+      (uint16(0) == 0x457f and filesize < 20KB and 1 of them) or (2 of them)
 }
 
 rule EquationGroup_eggbasket {
@@ -428,7 +427,7 @@ rule EquationGroup_eggbasket {
       $x2 = "%s -w /index.html -v 3.5 -t 10 -c \"/usr/openwin/bin/xterm -d 555.1.2.2:0&\"  -d 10.0.0.1 -p 80" fullword ascii
       $x3 = "# STARTING EXHAUSTIVE ATTACK AGAINST " fullword ascii
    condition:
-      ( uint16(0) == 0x457f and filesize < 90KB and 1 of them ) or ( 2 of them )
+      (uint16(0) == 0x457f and filesize < 90KB and 1 of them) or (2 of them)
 }
 
 rule EquationGroup_jparsescan {
@@ -444,7 +443,7 @@ rule EquationGroup_jparsescan {
       $s1 = "Usage:  $prog [-f directory] -p prognum [-V ver] [-t proto] -i IPadr" fullword ascii
       $s2 = "$gotsunos = ($line =~ /program version netid     address             service         owner/ );" fullword ascii
    condition:
-      ( filesize < 40KB and 1 of them )
+      (filesize < 40KB and 1 of them)
 }
 
 rule EquationGroup_sambal {
@@ -463,7 +462,7 @@ rule EquationGroup_sambal {
       $s5 = "+ Exploit failed, try -b to bruteforce." fullword ascii
       $s7 = "Usage: %s [-bBcCdfprsStv] [host]" fullword ascii
    condition:
-      ( uint16(0) == 0x457f and filesize < 90KB and 1 of them ) or ( 2 of them )
+      (uint16(0) == 0x457f and filesize < 90KB and 1 of them) or (2 of them)
 }
 
 rule EquationGroup_pclean_v2_1_1_2 {
@@ -479,7 +478,7 @@ rule EquationGroup_pclean_v2_1_1_2 {
       $s3 = "** SIGNIFICANTLY IMPROVE PROCESSING TIME" fullword ascii
       $s6 = "-c cmd_name:     strncmp() search for 1st %d chars of commands that " fullword ascii
    condition:
-      ( uint16(0) == 0x457f and filesize < 40KB and all of them )
+      (uint16(0) == 0x457f and filesize < 40KB and all of them)
 }
 
 rule EquationGroup_envisioncollision {
@@ -497,7 +496,7 @@ rule EquationGroup_envisioncollision {
       $s3 = "$ua->agent(\"Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.0)\");" fullword ascii
       $s4 = "$url = $host . \"/admin/index.php?adsess=\" . $enter . \"&app=core&module=applications&section=hooks&do=install_hook\";" fullword ascii
    condition:
-      ( uint16(0) == 0x2123 and filesize < 20KB and 1 of ($x*) ) or ( 2 of them )
+      (uint16(0) == 0x2123 and filesize < 20KB and 1 of ($x*)) or (2 of them)
 }
 
 rule EquationGroup_cmsex {
@@ -516,7 +515,7 @@ rule EquationGroup_cmsex {
       $x4 = "Solaris rpc.cmsd remote root exploit" fullword ascii
       $x5 = "If one choice fails, you may want to try another." fullword ascii
    condition:
-      ( uint16(0) == 0x457f and filesize < 50KB and 1 of ($x*) ) or ( 2 of them )
+      (uint16(0) == 0x457f and filesize < 50KB and 1 of ($x*)) or (2 of them)
 }
 
 rule EquationGroup_exze {
@@ -533,7 +532,7 @@ rule EquationGroup_exze {
       $s2 = "completed.1" fullword ascii
       $s3 = "zeke_remove" fullword ascii
    condition:
-      ( uint16(0) == 0x457f and filesize < 80KB and all of them )
+      (uint16(0) == 0x457f and filesize < 80KB and all of them)
 }
 
 rule EquationGroup_DUL {
@@ -549,7 +548,7 @@ rule EquationGroup_DUL {
       $x1 = "?Usage: %s <shellcode> <output_file>" fullword ascii
       $x2 = "Here is the decoder+(encoded-decoder)+payload" fullword ascii
    condition:
-      ( uint16(0) == 0x457f and filesize < 80KB and 1 of them ) or ( all of them )
+      (uint16(0) == 0x457f and filesize < 80KB and 1 of them) or (all of them)
 }
 
 rule EquationGroup_slugger2 {
@@ -570,7 +569,7 @@ rule EquationGroup_slugger2 {
       $s3 = "__mutexkind" ascii
       $s4 = "__rw_pshared" ascii
    condition:
-      ( uint16(0) == 0x457f and filesize < 50KB and ( 4 of them and 1 of ($x*) ) ) or ( all of them )
+      (uint16(0) == 0x457f and filesize < 50KB and (4 of them and 1 of ($x*))) or (all of them)
 }
 
 rule EquationGroup_ebbisland {
@@ -610,7 +609,7 @@ rule EquationGroup_jackpop {
       $s3 = "Could not resolve destination" fullword ascii
       $s4 = "raw troubles" fullword ascii
    condition:
-      ( uint16(0) == 0x457f and filesize < 30KB and 3 of them ) or ( all of them )
+      (uint16(0) == 0x457f and filesize < 30KB and 3 of them) or (all of them)
 }
 
 rule EquationGroup_parsescan {
@@ -677,7 +676,7 @@ rule EquationGroup_epoxyresin_v1_0_0 {
       $s2 = "[-] couldn't create temp file" fullword ascii
       $s3 = "/boot/System.map-%s" fullword ascii
    condition:
-      ( uint16(0) == 0x457f and filesize < 30KB and $x1 ) or ( all of them )
+      (uint16(0) == 0x457f and filesize < 30KB and $x1) or (all of them)
 }
 
 rule EquationGroup_estopmoonlit {
@@ -780,7 +779,7 @@ rule EquationGroup_ewok {
       $x3 = "-g  - Subset of -m that Green Spirit hits " fullword ascii
       $x4 = "--- ewok version" fullword ascii
    condition:
-      ( uint16(0) == 0x457f and filesize < 80KB and 1 of them )
+      (uint16(0) == 0x457f and filesize < 80KB and 1 of them)
 }
 
 rule EquationGroup_xspy {
@@ -795,7 +794,7 @@ rule EquationGroup_xspy {
    strings:
       $s1 = "USAGE: xspy -display <display> -delay <usecs> -up" fullword ascii
    condition:
-      ( uint16(0) == 0x457f and filesize < 60KB and all of them )
+      (uint16(0) == 0x457f and filesize < 60KB and all of them)
 }
 
 rule EquationGroup_estesfox {
@@ -867,7 +866,7 @@ rule EquationGroup__ftshell_ftshell_v3_10_3_0 {
       $s3 = "system rm -f /current/tmp/ftshell.latest" fullword ascii
       $s4 = "# ftshell -- File Transfer Shell" fullword ascii
    condition:
-      ( uint16(0) == 0x2123 and filesize < 100KB and 1 of them ) or ( 2 of them )
+      (uint16(0) == 0x2123 and filesize < 100KB and 1 of them) or (2 of them)
 }
 
 rule EquationGroup__scanner_scanner_v2_1_2 {
@@ -888,7 +887,7 @@ rule EquationGroup__scanner_scanner_v2_1_2 {
       $s4 = "Scan for SSH version" fullword ascii
       $s5 = "program vers proto   port  service" fullword ascii
    condition:
-      ( uint16(0) == 0x457f and filesize < 100KB and 2 of them ) or ( all of them )
+      (uint16(0) == 0x457f and filesize < 100KB and 2 of them) or (all of them)
 }
 
 rule EquationGroup__ghost_sparc_ghost_x86_3 {
@@ -908,7 +907,7 @@ rule EquationGroup__ghost_sparc_ghost_x86_3 {
       $x3 = "cmdshellcode" fullword ascii
       $x4 = "You will not be able to run the shellcode. Exiting..." fullword ascii
    condition:
-      ( uint16(0) == 0x457f and filesize < 70KB and 1 of them ) or ( 2 of them )
+      (uint16(0) == 0x457f and filesize < 70KB and 1 of them) or (2 of them)
 }
 
 rule EquationGroup__pclean_v2_1_1_pclean_v2_1_1_4 {
@@ -926,7 +925,7 @@ rule EquationGroup__pclean_v2_1_1_pclean_v2_1_1_4 {
       $s1 = "-c cmd_name:     strncmp() search for 1st %d chars of commands that " fullword ascii
       $s2 = "e.g.: -n 1-1024,1080,6666,31337 " fullword ascii
    condition:
-      ( uint16(0) == 0x457f and filesize < 50KB and all of them )
+      (uint16(0) == 0x457f and filesize < 50KB and all of them)
 }
 
 rule EquationGroup__jparsescan_parsescan_5 {
@@ -946,7 +945,7 @@ rule EquationGroup__jparsescan_parsescan_5 {
       $s3 = "sadmind is available on two ports, this also works)" fullword ascii
       $s4 = "-x IP      gives \\\"hostname:# users:load ...\\\" if positive xwin scan" fullword ascii
    condition:
-      ( uint16(0) == 0x2123 and filesize < 40KB and 1 of them ) or ( 2 of them )
+      (uint16(0) == 0x2123 and filesize < 40KB and 1 of them) or (2 of them)
 }
 
 rule EquationGroup__funnelout_v4_1_0_1 {
@@ -965,7 +964,7 @@ rule EquationGroup__funnelout_v4_1_0_1 {
       $s3 = "\\$rk[1] = \\$rk[1] - 1;" ascii
       $s4 = "#existsUser($u) or die \"User '$u' does not exist in database.\\n\";" fullword ascii
    condition:
-      ( uint16(0) == 0x2123 and filesize < 100KB and 2 of them ) or ( all of them )
+      (uint16(0) == 0x2123 and filesize < 100KB and 2 of them) or (all of them)
 }
 
 rule EquationGroup__magicjack_v1_1_0_0_client {
@@ -984,7 +983,7 @@ rule EquationGroup__magicjack_v1_1_0_0_client {
       $s3 = "tempresult = \"\"" fullword ascii
       $s4 = "num = self.bytes2long(data)" fullword ascii
    condition:
-      ( uint16(0) == 0x2123 and filesize < 80KB and 3 of them ) or ( all of them )
+      (uint16(0) == 0x2123 and filesize < 80KB and 3 of them) or (all of them)
 }
 
 rule EquationGroup__ftshell {
@@ -1003,7 +1002,7 @@ rule EquationGroup__ftshell {
       $s2 = "processUpload" fullword ascii
       $s3 = "global dothisreallyquiet" fullword ascii
    condition:
-      ( uint16(0) == 0x2123 and filesize < 100KB and 2 of them ) or ( all of them )
+      (uint16(0) == 0x2123 and filesize < 100KB and 2 of them) or (all of them)
 }
 
 /*
@@ -1029,7 +1028,7 @@ rule EquationGroup_store_linux_i386_v_3_3_0 {
       $s2 = "[-] can not NULL terminate input data" fullword ascii
       $s3 = "[!] Name has size of 0!" fullword ascii
    condition:
-      ( uint16(0) == 0x457f and filesize < 60KB and all of them )
+      (uint16(0) == 0x457f and filesize < 60KB and all of them)
 }
 
 rule EquationGroup_morerats_client_genkey {
@@ -1045,7 +1044,7 @@ rule EquationGroup_morerats_client_genkey {
       $x1 = "rsakey_txt = lo_execute('openssl genrsa 2048 2> /dev/null | openssl rsa -text 2> /dev/null')" fullword ascii
       $x2 = "client_auth = binascii.hexlify(lo_execute('openssl rand 16'))" fullword ascii
    condition:
-      ( filesize < 3KB and all of them )
+      (filesize < 3KB and all of them)
 }
 
 rule EquationGroup_cursetingle_2_0_1_2_mswin32_v_2_0_1 {
@@ -1061,7 +1060,7 @@ rule EquationGroup_cursetingle_2_0_1_2_mswin32_v_2_0_1 {
       $s1 = "[%.2u%.2u%.2u%.2u%.2u%.2u]" fullword ascii
       $s2 = "0123456789abcdefABCEDF:" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 300KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 300KB and all of them)
 }
 
 rule EquationGroup_cursesleepy_mswin32_v_1_0_0 {
@@ -1075,10 +1074,10 @@ rule EquationGroup_cursesleepy_mswin32_v_1_0_0 {
       id = "f60ff218-1cb7-5f44-a756-1ee67649e6a6"
    strings:
       $s1 = "A}%j,R" fullword ascii
-      $op1 = { a1 e0 43 41 00 8b 0d 34 44 41 00 6b c0 } /* Opcode */
-      $op2 = { 33 C0 F3 A6 74 14 8B 5D 08 8B 4B 34 50 } /* Opcode */
+      $op1 = { a1 e0 43 41 00 8b 0d 34 44 41 00 6b c0 }  /* Opcode */
+      $op2 = { 33 C0 F3 A6 74 14 8B 5D 08 8B 4B 34 50 }  /* Opcode */
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 200KB and 2 of them )
+      (uint16(0) == 0x5a4d and filesize < 200KB and 2 of them)
 }
 
 rule EquationGroup_cursehelper_win2k_i686_v_2_2_0 {
@@ -1093,10 +1092,10 @@ rule EquationGroup_cursehelper_win2k_i686_v_2_2_0 {
    strings:
       $s1 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/{}" fullword ascii
 
-      $op1 = { 8d b5 48 ff ff ff 89 34 24 e8 56 2a 00 00 c7 44 } /* Opcode */
-      $op2 = { e9 a2 f2 ff ff ff 85 b4 fe ff ff 8b 95 a8 fe ff } /* Opcode */
+      $op1 = { 8d b5 48 ff ff ff 89 34 24 e8 56 2a 00 00 c7 44 }  /* Opcode */
+      $op2 = { e9 a2 f2 ff ff ff 85 b4 fe ff ff 8b 95 a8 fe ff }  /* Opcode */
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 500KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 500KB and all of them)
 }
 
 rule EquationGroup_morerats_client_addkey {
@@ -1113,7 +1112,7 @@ rule EquationGroup_morerats_client_addkey {
       $x2 = "os.system('%s --file=\"%s\" --wipe > /dev/null' % (storebin, b))" fullword ascii
       $x3 = "print '  -k keyfile   the key text file to inject'" fullword ascii
    condition:
-      ( filesize < 20KB and 1 of them )
+      (filesize < 20KB and 1 of them)
 }
 
 rule EquationGroup_noclient_3_3_2 {
@@ -1132,7 +1131,7 @@ rule EquationGroup_noclient_3_3_2 {
       $x4 = "sh -c \"ping -c 2 %s; grep %s /proc/net/arp >/tmp/gx \"" fullword ascii
       $s5 = "Attempting connection from 0.0.0.0:" ascii
    condition:
-      ( filesize < 1000KB and 1 of them )
+      (filesize < 1000KB and 1 of them)
 }
 
 rule EquationGroup_curseflower_mswin32_v_1_0_0 {
@@ -1147,9 +1146,9 @@ rule EquationGroup_curseflower_mswin32_v_1_0_0 {
    strings:
       $s1 = "<pVt,<et(<st$<ct$<nt" fullword ascii
 
-      $op1 = { 6a 04 83 c0 08 6a 01 50 e8 10 34 00 00 83 c4 10 } /* Opcode */
+      $op1 = { 6a 04 83 c0 08 6a 01 50 e8 10 34 00 00 83 c4 10 }  /* Opcode */
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 300KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 300KB and all of them)
 }
 
 rule EquationGroup_tmpwatch {
@@ -1165,7 +1164,7 @@ rule EquationGroup_tmpwatch {
       $s1 = "chown root:root /tmp/.scsi/dev/bin/gsh" fullword ascii
       $s2 = "chmod 4777 /tmp/.scsi/dev/bin/gsh" fullword ascii
    condition:
-      ( filesize < 1KB and 1 of them )
+      (filesize < 1KB and 1 of them)
 }
 
 rule EquationGroup_orleans_stride_sunos5_9_v_2_4_0 {
@@ -1182,7 +1181,7 @@ rule EquationGroup_orleans_stride_sunos5_9_v_2_4_0 {
       $s2 = ",%02d%03d" fullword ascii
       $s3 = "TRANSIT" fullword ascii
    condition:
-      ( uint16(0) == 0x457f and filesize < 200KB and all of them )
+      (uint16(0) == 0x457f and filesize < 200KB and all of them)
 }
 
 rule EquationGroup_morerats_client_noprep {
@@ -1199,7 +1198,7 @@ rule EquationGroup_morerats_client_noprep {
       $x2 = "The NOPEN-args provided are injected into infile if it is a valid" fullword ascii
       $x3 = " -i                do not autokill after 5 hours" fullword ascii
    condition:
-      ( filesize < 9KB and 1 of them )
+      (filesize < 9KB and 1 of them)
 }
 
 rule EquationGroup_cursezinger_linuxrh7_3_v_2_0_0 {
@@ -1217,7 +1216,7 @@ rule EquationGroup_cursezinger_linuxrh7_3_v_2_0_0 {
       $s3 = "__strtoll_internal" ascii
       $s4 = "__strtoul_internal" ascii
    condition:
-      ( uint16(0) == 0x457f and filesize < 400KB and all of them )
+      (uint16(0) == 0x457f and filesize < 400KB and all of them)
 }
 
 rule EquationGroup_seconddate_ImplantStandalone_3_0_3 {
@@ -1234,7 +1233,7 @@ rule EquationGroup_seconddate_ImplantStandalone_3_0_3 {
       $s2 = "G8HcJ HcF LcF0LcN" fullword ascii
       $s3 = "GhHcJ0HcF@LcF0LcN8H" fullword ascii
    condition:
-      ( uint16(0) == 0x457f and filesize < 1000KB and all of them )
+      (uint16(0) == 0x457f and filesize < 1000KB and all of them)
 }
 
 rule EquationGroup_watcher_solaris_i386_v_3_3_0 {
@@ -1252,7 +1251,7 @@ rule EquationGroup_watcher_solaris_i386_v_3_3_0 {
       $s6 = "__fpstart" ascii
       $s12 = "GHFIJKLMNOPQRSTUVXW" fullword ascii
    condition:
-      ( uint16(0) == 0x457f and filesize < 700KB and all of them )
+      (uint16(0) == 0x457f and filesize < 700KB and all of them)
 }
 
 rule EquationGroup_gr_dev_bin_now {
@@ -1268,7 +1267,7 @@ rule EquationGroup_gr_dev_bin_now {
       $x1 = "HTTP_REFERER=\"https://127.0.0.1:6655/cgi/redmin?op=cron&action=once\"" fullword ascii
       $x2 = "exec /usr/share/redmin/cgi/redmin" fullword ascii
    condition:
-      ( filesize < 1KB and 1 of them )
+      (filesize < 1KB and 1 of them)
 }
 
 rule EquationGroup_gr_dev_bin_post {
@@ -1283,7 +1282,7 @@ rule EquationGroup_gr_dev_bin_post {
    strings:
       $x1 = "op=cron&action=once&frame=cronOnceFrame&cronK=cronV&cronCommand=%2Ftmp%2Ftmpwatch&time=12%3A12+01%2F28%2F2005" ascii
    condition:
-      ( filesize < 1KB and all of them )
+      (filesize < 1KB and all of them)
 }
 
 rule EquationGroup_curseyo_win2k_v_1_0_0 {
@@ -1298,11 +1297,11 @@ rule EquationGroup_curseyo_win2k_v_1_0_0 {
    strings:
       $s1 = "0123456789abcdefABCEDF:" fullword ascii
 
-      $op0 = { c6 06 5b 8b bd 70 ff ff ff 8b 9d 64 ff ff ff 0f } /* Opcode */
-      $op1 = { 55 b8 ff ff ff ff 89 e5 83 ec 28 89 7d fc 8b 7d } /* Opcode */
-      $op2 = { ff 05 10 64 41 00 89 34 24 e8 df 1e 00 00 e9 31 } /* Opcode */
+      $op0 = { c6 06 5b 8b bd 70 ff ff ff 8b 9d 64 ff ff ff 0f }  /* Opcode */
+      $op1 = { 55 b8 ff ff ff ff 89 e5 83 ec 28 89 7d fc 8b 7d }  /* Opcode */
+      $op2 = { ff 05 10 64 41 00 89 34 24 e8 df 1e 00 00 e9 31 }  /* Opcode */
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 200KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 200KB and all of them)
 }
 
 rule EquationGroup_gr {
@@ -1318,7 +1317,7 @@ rule EquationGroup_gr {
       $s1 = "if [ -f /tmp/tmpwatch ] ; then" fullword ascii
       $s2 = "echo \"bailing. try a different name\"" fullword ascii
    condition:
-      ( filesize < 1KB and all of them )
+      (filesize < 1KB and all of them)
 }
 
 rule EquationGroup_curseroot_win2k_v_2_1_0 {
@@ -1332,11 +1331,11 @@ rule EquationGroup_curseroot_win2k_v_2_1_0 {
       id = "bd2257ef-8170-547d-9c5e-7ff03404495c"
    strings:
       $s1 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/%s,%s" fullword ascii
-      $op0 = { c7 44 24 04 ff ff ff ff 89 04 24 e8 46 65 01 00 } /* Opcode */
-      $op1 = { 8d 5d 88 89 1c 24 e8 24 1b 01 00 be ff ff ff ff } /* Opcode */
-      $op2 = { d3 e0 48 e9 0c ff ff ff 8b 45 } /* Opcode */
+      $op0 = { c7 44 24 04 ff ff ff ff 89 04 24 e8 46 65 01 00 }  /* Opcode */
+      $op1 = { 8d 5d 88 89 1c 24 e8 24 1b 01 00 be ff ff ff ff }  /* Opcode */
+      $op2 = { d3 e0 48 e9 0c ff ff ff 8b 45 }  /* Opcode */
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 400KB and $s1 and 2 of ($op*) )
+      (uint16(0) == 0x5a4d and filesize < 400KB and $s1 and 2 of ($op*))
 }
 
 rule EquationGroup_cursewham_curserazor_cursezinger_curseroot_win2k {
@@ -1354,11 +1353,11 @@ rule EquationGroup_cursewham_curserazor_cursezinger_curseroot_win2k {
       $s3 = ",%02d%03d" fullword ascii
       $s4 = "[%.2u%.2u%.2u%.2u%.2u%.2u]" fullword ascii
 
-      $op1 = { 7d ec 8d 74 3f 01 0f af f7 c1 c6 05 } /* Opcode */
-      $op2 = { 29 f1 89 fb d3 eb 89 f1 d3 e7 } /* Opcode */
-      $op3 = { 7d e4 8d 5c 3f 01 0f af df c1 c3 05 } /* Opcode */
+      $op1 = { 7d ec 8d 74 3f 01 0f af f7 c1 c6 05 }  /* Opcode */
+      $op2 = { 29 f1 89 fb d3 eb 89 f1 d3 e7 }  /* Opcode */
+      $op3 = { 7d e4 8d 5c 3f 01 0f af df c1 c3 05 }  /* Opcode */
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 400KB and 3 of them )
+      (uint16(0) == 0x5a4d and filesize < 400KB and 3 of them)
 }
 
 rule EquationGroup_watcher_linux_i386_v_3_3_0 {
@@ -1377,7 +1376,7 @@ rule EquationGroup_watcher_linux_i386_v_3_3_0 {
       $s13 = "Ropopoprstuvwypypop" fullword wide
       $s17 = "Missing argument for `-x'." fullword ascii
    condition:
-      ( uint16(0) == 0x457f and filesize < 700KB and all of them )
+      (uint16(0) == 0x457f and filesize < 700KB and all of them)
 }
 
 rule EquationGroup_charm_saver_win2k_v_2_0_0 {
@@ -1392,10 +1391,10 @@ rule EquationGroup_charm_saver_win2k_v_2_0_0 {
    strings:
       $s2 = "0123456789abcdefABCEDF:" fullword ascii
 
-      $op0 = { b8 ff ff ff ff 7f 65 eb 30 8b 55 0c 89 d7 0f b6 } /* Opcode */
-      $op2 = { ba ff ff ff ff 83 c4 6c 89 d0 5b 5e 5f 5d c3 90 } /* Opcode */
+      $op0 = { b8 ff ff ff ff 7f 65 eb 30 8b 55 0c 89 d7 0f b6 }  /* Opcode */
+      $op2 = { ba ff ff ff ff 83 c4 6c 89 d0 5b 5e 5f 5d c3 90 }  /* Opcode */
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 400KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 400KB and all of them)
 }
 
 rule EquationGroup_cursehappy_win2k_v_6_1_0 {
@@ -1408,10 +1407,10 @@ rule EquationGroup_cursehappy_win2k_v_6_1_0 {
       hash1 = "eb669afd246a7ac4de79724abcce5bda38117b3138908b90cac58936520ea632"
       id = "7b75d4aa-2cbc-57fc-8fda-015bbc1fb25e"
    strings:
-      $op1 = { e8 24 2c 01 00 85 c0 89 c6 ba ff ff ff ff 74 d6 } /* Opcode */
-      $op2 = { 89 4c 24 04 89 34 24 89 44 24 08 e8 ce 49 ff ff } /* Opcode */
+      $op1 = { e8 24 2c 01 00 85 c0 89 c6 ba ff ff ff ff 74 d6 }  /* Opcode */
+      $op2 = { 89 4c 24 04 89 34 24 89 44 24 08 e8 ce 49 ff ff }  /* Opcode */
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 400KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 400KB and all of them)
 }
 
 rule EquationGroup_morerats_client_Store {
@@ -1429,7 +1428,7 @@ rule EquationGroup_morerats_client_Store {
       $s3 = "Missing argument for `-x'." fullword ascii
       $s4 = "[!] Value has size of 0!" fullword ascii
    condition:
-      ( uint16(0) == 0x457f and filesize < 60KB and 2 of them )
+      (uint16(0) == 0x457f and filesize < 60KB and 2 of them)
 }
 
 rule EquationGroup_watcher_linux_x86_64_v_3_3_0 {
@@ -1446,7 +1445,7 @@ rule EquationGroup_watcher_linux_x86_64_v_3_3_0 {
       $s2 = "invalid option `" fullword ascii
       $s3 = "forceprism" fullword ascii
    condition:
-      ( uint16(0) == 0x457f and filesize < 900KB and all of them )
+      (uint16(0) == 0x457f and filesize < 900KB and all of them)
 }
 
 rule EquationGroup_linux_exactchange {
@@ -1468,7 +1467,7 @@ rule EquationGroup_linux_exactchange {
       $x3 = "[+] %s socket ready, exploiting..." fullword ascii
       $x4 = "[!] nothing looks vulnerable, trying everything" fullword ascii
    condition:
-      ( uint16(0) == 0x457f and filesize < 2000KB and 1 of them )
+      (uint16(0) == 0x457f and filesize < 2000KB and 1 of them)
 }
 
 rule EquationGroup_x86_linux_exactchange {
@@ -1486,7 +1485,7 @@ rule EquationGroup_x86_linux_exactchange {
       $x1 = "kernel has 4G/4G split, not exploitable" fullword ascii
       $x2 = "[+] kernel stack size is %d" fullword ascii
    condition:
-      ( uint16(0) == 0x457f and filesize < 1000KB and 1 of them )
+      (uint16(0) == 0x457f and filesize < 1000KB and 1 of them)
 }
 
 /*
@@ -1515,7 +1514,7 @@ rule EquationGroup_Toolset_Apr17_Eclipsedwing_Rpcproxy_Pcdlllauncher {
       $x2 = "ShellcodeStartOffset" fullword ascii
       $x3 = "[*] Waiting for AuthCode from exploit" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 100KB and 1 of them )
+      (uint16(0) == 0x5a4d and filesize < 100KB and 1 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_Explodingcantouch_1_2_1 {
@@ -1532,7 +1531,7 @@ rule EquationGroup_Toolset_Apr17_Explodingcantouch_1_2_1 {
       $s2 = "[!]Warning: Error on first request - path size may actually be larger than indicated." fullword ascii
       $s4 = "<http://%s/%s> (Not <locktoken:write1>) <http://%s/>" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 150KB and 1 of them )
+      (uint16(0) == 0x5a4d and filesize < 150KB and 1 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_Architouch_1_0_0 {
@@ -1547,7 +1546,7 @@ rule EquationGroup_Toolset_Apr17_Architouch_1_0_0 {
    strings:
       $s1 = "[+] Target is %s" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 300KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 300KB and all of them)
 }
 
 rule EquationGroup_Toolset_Apr17_Erraticgopher_1_0_1 {
@@ -1565,7 +1564,7 @@ rule EquationGroup_Toolset_Apr17_Erraticgopher_1_0_1 {
       $x3 = "[+] Exploit Payload Sent!" fullword ascii
       $x4 = "[+] Bound to Dimsvc, sending exploit request to opnum 29" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 150KB and 1 of them )
+      (uint16(0) == 0x5a4d and filesize < 150KB and 1 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_Esteemaudit_2_1_0 {
@@ -1581,7 +1580,7 @@ rule EquationGroup_Toolset_Apr17_Esteemaudit_2_1_0 {
       $x1 = "[+] Connected to target %s:%d" fullword ascii
       $x2 = "[-] build_exploit_run_x64():" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 200KB and 1 of them )
+      (uint16(0) == 0x5a4d and filesize < 200KB and 1 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_Darkpulsar_1_1_0 {
@@ -1597,7 +1596,7 @@ rule EquationGroup_Toolset_Apr17_Darkpulsar_1_1_0 {
       $x1 = "[%s] - Error upgraded DLL architecture does not match target architecture (0x%x)" fullword ascii
       $x2 = "[%s] - Error building DLL loading shellcode" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 100KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 100KB and all of them)
 }
 
 rule EquationGroup_Toolset_Apr17_Educatedscholar_1_0_0 {
@@ -1613,7 +1612,7 @@ rule EquationGroup_Toolset_Apr17_Educatedscholar_1_0_0 {
       $x1 = "[+] Shellcode Callback %s:%d" fullword ascii
       $x2 = "[+] Exploiting Target" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 150KB and 1 of them )
+      (uint16(0) == 0x5a4d and filesize < 150KB and 1 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_Doublepulsar_1_3_1 {
@@ -1630,7 +1629,7 @@ rule EquationGroup_Toolset_Apr17_Doublepulsar_1_3_1 {
       $x2 = "[.] Sending shellcode to inject DLL" fullword ascii
       $x3 = "[-] Error setting ShellcodeFile name" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 100KB and 1 of them )
+      (uint16(0) == 0x5a4d and filesize < 100KB and 1 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_Erraticgophertouch_1_0_1 {
@@ -1647,7 +1646,7 @@ rule EquationGroup_Toolset_Apr17_Erraticgophertouch_1_0_1 {
       $x2 = "[-] Unable to bind to Dimsvc RPC syntax, target is NOT vulnerable" fullword ascii
       $x3 = "[+] Bound to Dimsvc, target IS vulnerable" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 30KB and 1 of them )
+      (uint16(0) == 0x5a4d and filesize < 30KB and 1 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_Smbtouch_1_1_1 {
@@ -1662,7 +1661,7 @@ rule EquationGroup_Toolset_Apr17_Smbtouch_1_1_1 {
    strings:
       $x1 = "[+] Target is vulnerable to %d exploit%s" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 400KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 400KB and all of them)
 }
 
 rule EquationGroup_Toolset_Apr17_Educatedscholartouch_1_0_0 {
@@ -1678,7 +1677,7 @@ rule EquationGroup_Toolset_Apr17_Educatedscholartouch_1_0_0 {
       $x1 = "[!] A vulnerable target will not respond." fullword ascii
       $x2 = "[-] Target NOT Vulernable" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 30KB and 1 of them )
+      (uint16(0) == 0x5a4d and filesize < 30KB and 1 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_Esteemaudittouch_2_1_0 {
@@ -1694,7 +1693,7 @@ rule EquationGroup_Toolset_Apr17_Esteemaudittouch_2_1_0 {
       $x1 = "[-] Touching the target failed!" fullword ascii
       $x2 = "[-] OS fingerprint not complete - 0x%08x!" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 200KB and 1 of them )
+      (uint16(0) == 0x5a4d and filesize < 200KB and 1 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_Rpctouch_2_1_0 {
@@ -1710,7 +1709,7 @@ rule EquationGroup_Toolset_Apr17_Rpctouch_2_1_0 {
       $x1 = "[*] Failed to detect OS / Service Pack on %s:%d" fullword ascii
       $x2 = "[*] SMB String: %s (%s)" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 80KB and 1 of them )
+      (uint16(0) == 0x5a4d and filesize < 80KB and 1 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_Mofconfig_1_0_0 {
@@ -1725,7 +1724,7 @@ rule EquationGroup_Toolset_Apr17_Mofconfig_1_0_0 {
    strings:
       $x1 = "[-] Get RemoteMOFTriggerPath error" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 50KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 50KB and all of them)
 }
 
 rule EquationGroup_Toolset_Apr17_Easypi_Explodingcan {
@@ -1743,7 +1742,7 @@ rule EquationGroup_Toolset_Apr17_Easypi_Explodingcan {
       $x2 = "[*] Exploiting Target" fullword ascii
       $x3 = "[-] Encoding Exploit Payload failed!" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 100KB and 1 of them )
+      (uint16(0) == 0x5a4d and filesize < 100KB and 1 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_Eclipsedwingtouch_1_0_4 {
@@ -1759,7 +1758,7 @@ rule EquationGroup_Toolset_Apr17_Eclipsedwingtouch_1_0_4 {
       $x1 = "[-] The target is NOT vulnerable" fullword ascii
       $x2 = "[+] The target IS VULNERABLE" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 50KB and 1 of them )
+      (uint16(0) == 0x5a4d and filesize < 50KB and 1 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_Iistouch_1_2_2 {
@@ -1775,7 +1774,7 @@ rule EquationGroup_Toolset_Apr17_Iistouch_1_2_2 {
       $x1 = "[-] Are you being redirectect? Need to retarget?" fullword ascii
       $x2 = "[+] IIS Target OS: %s" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 60KB and 1 of them )
+      (uint16(0) == 0x5a4d and filesize < 60KB and 1 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_Namedpipetouch_2_0_0 {
@@ -1796,7 +1795,7 @@ rule EquationGroup_Toolset_Apr17_Namedpipetouch_2_0_0 {
 
       $op1 = { 68 10 10 40 00 56 e8 e1 }
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 40KB and 2 of them )
+      (uint16(0) == 0x5a4d and filesize < 40KB and 2 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_Easybee_1_0_1 {
@@ -1812,7 +1811,7 @@ rule EquationGroup_Toolset_Apr17_Easybee_1_0_1 {
       $x1 = "@@for /f \"delims=\" %%i in ('findstr /smc:\"%s\" *.msg') do if not \"%%MsgFile1%%\"==\"%%i\" del /f \"%%i\"" fullword ascii
       $x2 = "Logging out of WebAdmin (as target account)" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 200KB and 1 of them )
+      (uint16(0) == 0x5a4d and filesize < 200KB and 1 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_Regread_1_1_1 {
@@ -1828,7 +1827,7 @@ rule EquationGroup_Toolset_Apr17_Regread_1_1_1 {
       $s1 = "[+] Connected to the Registry Service" fullword ascii
       $s2 = "f08d49ac41d1023d9d462d58af51414daff95a6a" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 80KB and 1 of them )
+      (uint16(0) == 0x5a4d and filesize < 80KB and 1 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_Englishmansdentist_1_2_0 {
@@ -1844,7 +1843,7 @@ rule EquationGroup_Toolset_Apr17_Englishmansdentist_1_2_0 {
       $x1 = "[+] CheckCredentials(): Checking to see if valid username/password" fullword ascii
       $x2 = "Error connecting to target, TbMakeSocket() %s:%d." fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 200KB and 1 of them )
+      (uint16(0) == 0x5a4d and filesize < 200KB and 1 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_Architouch_Eternalsynergy_Smbtouch {
@@ -1866,7 +1865,7 @@ rule EquationGroup_Toolset_Apr17_Architouch_Eternalsynergy_Smbtouch {
 
       $op0 = { 8a 85 58 ff ff ff 88 43 4d }
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 600KB and 2 of them )
+      (uint16(0) == 0x5a4d and filesize < 600KB and 2 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_Eternalromance_2 {
@@ -1885,7 +1884,7 @@ rule EquationGroup_Toolset_Apr17_Eternalromance_2 {
       $x1 = "[+] Backdoor shellcode written" fullword ascii
       $x2 = "[*] Attempting exploit method %d" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 600KB and 1 of them )
+      (uint16(0) == 0x5a4d and filesize < 600KB and 1 of them)
 }
 
 rule EquationGroup_Toolset_Apr17__Emphasismine {
@@ -1906,7 +1905,7 @@ rule EquationGroup_Toolset_Apr17__Emphasismine {
       $x4 = "([0-9a-zA-Z]+) OK LOGOUT completed" fullword ascii
       $x5 = "Error: Domino is not the expected version. (%s, %s)" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 100KB and 1 of them )
+      (uint16(0) == 0x5a4d and filesize < 100KB and 1 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_Eternalromance {
@@ -1926,7 +1925,7 @@ rule EquationGroup_Toolset_Apr17_Eternalromance {
       $x3 = "[-] Error: Backdoor not present on target" fullword ascii
       $x4 = "***********    TARGET ARCHITECTURE IS X64    ************" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 200KB and 1 of them ) or 2 of them
+      (uint16(0) == 0x5a4d and filesize < 200KB and 1 of them) or 2 of them
 }
 
 rule EquationGroup_Toolset_Apr17_Gen4 {
@@ -1959,7 +1958,7 @@ rule EquationGroup_Toolset_Apr17_Gen4 {
 
       $op1 = { 46 83 c4 0c 83 fe 0c 0f 8c 5e ff ff ff b8 }
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 150KB and ( 1 of ($x*) or 2 of them ) )
+      (uint16(0) == 0x5a4d and filesize < 150KB and (1 of ($x*) or 2 of them))
 }
 
 rule EquationGroup_Toolset_Apr17_Gen1 {
@@ -1980,7 +1979,7 @@ rule EquationGroup_Toolset_Apr17_Gen1 {
       $x4 = "TargetAcctPwd   : %s" fullword ascii
       $x5 = "Creating CURL connection handle..." fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 80KB and 1 of them )
+      (uint16(0) == 0x5a4d and filesize < 80KB and 1 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_Gen2 {
@@ -2008,7 +2007,7 @@ rule EquationGroup_Toolset_Apr17_Gen2 {
       $op1 = { b0 42 40 00 89 44 24 30 c7 44 24 34 }
       $op2 = { eb 59 8b 4c 24 10 68 1c 46 }
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 80KB and 1 of ($s*) and 1 of ($op*) ) or 3 of them
+      (uint16(0) == 0x5a4d and filesize < 80KB and 1 of ($s*) and 1 of ($op*)) or 3 of them
 }
 
 rule EquationGroup_Toolset_Apr17_Gen3 {
@@ -2038,7 +2037,7 @@ rule EquationGroup_Toolset_Apr17_Gen3 {
 
       $op1 = { 46 83 c4 0c 83 fe 0c 0f 8c 5e ff ff ff b8 }
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 150KB and 2 of them )
+      (uint16(0) == 0x5a4d and filesize < 150KB and 2 of them)
 }
 
 /*
@@ -2066,7 +2065,7 @@ rule EquationGroup_Toolset_Apr17_yak {
       $x3 = "-------- keystart token -------" fullword wide
       $x4 = "-xta = same as -xt but show special chars & store in keys_all.txt" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 800KB and 2 of them )
+      (uint16(0) == 0x5a4d and filesize < 800KB and 2 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_AdUser_Implant {
@@ -2082,7 +2081,7 @@ rule EquationGroup_Toolset_Apr17_AdUser_Implant {
       $s1 = ".?AVFeFinallyFailure@@" fullword ascii
       $s2 = "(&(objectCategory=person)(objectClass=user)(cn=" fullword wide
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 40KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 40KB and all of them)
 }
 
 rule EquationGroup_Toolset_Apr17_RemoteExecute_Implant {
@@ -2095,20 +2094,22 @@ rule EquationGroup_Toolset_Apr17_RemoteExecute_Implant {
       hash1 = "770663c07c519677316934cf482e500a73540d9933342c425f3e56258e6e6d8b"
       id = "5fa5ff71-42fa-58e2-a826-341fb73ea08a"
    strings:
-      $op1 = { 53 00 63 00 68 00 65 00 64 00 75 00 6C 00 65 00
-               00 00 00 00 53 00 65 00 72 00 76 00 69 00 63 00
-               65 00 73 00 41 00 63 00 74 00 69 00 76 00 65 00
-               00 00 00 00 FF FF FF FF 00 00 00 00 B0 17 00 68
-               5C 00 70 00 69 00 70 00 65 00 5C 00 53 00 65 00
-               63 00 6F 00 6E 00 64 00 61 00 72 00 79 00 4C 00
-               6F 00 67 00 6F 00 6E 00 00 00 00 00 5C 00 00 00
-               57 00 69 00 6E 00 53 00 74 00 61 00 30 00 5C 00
-               44 00 65 00 66 00 61 00 75 00 6C 00 74 00 00 00
-               6E 00 63 00 61 00 63 00 6E 00 5F 00 6E 00 70 00
-               00 00 00 00 5C 00 70 00 69 00 70 00 65 00 5C 00
-               53 00 45 00 43 00 4C 00 4F 00 47 00 4F 00 4E }
+      $op1 = {
+         53 00 63 00 68 00 65 00 64 00 75 00 6C 00 65 00
+         00 00 00 00 53 00 65 00 72 00 76 00 69 00 63 00
+         65 00 73 00 41 00 63 00 74 00 69 00 76 00 65 00
+         00 00 00 00 FF FF FF FF 00 00 00 00 B0 17 00 68
+         5C 00 70 00 69 00 70 00 65 00 5C 00 53 00 65 00
+         63 00 6F 00 6E 00 64 00 61 00 72 00 79 00 4C 00
+         6F 00 67 00 6F 00 6E 00 00 00 00 00 5C 00 00 00
+         57 00 69 00 6E 00 53 00 74 00 61 00 30 00 5C 00
+         44 00 65 00 66 00 61 00 75 00 6C 00 74 00 00 00
+         6E 00 63 00 61 00 63 00 6E 00 5F 00 6E 00 70 00
+         00 00 00 00 5C 00 70 00 69 00 70 00 65 00 5C 00
+         53 00 45 00 43 00 4C 00 4F 00 47 00 4F 00 4E
+      }
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 40KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 40KB and all of them)
 }
 
 rule EquationGroup_Toolset_Apr17_Banner_Implant9x {
@@ -2125,7 +2126,7 @@ rule EquationGroup_Toolset_Apr17_Banner_Implant9x {
 
       $op1 = { c9 c3 57 8d 85 2c eb ff ff }
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 20KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 20KB and all of them)
 }
 
 rule EquationGroup_Toolset_Apr17_greatdoc_dll_config {
@@ -2143,7 +2144,7 @@ rule EquationGroup_Toolset_Apr17_greatdoc_dll_config {
       $x3 = "GREATERDOCTOR [ commandline args configuration ]" fullword ascii
       $x4 = "-useage: <scanner> \"<cmdline args>\"" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 200KB and 1 of them )
+      (uint16(0) == 0x5a4d and filesize < 200KB and 1 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_scanner {
@@ -2162,7 +2163,7 @@ rule EquationGroup_Toolset_Apr17_scanner {
       $x4 = "Welcome to the network scanning tool" fullword ascii
       $x5 = "***** %s ***** (length %d)" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 90KB and 1 of them )
+      (uint16(0) == 0x5a4d and filesize < 90KB and 1 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_Mcl_NtMemory_Std {
@@ -2179,7 +2180,7 @@ rule EquationGroup_Toolset_Apr17_Mcl_NtMemory_Std {
       $op2 = { 44 24 33 6f c6 44 24 34 77 c6 }
       $op3 = { 3b 65 c6 44 24 3c 73 c6 44 24 3d 73 c6 44 24 3e }
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 300KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 300KB and all of them)
 }
 
 rule EquationGroup_Toolset_Apr17_tacothief {
@@ -2194,7 +2195,7 @@ rule EquationGroup_Toolset_Apr17_tacothief {
    strings:
       $x1 = "File too large!  Must be less than 655360 bytes." fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 100KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 100KB and all of them)
 }
 
 rule EquationGroup_Toolset_Apr17_ntevt {
@@ -2215,7 +2216,7 @@ rule EquationGroup_Toolset_Apr17_ntevt {
       $op2 = { f9 48 03 fa 48 33 c0 8a 01 49 03 c1 49 f7 e0 88 }
       $op3 = { 01 41 f6 e0 49 03 c1 88 01 48 33 }
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 700KB and $x1 or 3 of them )
+      (uint16(0) == 0x5a4d and filesize < 700KB and $x1 or 3 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_Processes_Target {
@@ -2232,7 +2233,7 @@ rule EquationGroup_Toolset_Apr17_Processes_Target {
       $s3 = "\\\\%ls\\root\\cimv2" fullword wide
       $s5 = "%4ls%2ls%2ls%2ls%2ls%2ls.%11l[0-9]%1l[+-]%6s" fullword wide
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 200KB and 2 of them )
+      (uint16(0) == 0x5a4d and filesize < 200KB and 2 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_st_lp {
@@ -2250,7 +2251,7 @@ rule EquationGroup_Toolset_Apr17_st_lp {
       $x3 = "Enter the address to be used as the spoofed IP source address (xxx.xxx.xxx.xxx) -> " fullword ascii
       $x4 = "E: Execute a Command on the Implant" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 300KB and 1 of them )
+      (uint16(0) == 0x5a4d and filesize < 300KB and 1 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_EpWrapper {
@@ -2267,7 +2268,7 @@ rule EquationGroup_Toolset_Apr17_EpWrapper {
       $x2 = "* Failed to get 'LPStart' export" fullword wide
       $s5 = "Usage: %ls <logdir> <dll_search_path> <dll_to_load_path> <socket>" fullword wide
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 20KB and 1 of them )
+      (uint16(0) == 0x5a4d and filesize < 20KB and 1 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_DiBa_Target_2000 {
@@ -2286,7 +2287,7 @@ rule EquationGroup_Toolset_Apr17_DiBa_Target_2000 {
       $op2 = { 36 c6 45 e6 34 c6 45 e7 50 c6 45 e8 72 c6 45 e9 }
       $op3 = { c6 45 e8 65 c6 45 e9 70 c6 45 ea 74 c6 45 eb 5f }
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 1000KB and 3 of them )
+      (uint16(0) == 0x5a4d and filesize < 1000KB and 3 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_DllLoad_Target {
@@ -2305,7 +2306,7 @@ rule EquationGroup_Toolset_Apr17_DllLoad_Target {
       $op2 = { 44 24 54 63 c6 44 24 55 74 c6 44 24 56 69 }
       $op3 = { 44 24 5c 6c c6 44 24 5d 65 c6 44 24 5e }
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 200KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 200KB and all of them)
 }
 
 rule EquationGroup_Toolset_Apr17_EXPA {
@@ -2323,7 +2324,7 @@ rule EquationGroup_Toolset_Apr17_EXPA {
       $x3 = "By default, the shellcode will attempt to immediately connect s$" fullword ascii
       $x4 = "UNEXPECTED SHELLCODE CONFIGURATION ERRORs" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 12000KB and 1 of them )
+      (uint16(0) == 0x5a4d and filesize < 12000KB and 1 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_RemoteExecute_Target {
@@ -2341,7 +2342,7 @@ rule EquationGroup_Toolset_Apr17_RemoteExecute_Target {
 
       $op1 = { 83 7b 18 01 75 12 83 63 }
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 200KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 200KB and all of them)
 }
 
 rule EquationGroup_Toolset_Apr17_DS_ParseLogs {
@@ -2358,7 +2359,7 @@ rule EquationGroup_Toolset_Apr17_DS_ParseLogs {
       $x2 = "* Capture header not found at start of buffer" fullword wide
       $x3 = "Usage: %ws <capture_file> <results_prefix>" fullword wide
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 100KB and 1 of them )
+      (uint16(0) == 0x5a4d and filesize < 100KB and 1 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_Oracle_Implant {
@@ -2375,7 +2376,7 @@ rule EquationGroup_Toolset_Apr17_Oracle_Implant {
       $op1 = { e9 34 11 00 00 b8 3e 01 00 00 e9 2a 11 00 00 b8 }
       $op2 = { 48 8b ca e8 bf 84 00 00 4c 8b e0 8d 34 00 44 8d }
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 500KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 500KB and all of them)
 }
 
 rule EquationGroup_Toolset_Apr17_DmGz_Target {
@@ -2391,7 +2392,7 @@ rule EquationGroup_Toolset_Apr17_DmGz_Target {
       $s1 = "\\\\.\\%ls" fullword ascii
       $s3 = "6\"6<6C6H6M6Z6f6t6" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 80KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 80KB and all of them)
 }
 
 rule EquationGroup_Toolset_Apr17_SetResourceName {
@@ -2409,7 +2410,7 @@ rule EquationGroup_Toolset_Apr17_SetResourceName {
       $x3 = "2 = [appinit.dll] level4 dll" fullword ascii
       $x4 = "1 = [spcss32.exe] level3 exe" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 100KB and 1 of them )
+      (uint16(0) == 0x5a4d and filesize < 100KB and 1 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_drivers_Implant {
@@ -2427,7 +2428,7 @@ rule EquationGroup_Toolset_Apr17_drivers_Implant {
 
       $op1 = { b0 01 e8 58 04 00 00 c3 33 }
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 30KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 30KB and all of them)
 }
 
 rule EquationGroup_Toolset_Apr17_Shares_Target {
@@ -2445,7 +2446,7 @@ rule EquationGroup_Toolset_Apr17_Shares_Target {
       $s3 = "\\\\%ls\\root\\cimv2" fullword wide
       $s4 = "\\\\%ls\\%ls" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 200KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 200KB and all of them)
 }
 
 rule EquationGroup_Toolset_Apr17_ntfltmgr {
@@ -2471,7 +2472,7 @@ rule EquationGroup_Toolset_Apr17_ntfltmgr {
       $op6 = { e9 3c ff ff ff 6a ff 8d 45 f0 50 e8 27 11 00 00 }
       $op7 = { 8b 45 08 53 57 8b 7d 0c c7 40 34 }
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 100KB and 4 of them )
+      (uint16(0) == 0x5a4d and filesize < 100KB and 4 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_DiBa_Target_BH {
@@ -2488,7 +2489,7 @@ rule EquationGroup_Toolset_Apr17_DiBa_Target_BH {
       $op1 = { 45 33 c9 49 8d 7f 2c 41 ba }
       $op2 = { 89 44 24 34 eb 17 4c 8d 44 24 28 8b 54 24 30 48 }
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 2000KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 2000KB and all of them)
 }
 
 rule EquationGroup_Toolset_Apr17_PC_LP {
@@ -2504,7 +2505,7 @@ rule EquationGroup_Toolset_Apr17_PC_LP {
       $s1 = "* Failed to get connection information.  Aborting launcher!" fullword wide
       $s2 = "Format: <command> <target port> [lp port]" fullword wide
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 200KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 200KB and all of them)
 }
 
 rule EquationGroup_Toolset_Apr17_RemoteCommand_Lp {
@@ -2520,7 +2521,7 @@ rule EquationGroup_Toolset_Apr17_RemoteCommand_Lp {
       $s1 = "Failure parsing command from %hs:%u: os=%u plugin=%u" fullword wide
       $s2 = "Unable to get TCP listen port: %08x" fullword wide
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 200KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 200KB and all of them)
 }
 
 rule EquationGroup_Toolset_Apr17_lp_mstcp {
@@ -2541,7 +2542,7 @@ rule EquationGroup_Toolset_Apr17_lp_mstcp {
       $op2 = { fc 74 1b 8b 49 04 0f b7 d3 66 83 }
       $op3 = { aa 0f b7 45 fc 8b 52 04 8d 4e }
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 100KB and ( all of ($s*) or all of ($op*) ) )
+      (uint16(0) == 0x5a4d and filesize < 100KB and (all of ($s*) or all of ($op*)))
 }
 
 rule EquationGroup_Toolset_Apr17_renamer {
@@ -2557,7 +2558,7 @@ rule EquationGroup_Toolset_Apr17_renamer {
       $s1 = "FILE_NAME_CONVERSION.LOG" fullword wide
       $s2 = "Log file exists. You must delete it!!!" fullword wide
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 80KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 80KB and all of them)
 }
 
 rule EquationGroup_Toolset_Apr17_PC_Exploit {
@@ -2575,7 +2576,7 @@ rule EquationGroup_Toolset_Apr17_PC_Exploit {
       $s3 = "**** UNABLE TO DUPLICATE SOCKET TYPE %u ****" fullword wide
       $s4 = "YOU CAN IGNORE ANY 'ServiceEntry returned error' messages after this..." fullword wide
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 20KB and 1 of them )
+      (uint16(0) == 0x5a4d and filesize < 20KB and 1 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_PC_Level3_Gen {
@@ -2596,7 +2597,7 @@ rule EquationGroup_Toolset_Apr17_PC_Level3_Gen {
       $op2 = { 44 24 4e 41 88 5c 24 4f ff }
       $op3 = { 44 24 3f 6e c6 44 24 40 45 c6 44 24 41 }
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 400KB and 3 of them )
+      (uint16(0) == 0x5a4d and filesize < 400KB and 3 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_put_Implant9x {
@@ -2614,7 +2615,7 @@ rule EquationGroup_Toolset_Apr17_put_Implant9x {
       $op1 = { c9 c2 08 00 b8 72 1c 00 68 e8 c9 fb ff ff 51 56 }
       $op2 = { 40 1b c9 23 c8 03 c8 38 5d 14 74 05 6a 03 58 eb }
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 20KB and 2 of them )
+      (uint16(0) == 0x5a4d and filesize < 20KB and 2 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_promiscdetect_safe {
@@ -2631,7 +2632,7 @@ rule EquationGroup_Toolset_Apr17_promiscdetect_safe {
       $s2 = "- Promiscuous (capture all packets on the network)" fullword ascii
       $s3 = "Active filter for the adapter:" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 80KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 80KB and all of them)
 }
 
 rule EquationGroup_Toolset_Apr17_PacketScan_Implant {
@@ -2648,7 +2649,7 @@ rule EquationGroup_Toolset_Apr17_PacketScan_Implant {
       $op1 = { c9 c2 04 00 b8 34 26 00 68 e8 40 05 00 00 51 56 }
       $op2 = { e9 0b ff ff ff 8b 45 10 8d 4d c0 89 58 08 c6 45 }
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 30KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 30KB and all of them)
 }
 
 rule EquationGroup_Toolset_Apr17_SetPorts {
@@ -2664,7 +2665,7 @@ rule EquationGroup_Toolset_Apr17_SetPorts {
       $s1 = "USAGE: SetPorts <input file> <output file> <version> <port1> [port2] [port3] [port4] [port5]" fullword ascii
       $s2 = "Valid versions are:  1 = PC 1.2   2 = PC 1.2 (24 hour)" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 100KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 100KB and all of them)
 }
 
 rule EquationGroup_Toolset_Apr17_GrDo_FileScanner_Implant {
@@ -2682,7 +2683,7 @@ rule EquationGroup_Toolset_Apr17_GrDo_FileScanner_Implant {
       $s2 = "raw_open CreateFile error" fullword ascii
       $s3 = "\\dllcache\\" wide
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 400KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 400KB and all of them)
 }
 
 rule EquationGroup_Toolset_Apr17_msgks_mskgu {
@@ -2700,7 +2701,7 @@ rule EquationGroup_Toolset_Apr17_msgks_mskgu {
       $op2 = { 36 c6 45 e6 34 c6 45 e7 50 c6 45 e8 72 c6 45 e9 }
       $op3 = { c6 45 e8 65 c6 45 e9 70 c6 45 ea 74 c6 45 eb 5f }
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 300KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 300KB and all of them)
 }
 
 rule EquationGroup_Toolset_Apr17_Ifconfig_Target {
@@ -2718,7 +2719,7 @@ rule EquationGroup_Toolset_Apr17_Ifconfig_Target {
       $op1 = { 0f be 37 85 f6 0f 85 4e ff ff ff 45 85 ed 74 21 }
       $op2 = { 4c 8d 44 24 34 48 8d 57 08 41 8d 49 07 e8 a6 4b }
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 100KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 100KB and all of them)
 }
 
 rule EquationGroup_Toolset_Apr17_DiBa_Target {
@@ -2735,7 +2736,7 @@ rule EquationGroup_Toolset_Apr17_DiBa_Target {
       $op2 = { f9 48 03 fa 48 33 c0 8a 01 49 03 c1 49 f7 e0 88 }
       $op3 = { 01 41 f6 e0 49 03 c1 88 01 48 33 }
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 2000KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 2000KB and all of them)
 }
 
 rule EquationGroup_Toolset_Apr17_Dsz_Implant {
@@ -2751,7 +2752,7 @@ rule EquationGroup_Toolset_Apr17_Dsz_Implant {
    strings:
       $s1 = "%02u:%02u:%02u.%03u-%4u: " fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 1000KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 1000KB and all of them)
 }
 
 rule EquationGroup_Toolset_Apr17_GenKey {
@@ -2766,7 +2767,7 @@ rule EquationGroup_Toolset_Apr17_GenKey {
    strings:
       $x1 = "* PrivateEncrypt -> PublicDecrypt FAILED" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 80KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 80KB and all of them)
 }
 
 rule EquationGroup_Toolset_Apr17_wmi_Implant {
@@ -2781,7 +2782,7 @@ rule EquationGroup_Toolset_Apr17_wmi_Implant {
    strings:
       $x1 = "SELECT ProcessId,Description,ExecutablePath FROM Win32_Process" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 50KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 50KB and all of them)
 }
 
 rule EquationGroup_Toolset_Apr17_clocksvc {
@@ -2803,7 +2804,7 @@ rule EquationGroup_Toolset_Apr17_clocksvc {
       $s2 = "000000005017C31B7C7BCF97EC86019F5026BE85FD1FB192F6F4237B78DB12E7DFFB07748BFF6432B3870681D54BEF44077487044681FB94D17ED04217145B98" ascii
       $s3 = "00000000E2C9ADBD8F470C7320D28000353813757F58860E90207F8874D2EB49851D3D3115A210DA6475CCFC111DCC05E4910E50071975F61972DCE345E89D88" ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 200KB and ( 1 of ($x*) or 2 of ($s*) ) )
+      (uint16(0) == 0x5a4d and filesize < 200KB and (1 of ($x*) or 2 of ($s*)))
 }
 
 rule EquationGroup_Toolset_Apr17_xxxRIDEAREA {
@@ -2821,7 +2822,7 @@ rule EquationGroup_Toolset_Apr17_xxxRIDEAREA {
       $x3 = "ERROR: fwrite(%s) failed on ucPayload" fullword ascii
       $x4 = "Load and execute implant within the existing thread" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 200KB and 1 of them )
+      (uint16(0) == 0x5a4d and filesize < 200KB and 1 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_yak_min_install {
@@ -2838,7 +2839,7 @@ rule EquationGroup_Toolset_Apr17_yak_min_install {
       $s2 = "DeviceIoControl Error: %d" fullword ascii
       $s3 = "Phlook" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 300KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 300KB and all of them)
 }
 
 rule EquationGroup_Toolset_Apr17_SetOurAddr {
@@ -2854,7 +2855,7 @@ rule EquationGroup_Toolset_Apr17_SetOurAddr {
       $s1 = "USAGE: SetOurAddr <input file> <output file> <protocol> [IP/IPX address]" fullword ascii
       $s2 = "Replaced default IP address (127.0.0.1) with Local IP Address %d.%d.%d.%d" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 100KB and 1 of them )
+      (uint16(0) == 0x5a4d and filesize < 100KB and 1 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_GetAdmin_LSADUMP_ModifyPrivilege_Implant {
@@ -2878,7 +2879,7 @@ rule EquationGroup_Toolset_Apr17_GetAdmin_LSADUMP_ModifyPrivilege_Implant {
       $op2 = { 14 83 c1 05 80 39 85 75 0c 80 79 01 c0 75 06 80 }
       $op3 = { eb 3d 83 c0 06 33 f6 80 38 ff 75 2c 80 78 01 15 }
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 80KB and ( 4 of ($s*) or all of ($op*) ) )
+      (uint16(0) == 0x5a4d and filesize < 80KB and (4 of ($s*) or all of ($op*)))
 }
 
 rule EquationGroup_Toolset_Apr17_SendPKTrigger {
@@ -2893,7 +2894,7 @@ rule EquationGroup_Toolset_Apr17_SendPKTrigger {
    strings:
       $x1 = "----====**** PORT KNOCK TRIGGER BEGIN ****====----" fullword wide
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 300KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 300KB and all of them)
 }
 
 rule EquationGroup_Toolset_Apr17_DmGz_Target_2 {
@@ -2912,7 +2913,7 @@ rule EquationGroup_Toolset_Apr17_DmGz_Target_2 {
       $op1 = { 8b 4d 28 e8 02 05 00 00 89 45 34 eb 07 c7 45 34 }
       $op2 = { e8 c2 34 00 00 90 48 8d 8c 24 00 01 00 00 e8 a4 }
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 100KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 100KB and all of them)
 }
 
 rule EquationGroup_Toolset_Apr17_mstcp32_DXGHLP16_tdip {
@@ -2934,7 +2935,7 @@ rule EquationGroup_Toolset_Apr17_mstcp32_DXGHLP16_tdip {
       $s5 = "%ws%03d%ws%wZ" fullword wide
       $s6 = "TCP/IP driver" fullword wide
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 200KB and 4 of them )
+      (uint16(0) == 0x5a4d and filesize < 200KB and 4 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_regprobe {
@@ -2951,7 +2952,7 @@ rule EquationGroup_Toolset_Apr17_regprobe {
       $x2 = "key does not exist or pinging w2k system" fullword ascii
       $x3 = "RpcProxy=255.255.255.255:65536" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 100KB and 1 of them )
+      (uint16(0) == 0x5a4d and filesize < 100KB and 1 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_DoubleFeatureDll_dll_2 {
@@ -2970,7 +2971,7 @@ rule EquationGroup_Toolset_Apr17_DoubleFeatureDll_dll_2 {
       $s2 = "Khsppxu" fullword ascii
       $s3 = "D$8.exe" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 1000KB and 2 of them )
+      (uint16(0) == 0x5a4d and filesize < 1000KB and 2 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_GangsterThief_Implant {
@@ -2989,7 +2990,7 @@ rule EquationGroup_Toolset_Apr17_GangsterThief_Implant {
       $s6 = "(deleted)" fullword wide
       $s8 = "NULLFILENAME" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 300KB and 3 of them )
+      (uint16(0) == 0x5a4d and filesize < 300KB and 3 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_SetCallbackPorts {
@@ -3005,7 +3006,7 @@ rule EquationGroup_Toolset_Apr17_SetCallbackPorts {
       $s1 = "USAGE: %s <input file> <output file> <port1> [port2] [port3] [port4] [port5] [port6]" fullword ascii
       $s2 = "You may enter between 1 and 6 ports to change the defaults." fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 100KB and 1 of them )
+      (uint16(0) == 0x5a4d and filesize < 100KB and 1 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_DiBa_Target_BH_2000 {
@@ -3018,10 +3019,10 @@ rule EquationGroup_Toolset_Apr17_DiBa_Target_BH_2000 {
       hash1 = "0654b4b8727488769390cd091029f08245d690dd90d1120e8feec336d1f9e788"
       id = "b02fa407-e6f1-5c2d-a587-7edb55dbe0a5"
    strings:
-      $s2 = "0M1U1Z1p1" fullword ascii /* base64 encoded string '3U5gZu' */
+      $s2 = "0M1U1Z1p1" fullword ascii  /* base64 encoded string '3U5gZu' */
       $s14 = "SPRQWV" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 2000KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 2000KB and all of them)
 }
 
 rule EquationGroup_Toolset_Apr17_rc5 {
@@ -3039,7 +3040,7 @@ rule EquationGroup_Toolset_Apr17_rc5 {
       $s3 = "d = decrypt mode, e = encrypt mode" fullword ascii
       $s4 = "Bad mode, should be 'd' or 'e'" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 200KB and 2 of them )
+      (uint16(0) == 0x5a4d and filesize < 200KB and 2 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_PC_Level_Generic {
@@ -3071,7 +3072,7 @@ rule EquationGroup_Toolset_Apr17_PC_Level_Generic {
       $op2 = { c6 44 24 56 64 88 5c 24 57 }
       $op3 = { 44 24 6d 4c c6 44 24 6e 6f c6 44 24 6f }
    condition:
-      uint16(0) == 0x5a4d and filesize < 400KB and ( 2 of ($s*) or all of ($op*) )
+      uint16(0) == 0x5a4d and filesize < 400KB and (2 of ($s*) or all of ($op*))
 }
 
 rule EquationGroup_Toolset_Apr17_PC_Level3_http_exe {
@@ -3090,7 +3091,7 @@ rule EquationGroup_Toolset_Apr17_PC_Level3_http_exe {
       $op2 = { 44 24 4e 41 88 5c 24 4f ff }
       $op3 = { 44 24 3f 6e c6 44 24 40 45 c6 44 24 41 }
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 400KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 400KB and all of them)
 }
 
 rule EquationGroup_Toolset_Apr17_ParseCapture {
@@ -3107,7 +3108,7 @@ rule EquationGroup_Toolset_Apr17_ParseCapture {
       $x2 = "encryptionkey = e.g., \"00 11 22 33 44 55 66 77 88 99 aa bb cc dd ee ff\"" fullword ascii
       $x3 = "Decrypting with key '%02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x'" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 50KB and 1 of them )
+      (uint16(0) == 0x5a4d and filesize < 50KB and 1 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_ActiveDirectory_Target {
@@ -3123,10 +3124,10 @@ rule EquationGroup_Toolset_Apr17_ActiveDirectory_Target {
       $s1 = "(&(objectCategory=person)(objectClass=user)(cn=" fullword wide
       $s2 = "(&(objectClass=user)(objectCategory=person)" fullword wide
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 200KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 200KB and all of them)
 }
 
-rule EquationGroup_Toolset_Apr17_PC_Legacy_dll : HIGHVOL {
+rule EquationGroup_Toolset_Apr17_PC_Legacy_dll: HIGHVOL {
    meta:
       description = "Detects EquationGroup Tool - April Leak"
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -3140,7 +3141,7 @@ rule EquationGroup_Toolset_Apr17_PC_Legacy_dll : HIGHVOL {
       $op2 = { 49 c6 45 e1 73 c6 45 e2 57 c6 45 e3 }
       $op3 = { 34 c6 45 e7 50 c6 45 e8 72 c6 45 e9 6f c6 45 ea }
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 200KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 200KB and all of them)
 }
 
 rule EquationGroup_Toolset_Apr17_svctouch {
@@ -3155,7 +3156,7 @@ rule EquationGroup_Toolset_Apr17_svctouch {
    strings:
       $s1 = "Causes: Firewall,Machine down,DCOM disabled\\not supported,etc." fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 10KB and 1 of them )
+      (uint16(0) == 0x5a4d and filesize < 10KB and 1 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_pwd_Implant {
@@ -3172,7 +3173,7 @@ rule EquationGroup_Toolset_Apr17_pwd_Implant {
 
       $op1 = { 40 50 89 44 24 18 FF 15 34 20 00 }
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 20KB and 1 of them )
+      (uint16(0) == 0x5a4d and filesize < 20KB and 1 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_KisuComms_Target_2000 {
@@ -3194,7 +3195,7 @@ rule EquationGroup_Toolset_Apr17_KisuComms_Target_2000 {
       $op1 = { 8b 46 04 85 c0 74 0f 50 e8 34 fb ff ff 83 66 04 }
       $op2 = { c6 45 fc 02 8d 8d 44 ff ff ff e8 d2 2f 00 00 eb }
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 200KB and ( all of ($s*) or all of ($op*) ) )
+      (uint16(0) == 0x5a4d and filesize < 200KB and (all of ($s*) or all of ($op*)))
 }
 
 rule EquationGroup_Toolset_Apr17_SlDecoder {
@@ -3210,7 +3211,7 @@ rule EquationGroup_Toolset_Apr17_SlDecoder {
       $x1 = "Error in conversion. SlDecoder.exe <input filename> <output filename> at command line " fullword wide
       $x2 = "KeyLogger_Data" fullword wide
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 200KB and 1 of them )
+      (uint16(0) == 0x5a4d and filesize < 200KB and 1 of them)
 }
 
 rule EquationGroup_Toolset_Apr17_Windows_Implant {
@@ -3225,7 +3226,7 @@ rule EquationGroup_Toolset_Apr17_Windows_Implant {
    strings:
       $s2 = "0#0)0/050;0M0Y0h0|0" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 50KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 50KB and all of them)
 }
 
 rule EquationGroup_Toolset_Apr17_msgkd_msslu64_msgki_mssld {
@@ -3252,7 +3253,7 @@ rule EquationGroup_Toolset_Apr17_msgkd_msslu64_msgki_mssld {
       $op2 = { e8 10 66 0d 00 80 66 31 02 48 83 c2 02 49 83 e9 }
       $op3 = { 48 b8 53 a5 e1 41 d4 f1 07 00 48 33 }
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 1000KB and 2 of ($s*) or all of ($op*) )
+      (uint16(0) == 0x5a4d and filesize < 1000KB and 2 of ($s*) or all of ($op*))
 }
 
 rule EquationGroup_Toolset_Apr17_SetCallback {
@@ -3268,7 +3269,7 @@ rule EquationGroup_Toolset_Apr17_SetCallback {
       $s2 = "*NOTE: This version of SetCallback does not work with PeddleCheap versions prior" fullword ascii
       $s3 = "USAGE: SetCallback <input file> <output file>" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 100KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 100KB and all of them)
 }
 
 rule EquationGroup_Toolset_Apr17__DoubleFeatureReader_DoubleFeatureReader_0 {
@@ -3278,6 +3279,7 @@ rule EquationGroup_Toolset_Apr17__DoubleFeatureReader_DoubleFeatureReader_0 {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://steemit.com/shadowbrokers/@theshadowbrokers/lost-in-translation"
       date = "2017-04-15"
+      modified = "2026-12-03"
       super_rule = 1
       hash1 = "052e778c26120c683ee2d9f93677d9217e9d6c61ffc0ab19202314ab865e3927"
       hash2 = "5db457e7c7dba80383b1df0c86e94dc6859d45e1d188c576f2ba5edee139d9ae"
@@ -3289,7 +3291,7 @@ rule EquationGroup_Toolset_Apr17__DoubleFeatureReader_DoubleFeatureReader_0 {
 
       $op1 = { a1 30 21 41 00 89 85 d8 fc ff ff a1 34 21 41 00 }
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 300KB and 1 of them ) or ( 2 of them )
+      (uint16(0) == 0x5a4d and filesize < 300KB and 1 of ($x*)) or (2 of them)
 }
 
 rule EquationGroup_Toolset_Apr17__vtuner_vtuner_1 {
@@ -3311,7 +3313,7 @@ rule EquationGroup_Toolset_Apr17__vtuner_vtuner_1 {
       $op0 = { 2b c7 50 e8 3a 8c ff ff ff b6 c0 }
       $op2 = { a1 8c 62 47 00 81 65 e0 ff ff ff 7f 03 d8 8b c1 }
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 2000KB and 2 of them )
+      (uint16(0) == 0x5a4d and filesize < 2000KB and 2 of them)
 }
 
 rule EquationGroup_Toolset_Apr17__ecwi_ESKE_EVFR_RPC2_2 {
@@ -3332,7 +3334,7 @@ rule EquationGroup_Toolset_Apr17__ecwi_ESKE_EVFR_RPC2_2 {
       $s2 = "Could not make UdpNetbios header -- bailing" fullword ascii
       $s3 = "Request non-NT session key" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 2000KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 2000KB and all of them)
 }
 
 rule EquationGroup_Toolset_Apr17__EAFU_ecwi_ESKE_EVFR_RPC2_4 {
@@ -3357,7 +3359,7 @@ rule EquationGroup_Toolset_Apr17__EAFU_ecwi_ESKE_EVFR_RPC2_4 {
       $s3 = "Connection closed by remote host (TCP Ack/Fin)" fullword ascii
       $s4 = "ServerErrorBadNamePassword" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 2000KB and all of ($s*) or 1 of ($x*) )
+      (uint16(0) == 0x5a4d and filesize < 2000KB and all of ($s*) or 1 of ($x*))
 }
 
 rule EquationGroup_Toolset_Apr17__SendCFTrigger_SendPKTrigger_6 {
@@ -3375,7 +3377,7 @@ rule EquationGroup_Toolset_Apr17__SendCFTrigger_SendPKTrigger_6 {
       $s4 = "* Failed to connect to destination - %u" fullword wide
       $s6 = "* Failed to convert destination address into sockaddr_storage values" fullword wide
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 400KB and 1 of them )
+      (uint16(0) == 0x5a4d and filesize < 400KB and 1 of them)
 }
 
 rule EquationGroup_Toolset_Apr17__AddResource {
@@ -3394,7 +3396,7 @@ rule EquationGroup_Toolset_Apr17__AddResource {
       $s2 = "<PE path> - the path to the PE binary to which to add the resource." fullword ascii
       $s3 = "Unable to get path for target binary." fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 300KB and 2 of them )
+      (uint16(0) == 0x5a4d and filesize < 300KB and 2 of them)
 }
 
 rule EquationGroup_Toolset_Apr17__ESKE_RPC2_8 {
@@ -3412,7 +3414,7 @@ rule EquationGroup_Toolset_Apr17__ESKE_RPC2_8 {
       $s4 = "Fragment: Packet too small to contain RPC header" fullword ascii
       $s5 = "Fragment pickup: SmbNtReadX failed" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 700KB and 1 of them )
+      (uint16(0) == 0x5a4d and filesize < 700KB and 1 of them)
 }
 
 rule EquationGroup_Toolset_Apr17__LSADUMP_Lp_ModifyPrivilege_Lp_PacketScan_Lp_put_Lp_RemoteExecute_Lp_Windows_Lp_wmi_Lp_9 {
@@ -3435,7 +3437,7 @@ rule EquationGroup_Toolset_Apr17__LSADUMP_Lp_ModifyPrivilege_Lp_PacketScan_Lp_pu
       $x1 = "Injection Lib -  " wide
       $x2 = "LSADUMP - - ERROR" wide
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 300KB and 1 of them )
+      (uint16(0) == 0x5a4d and filesize < 300KB and 1 of them)
 }
 
 rule EquationGroup_Toolset_Apr17__ETBL_ETRE_10 {
@@ -3454,7 +3456,7 @@ rule EquationGroup_Toolset_Apr17__ETBL_ETRE_10 {
       $x6 = "** RunExploit ** - EXCEPTION_EXECUTE_HANDLER : 0x%08X" fullword ascii
       $s19 = "Sending Implant Payload.. cEncImplantPayload size(%d)" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 200KB and 1 of them )
+      (uint16(0) == 0x5a4d and filesize < 200KB and 1 of them)
 }
 
 rule EquationGroup_Toolset_Apr17__ELV_ESKE_ETBL_ETRE_EVFR_11 {
@@ -3475,7 +3477,7 @@ rule EquationGroup_Toolset_Apr17__ELV_ESKE_ETBL_ETRE_EVFR_11 {
       $x1 = "Target is vulnerable" fullword ascii
       $x2 = "Target is NOT vulnerable" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 2000KB and 1 of them )
+      (uint16(0) == 0x5a4d and filesize < 2000KB and 1 of them)
 }
 
 rule EquationGroup_Toolset_Apr17__ELV_ESKE_EVFR_RideArea2_12 {
@@ -3494,7 +3496,7 @@ rule EquationGroup_Toolset_Apr17__ELV_ESKE_EVFR_RideArea2_12 {
    strings:
       $x2 = "** CreatePayload ** - EXCEPTION_EXECUTE_HANDLER" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 2000KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 2000KB and all of them)
 }
 
 rule EquationGroup_Toolset_Apr17__ELV_ESKE_13 {
@@ -3512,7 +3514,7 @@ rule EquationGroup_Toolset_Apr17__ELV_ESKE_13 {
       $x1 = "Skip call to PackageRideArea().  Payload has already been packaged. Options -x and -q ignored." fullword ascii
       $s2 = "ERROR: pGvars->pIntRideAreaImplantPayload is NULL" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 600KB and 1 of them )
+      (uint16(0) == 0x5a4d and filesize < 600KB and 1 of them)
 }
 
 rule EquationGroup_Toolset_Apr17__NameProbe_SMBTOUCH_14 {
@@ -3531,7 +3533,7 @@ rule EquationGroup_Toolset_Apr17__NameProbe_SMBTOUCH_14 {
       $s2 = "<\\\\__MSBROWSE__> G" fullword ascii
       $s3 = "<IRISNAMESERVER>" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 300KB and all of them )
+      (uint16(0) == 0x5a4d and filesize < 300KB and all of them)
 }
 
 rule EquationGroup_Toolset_Apr17__ELV_ESKE_EVFR_RPC2_15 {
@@ -3551,7 +3553,7 @@ rule EquationGroup_Toolset_Apr17__ELV_ESKE_EVFR_RPC2_15 {
       $x1 = "** SendAndReceive ** - EXCEPTION_EXECUTE_HANDLER" fullword ascii
       $s8 = "Binding to RPC Interface %s over named pipe" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 2000KB and 1 of them )
+      (uint16(0) == 0x5a4d and filesize < 2000KB and 1 of them)
 }
 
 rule EquationGroup_Toolset_Apr17__ELV_ESKE_EVFR_16 {
@@ -3574,7 +3576,7 @@ rule EquationGroup_Toolset_Apr17__ELV_ESKE_EVFR_16 {
       $s7 = "ERROR: Encoder failed on exploit payload" fullword ascii
       $s11 = "ERROR: VulnerableOS() != RET_SUCCESS" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 2000KB and 1 of them )
+      (uint16(0) == 0x5a4d and filesize < 2000KB and 1 of them)
 }
 
 rule EquationGroup_Toolset_Apr17__ETBL_ETRE_SMBTOUCH_17 {
@@ -3593,7 +3595,7 @@ rule EquationGroup_Toolset_Apr17__ETBL_ETRE_SMBTOUCH_17 {
       $x1 = "ERROR: Connection terminated by Target (TCP Ack/Fin)" fullword ascii
       $s2 = "Target did not respond within specified amount of time" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 300KB and 1 of them )
+      (uint16(0) == 0x5a4d and filesize < 300KB and 1 of them)
 }
 
 /*
