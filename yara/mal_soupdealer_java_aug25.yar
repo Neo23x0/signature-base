@@ -50,6 +50,7 @@ rule MAL_JAVA_Loader_Final_Jar_Aug25 {
       author = "Florian Roth"
       reference = "https://www.malwation.com/blog/technical-analysis-of-a-stealth-java-loader-used-in-phishing-campaigns-targeting-turkiye"
       date = "2025-08-07"
+      modified = "2026-12-03"
       score = 85
       hash1 = "0a7fddd91b332c8daee2c0727b884fc92cfaede02883dbad75f7efc299e884e3"
       id = "17894519-060b-5414-8430-d6d025e7db83"
@@ -59,6 +60,7 @@ rule MAL_JAVA_Loader_Final_Jar_Aug25 {
       $s3 = "GetCpu.classPK" ascii fullword
       $s4 = "extra/spreader" ascii fullword
    condition:
+      filesize < 1MB and
       all of them
 }
 

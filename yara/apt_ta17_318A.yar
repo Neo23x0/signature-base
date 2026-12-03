@@ -1,4 +1,3 @@
-
 /*
    Yara Rule Set
    Author: US CERT
@@ -13,11 +12,13 @@ rule TA17_318A_rc4_stack_key_fallchill {
       author = "US CERT"
       reference = "https://www.us-cert.gov/ncas/alerts/TA17-318B"
       date = "2017-11-15"
+      modified = "2026-12-03"
       id = "0a2afcab-f540-592f-aa75-64c0a13d26f3"
    strings:
-      $stack_key = { 0d 06 09 2a ?? ?? ?? ?? 86 48 86 f7 ?? ?? ?? ?? 0d 01 01 01 ?? ?? ?? ?? 05 00 03 82 41 8b c9 41 8b d1 49 8b 40 08 48 ff c2 88 4c 02 ff ff c1 81 f9 00 01 00 00 7c eb }
+      $x1 = { 05 00 03 82 41 8B C9 41 8B D1 49 8B 40 08 48 FF C2 88 4C 02 FF FF C1 81 F9 00 01 00 00 7C EB }
    condition:
-      (uint16(0) == 0x5A4D and uint16(uint32(0x3c)) == 0x4550) and $stack_key
+      uint16(0) == 0x5a4d
+      and $x1
 }
 
 rule TA17_318A_success_fail_codes_fallchill {
@@ -70,9 +71,9 @@ rule HiddenCobra_FallChill_1 {
       $e5 = "OkvmPilxvhhTlpvm" fullword ascii
    condition:
       uint16(0) == 0x5a4d and filesize < 300KB and (
-        pe.imphash() == "6135d9bc3591ae7bc72d070eadd31755" or
-        3 of ($s*) or
-        4 of them
+         pe.imphash() == "6135d9bc3591ae7bc72d070eadd31755" or
+         3 of ($s*) or
+         4 of them
       )
 }
 
@@ -92,6 +93,6 @@ rule HiddenCobra_FallChill_2 {
    condition:
       uint16(0) == 0x5a4d and filesize < 500KB and (
          pe.imphash() == "cb36dcb9909e29a38c387b8a87e7e4ed" or
-         ( 2 of them )
+         (2 of them)
       )
 }

@@ -1,11 +1,10 @@
-
-rule PowerShell_Susp_Parameter_Combo : HIGHVOL FILE {
+rule PowerShell_Susp_Parameter_Combo: HIGHVOL FILE {
    meta:
       description = "Detects PowerShell invocation with suspicious parameters"
       author = "Florian Roth (Nextron Systems)"
       reference = "https://goo.gl/uAic1X"
       date = "2017-03-12"
-      modified = "2025-12-16"
+      modified = "2026-12-03"
       score = 60
       id = "17c707f3-7f51-5772-9874-a96c220960a7"
    strings:
@@ -54,7 +53,7 @@ rule PowerShell_Susp_Parameter_Combo : HIGHVOL FILE {
       $fp3 = "\\Local\\Temp\\en-US.ps1" ascii wide
       $fp4 = "Lenovo Vantage - Battery Gauge Helper" wide fullword
       $fp5 = "\\LastPass\\lpwinmetro\\AppxUpgradeUwp.ps1" ascii
-      $fp6 = "# use the encoded form to mitigate quoting complications that full scriptblock transfer exposes" ascii /* MS TSSv2 - https://docs.microsoft.com/en-us/troubleshoot/windows-client/windows-troubleshooters/introduction-to-troubleshootingscript-toolset-tssv2 */
+      $fp6 = "# use the encoded form to mitigate quoting complications that full scriptblock transfer exposes" ascii  /* MS TSSv2 - https://docs.microsoft.com/en-us/troubleshoot/windows-client/windows-troubleshooters/introduction-to-troubleshootingscript-toolset-tssv2 */
       $fp7 = "Write-AnsibleLog \"INFO - s" ascii
       $fp8 = "\\Packages\\Matrix42\\" ascii
       $fp9 = "echo " ascii
@@ -63,15 +62,28 @@ rule PowerShell_Susp_Parameter_Combo : HIGHVOL FILE {
       $fp12 = "set /p " ascii
       $fp13 = "rxScan Application" wide
       $fp14 = "psutil.tests"
+      $fp15 = "module Train::"
+      $fp16 = "pytest" fullword
+      $fp17 = "wmic(\"Win32_OperatingSystem\", \"FreePhysicalMemory\")" ascii
+      $fp18 = "vscode-tunnel" wide
 
       $fpa1 = "All Rights"
       $fpa2 = "<html"
+
       $fpa2b = "<HTML"
+
       $fpa3 = "Copyright"
       $fpa4 = "License"
       $fpa5 = "<?xml"
       $fpa6 = "Help" fullword
       $fpa7 = "COPYRIGHT"
    condition:
-      filesize < 3000KB and 4 of ($s*) and not 1 of ($fp*) and uint32be(0) != 0x456C6646 /* EVTX - we don't wish to mix the entries together */
+      filesize < 3072000
+      and 4 of ($s*)
+      and not 1 of ($fp*)
+      and not uint32be(0) == 0x456c6646  /* EVTX - we don't wish to mix the entries together */
+      and not (
+         pe.is_pe
+         and pe.number_of_signatures > 0
+      )
 }
