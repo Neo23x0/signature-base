@@ -1,3 +1,5 @@
+import "pe"
+
 rule PowerShell_Susp_Parameter_Combo: HIGHVOL FILE {
    meta:
       description = "Detects PowerShell invocation with suspicious parameters"
