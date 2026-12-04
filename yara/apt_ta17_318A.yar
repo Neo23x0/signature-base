@@ -1,3 +1,4 @@
+
 /*
    Yara Rule Set
    Author: US CERT
@@ -71,9 +72,9 @@ rule HiddenCobra_FallChill_1 {
       $e5 = "OkvmPilxvhhTlpvm" fullword ascii
    condition:
       uint16(0) == 0x5a4d and filesize < 300KB and (
-         pe.imphash() == "6135d9bc3591ae7bc72d070eadd31755" or
-         3 of ($s*) or
-         4 of them
+        pe.imphash() == "6135d9bc3591ae7bc72d070eadd31755" or
+        3 of ($s*) or
+        4 of them
       )
 }
 
@@ -93,6 +94,6 @@ rule HiddenCobra_FallChill_2 {
    condition:
       uint16(0) == 0x5a4d and filesize < 500KB and (
          pe.imphash() == "cb36dcb9909e29a38c387b8a87e7e4ed" or
-         (2 of them)
+         ( 2 of them )
       )
 }

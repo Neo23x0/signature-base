@@ -25,10 +25,10 @@ rule p0wnedPowerCat {
       $x6 = "Program.P0wnedPath()" ascii
       $x7 = "Invoke-PowerShellTcpOneLine" fullword ascii
    condition:
-      (uint16(0) == 0x7375 and filesize < 150KB and 1 of them) or (2 of them)
+      ( uint16(0) == 0x7375 and filesize < 150KB and 1 of them ) or ( 2 of them )
 }
 
-rule Hacktool_Strings_p0wnedShell: FILE {
+rule Hacktool_Strings_p0wnedShell : FILE {
    meta:
       description = "Detects strings found in Runspace Post Exploitation Toolkit"
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -47,8 +47,8 @@ rule Hacktool_Strings_p0wnedShell: FILE {
 
       $fp1 = "Sentinel Labs, Inc." wide
       $fp2 = "Copyright Elasticsearch B.V." ascii wide
-      $fp3 = "Attack Information: Invoke-Mimikatz" ascii  /* Check Point help files */
-      $fp4 = "a30226 || INDICATOR-SHELLCODE Metasploit windows/meterpreter stage transfer attempt"  /* snort message ID */
+      $fp3 = "Attack Information: Invoke-Mimikatz" ascii /* Check Point help files */
+      $fp4 = "a30226 || INDICATOR-SHELLCODE Metasploit windows/meterpreter stage transfer attempt" /* snort message ID */
       $fp5 = "use strict"
       $fp6 = "-- This file is released under the Nmap license; see:" ascii
       $fp7 = "<html" ascii
@@ -110,7 +110,7 @@ rule p0wnedShellx64 {
       $x4 = "CommandShell with Local Administrator privileges :)" fullword wide
       $x5 = "Invoke-shellcode -Payload windows/meterpreter/reverse_https -Lhost " fullword wide
 
-      $fp1 = "AVSignature" ascii wide
+      $fp1 = "AVSignature" ascii wide 
    condition:
       1 of ($x*) and not 1 of them
 }

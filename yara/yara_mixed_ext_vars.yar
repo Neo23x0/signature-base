@@ -369,7 +369,7 @@ rule SUSP_ServU_Known_Mal_IP_Jul21_1 {
       $xip5 = "97.77.97.58" ascii fullword
    condition:
       (
-         filename == "DebugSocketlog.txt"
+      filename == "DebugSocketlog.txt"
          or filename == "DebugSocketLog.txt"
       )
       and 1 of them

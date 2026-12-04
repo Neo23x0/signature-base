@@ -26,8 +26,8 @@ rule APT_Lazarus_Dropper_Jun18_1 {
       $s2 = "Self-Extractor Version" wide fullword
    condition:
       uint16(0) == 0x5a4d and filesize < 21000KB and (
-         pe.imphash() == "fcac768eff9896d667a7c706d70712ce" or
-         all of them
+        pe.imphash() == "fcac768eff9896d667a7c706d70712ce" or
+        all of them
       )
 }
 

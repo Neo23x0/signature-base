@@ -26,15 +26,15 @@ rule WordDoc_PowerShell_URLDownloadToFile {
       $p1 = "powershell.exe" fullword ascii
       $p2 = "URLDownloadToFile" fullword ascii
    condition:
-      (uint16(0) == 0xcfd0 and 1 of ($w*) and all of ($p*))
+      ( uint16(0) == 0xcfd0 and 1 of ($w*) and all of ($p*) )
 }
 
-rule Suspicious_PowerShell_Code_1: FILE {
+rule Suspicious_PowerShell_Code_1 : FILE {
    meta:
       description = "Detects suspicious PowerShell code"
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
       author = "Florian Roth (Nextron Systems)"
-      score = 60
+		score = 60
       reference = "Internal Research"
       date = "2017-02-22"
       id = "ec3c3682-d2de-52b7-bb49-b021ddf7f8ac"
@@ -42,14 +42,14 @@ rule Suspicious_PowerShell_Code_1: FILE {
       $s1 = /$[a-z]=new-object net.webclient/ ascii
       $s2 = /$[a-z].DownloadFile\("http:/ ascii
       $s3 = /IEX $[a-zA-Z]{1,8}.downloadstring\(["']http/ ascii nocase
-      $s4 = "powershell.exe -w hidden -ep bypass -Enc" ascii
-      $s5 = "-w hidden -noni -nop -c \"iex(New-Object" ascii
-      $s6 = "powershell.exe reg add HKCU\\software\\microsoft\\windows\\currentversion\\run" nocase
+		$s4 = "powershell.exe -w hidden -ep bypass -Enc" ascii
+		$s5 = "-w hidden -noni -nop -c \"iex(New-Object" ascii
+		$s6 = "powershell.exe reg add HKCU\\software\\microsoft\\windows\\currentversion\\run" nocase
    condition:
       1 of them
 }
 
-rule Suspicious_PowerShell_WebDownload_1: HIGHVOL FILE {
+rule Suspicious_PowerShell_WebDownload_1 : HIGHVOL FILE {
    meta:
       description = "Detects suspicious PowerShell code that downloads from web sites"
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -72,8 +72,8 @@ rule Suspicious_PowerShell_WebDownload_1: HIGHVOL FILE {
       $fp3 = " GET /"
       $fp4 = " POST /"
       $fp5 = ".DownloadFile('https://aka.ms/installazurecliwindows', 'AzureCLI.msi')" ascii
-      $fp6 = " 404 "  /* in web server logs */
-      $fp7 = "# RemoteSSHConfigurationScript" ascii  /* \.vscode\extensions\ms-vscode-remote.remote-ssh */
+      $fp6 = " 404 " /* in web server logs */
+      $fp7 = "# RemoteSSHConfigurationScript" ascii /* \.vscode\extensions\ms-vscode-remote.remote-ssh */
       $fp8 = "<helpItems" ascii fullword
       $fp9 = "DownloadFile(\"https://codecov.io/bash" ascii
       $fp10 = "DownloadFile('https://get.golang.org/installer.exe" ascii
@@ -89,6 +89,7 @@ rule Suspicious_PowerShell_WebDownload_1: HIGHVOL FILE {
    condition:
       1 of ($s*) and not 1 of ($fp*)
 }
+
 
 /*
    Yara Rule Set
@@ -114,7 +115,7 @@ rule PowerShell_in_Word_Doc {
       $s1 = "POwErSHELl.ExE" fullword ascii nocase
       $s2 = "BYPASS" fullword ascii nocase
    condition:
-      (uint16(0) == 0xcfd0 and filesize < 1000KB and all of them)
+      ( uint16(0) == 0xcfd0 and filesize < 1000KB and all of them )
 }
 
 /*
@@ -143,7 +144,7 @@ rule Susp_PowerShell_Sep17_1 {
 
       $s1 = "window.resizeTo 0,0" fullword ascii
    condition:
-      (filesize < 2KB and 1 of them)
+      ( filesize < 2KB and 1 of them )
 }
 
 rule Susp_PowerShell_Sep17_2 {
@@ -163,8 +164,8 @@ rule Susp_PowerShell_Sep17_2 {
       $s1 = "= CreateObject(\"Wscript.Shell\")" fullword ascii
    condition:
       filesize < 20KB and (
-         (uint16(0) == 0x733c and 1 of ($x*))
-         or 2 of them
+         ( uint16(0) == 0x733c and 1 of ($x*) )
+          or 2 of them
       )
 }
 
@@ -231,7 +232,7 @@ rule PowerShell_JAB_B64 {
       filesize < 30KB and all of them
 }
 
-rule SUSP_PS1_FromBase64String_Content_Indicator: FILE {
+rule SUSP_PS1_FromBase64String_Content_Indicator : FILE {
    meta:
       description = "Detects suspicious base64 encoded PowerShell expressions"
       author = "Florian Roth (Nextron Systems)"
