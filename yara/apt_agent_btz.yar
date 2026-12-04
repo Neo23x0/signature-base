@@ -42,10 +42,7 @@ rule Agent_BTZ_Proxy_DLL_2 {
       $s2 = { 37 2C 38 36 38 4E 38 55 38 5F 38 67 38 74 38 7B 38 AB 38 44 39 B9 39 C6 3B D8 3B EA 3B 0C 3C 1E 3C 30 3C 42 3C 54 3C 66 3C 78 3C 2A 3F 5F 3F 78 3F 7F 3F 87 3F 8C 3F 90 3F 94 3F BD 3F E3 3F 00 }
       $s3 = "activeds.dll" ascii fullword
    condition:
-      uint16(0) == 0x5a4d
-      and filesize < 200KB
-      and all of them
-      and pe.imphash() == "09b7c73fbe5529e6de7137e3e8268b7b"
+      uint16(0) == 0x5a4d and filesize < 200KB and all of them and pe.imphash() == "09b7c73fbe5529e6de7137e3e8268b7b"
 }
 
 rule Agent_BTZ_Aug17 {

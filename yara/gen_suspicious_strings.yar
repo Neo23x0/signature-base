@@ -158,10 +158,8 @@ rule SUSP_LNK_File_AppData_Roaming {
       $s2 = "AppData" fullword wide
       $s3 = "Roaming" fullword wide
       /* .exe\x00C:\Users\ */
-      $s4 = {
-         00 2E 00 65 00 78 00 65 00 2E 00 43 00 3A 00 5C
-         00 55 00 73 00 65 00 72 00 73 00 5C
-      }
+      $s4 = { 00 2E 00 65 00 78 00 65 00 2E 00 43 00 3A 00 5C
+              00 55 00 73 00 65 00 72 00 73 00 5C }
    condition:
       uint16(0) == 0x004c and uint32(4) == 0x00021401 and (
          filesize < 1KB and

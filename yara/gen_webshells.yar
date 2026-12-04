@@ -405,7 +405,9 @@ rule EXT_WEBSHELL_PHP_Generic {
       )
 }
 
-rule WEBSHELL_PHP_Generic_Callback {
+
+rule WEBSHELL_PHP_Generic_Callback
+{
     meta:
         description = "php webshell having some kind of input and using a callback to execute the payload. restricted to small files or would give lots of false positives"
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -864,7 +866,8 @@ rule WEBSHELL_PHP_Base64_Encoded_Payloads : FILE {
         ( any of ( $five* ) and not any of ( $opening* ) ) or any of ( $six* ) or any of ( $seven* ) or any of ( $eight* ) or any of ( $nine* ) )
 }
 
-rule WEBSHELL_PHP_Unknown_1 {
+rule WEBSHELL_PHP_Unknown_1
+{
     meta:
         description = "obfuscated php webshell"
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -887,7 +890,8 @@ rule WEBSHELL_PHP_Unknown_1 {
         filesize <300KB and all of ($sp*)
 }
 
-rule WEBSHELL_PHP_Generic_Eval {
+rule WEBSHELL_PHP_Generic_Eval
+{
     meta:
         description = "Generic PHP webshell which uses any eval/exec function in the same line with user input"
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -947,7 +951,8 @@ rule WEBSHELL_PHP_Generic_Eval {
         and $geval
 }
 
-rule WEBSHELL_PHP_Double_Eval_Tiny {
+rule WEBSHELL_PHP_Double_Eval_Tiny
+{
     meta:
         description = "PHP webshell which probably hides the input inside an eval()ed obfuscated string"
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -1000,7 +1005,8 @@ rule WEBSHELL_PHP_Double_Eval_Tiny {
         and #payload >= 2 and not any of ( $fp* )
 }
 
-rule WEBSHELL_PHP_OBFUSC {
+rule WEBSHELL_PHP_OBFUSC
+{
     meta:
         description = "PHP webshell obfuscated"
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -1130,7 +1136,8 @@ rule WEBSHELL_PHP_OBFUSC {
 
 }
 
-rule WEBSHELL_PHP_OBFUSC_Encoded {
+rule WEBSHELL_PHP_OBFUSC_Encoded
+{
     meta:
         description = "PHP webshell obfuscated by encoding"
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -1182,7 +1189,8 @@ rule WEBSHELL_PHP_OBFUSC_Encoded {
         and any of ( $enc* )
 }
 
-rule WEBSHELL_PHP_OBFUSC_Encoded_Mixed_Dec_And_Hex {
+rule WEBSHELL_PHP_OBFUSC_Encoded_Mixed_Dec_And_Hex
+{
     meta:
         description = "PHP webshell obfuscated by encoding of mixed hex and dec"
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -1239,7 +1247,8 @@ rule WEBSHELL_PHP_OBFUSC_Encoded_Mixed_Dec_And_Hex {
         and any of ( $mix* )
 }
 
-rule WEBSHELL_PHP_OBFUSC_Tiny {
+rule WEBSHELL_PHP_OBFUSC_Tiny
+{
     meta:
         description = "PHP webshell obfuscated"
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -1335,7 +1344,8 @@ rule WEBSHELL_PHP_OBFUSC_Tiny {
         ( ( #obf1 + #obf2 ) > 2 or #obf3 > 10 )
 }
 
-rule WEBSHELL_PHP_OBFUSC_Str_Replace {
+rule WEBSHELL_PHP_OBFUSC_Str_Replace
+{
     meta:
         description = "PHP webshell which eval()s obfuscated string"
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -1391,7 +1401,8 @@ rule WEBSHELL_PHP_OBFUSC_Str_Replace {
         ( #chr1 > 10 or #chr2 > 10 or #chr3 > 10 )
 }
 
-rule WEBSHELL_PHP_OBFUSC_Fopo {
+rule WEBSHELL_PHP_OBFUSC_Fopo
+{
     meta:
         description = "PHP webshell which eval()s obfuscated string"
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -1452,7 +1463,8 @@ rule WEBSHELL_PHP_OBFUSC_Fopo {
         ( any of ( $one* ) or any of ( $two* ) )
 }
 
-rule WEBSHELL_PHP_Gzinflated {
+rule WEBSHELL_PHP_Gzinflated
+{
     meta:
         description = "PHP webshell which directly eval()s obfuscated string"
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -1526,7 +1538,8 @@ rule WEBSHELL_PHP_Gzinflated {
         and 1 of ( $payload* ) and not any of ( $fp* )
 }
 
-rule WEBSHELL_PHP_OBFUSC_3 {
+rule WEBSHELL_PHP_OBFUSC_3
+{
     meta:
         description = "PHP webshell which eval()s obfuscated string"
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -1833,7 +1846,8 @@ rule WEBSHELL_PHP_OBFUSC_3 {
         or #obf1 > 10 ) ) )
 }
 
-rule WEBSHELL_PHP_Includer_Eval {
+rule WEBSHELL_PHP_Includer_Eval
+{
     meta:
         description = "PHP webshell which eval()s another included file"
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -1883,7 +1897,8 @@ rule WEBSHELL_PHP_Includer_Eval {
         and 1 of ( $payload* ) and 1 of ( $include* )
 }
 
-rule WEBSHELL_PHP_Includer_Tiny {
+rule WEBSHELL_PHP_Includer_Tiny
+{
     meta:
         description = "Suspicious: Might be PHP webshell includer, check the included file"
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -1929,7 +1944,8 @@ rule WEBSHELL_PHP_Includer_Tiny {
         and any of ( $php_include* )
 }
 
-rule WEBSHELL_PHP_Dynamic {
+rule WEBSHELL_PHP_Dynamic
+{
     meta:
         description = "PHP webshell using function name from variable, e.g. $a='ev'.'al'; $a($code)"
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -2003,7 +2019,8 @@ rule WEBSHELL_PHP_Dynamic {
         and not 1 of ($fp*)
 }
 
-rule WEBSHELL_PHP_Dynamic_Big {
+rule WEBSHELL_PHP_Dynamic_Big
+{
     meta:
         description = "PHP webshell using $a($code) for kind of eval with encoded blob to decode, e.g. b374k"
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -2325,7 +2342,8 @@ rule WEBSHELL_PHP_Dynamic_Big {
         )
 }
 
-rule WEBSHELL_PHP_Encoded_Big {
+rule WEBSHELL_PHP_Encoded_Big
+{
     meta:
         description = "PHP webshell using some kind of eval with encoded blob to decode, which is checked with YARAs math.entropy module"
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -2412,7 +2430,8 @@ rule WEBSHELL_PHP_Encoded_Big {
 
 }
 
-rule WEBSHELL_PHP_Generic_Backticks {
+rule WEBSHELL_PHP_Generic_Backticks
+{
     meta:
         description = "Generic PHP webshell which uses backticks directly on user input"
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -2461,7 +2480,8 @@ rule WEBSHELL_PHP_Generic_Backticks {
         and $backtick and filesize < 200
 }
 
-rule WEBSHELL_PHP_Generic_Backticks_OBFUSC {
+rule WEBSHELL_PHP_Generic_Backticks_OBFUSC
+{
     meta:
         description = "Generic PHP webshell which uses backticks directly on user input"
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -2508,7 +2528,8 @@ rule WEBSHELL_PHP_Generic_Backticks_OBFUSC {
         and $s1
 }
 
-rule WEBSHELL_PHP_By_String_Known_Webshell {
+rule WEBSHELL_PHP_By_String_Known_Webshell
+{
     meta:
         description = "Known PHP Webshells which contain unique strings, lousy rule for low hanging fruits. Most are catched by other rules in here but maybe these catch different versions."
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -2645,7 +2666,8 @@ rule WEBSHELL_PHP_By_String_Known_Webshell {
         ( any of ( $pbs* ) or $front1 in ( 0 .. 60 ) )
 }
 
-rule WEBSHELL_PHP_Strings_SUSP {
+rule WEBSHELL_PHP_Strings_SUSP
+{
     meta:
         description = "typical webshell strings, suspicious"
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -2732,7 +2754,8 @@ rule WEBSHELL_PHP_Strings_SUSP {
         )
 }
 
-rule WEBSHELL_PHP_In_Htaccess {
+rule WEBSHELL_PHP_In_Htaccess
+{
     meta:
         description = "Use Apache .htaccess to execute php code inside .htaccess"
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -2755,7 +2778,8 @@ rule WEBSHELL_PHP_In_Htaccess {
         filesize <100KB and $hta
 }
 
-rule WEBSHELL_PHP_Function_Via_Get {
+rule WEBSHELL_PHP_Function_Via_Get
+{
     meta:
         description = "Webshell which sends eval/assert via GET"
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -2800,7 +2824,8 @@ rule WEBSHELL_PHP_Function_Via_Get {
         and any of ( $sr* )
 }
 
-rule WEBSHELL_PHP_Writer {
+rule WEBSHELL_PHP_Writer
+{
     meta:
         description = "PHP webshell which only writes an uploaded file to disk"
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -2891,7 +2916,8 @@ rule WEBSHELL_PHP_Writer {
         )
 }
 
-rule WEBSHELL_ASP_Writer {
+rule WEBSHELL_ASP_Writer
+{
     meta:
         description = "ASP webshell which only writes an uploaded file to disk"
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -3062,7 +3088,8 @@ rule WEBSHELL_ASP_Writer {
         ( filesize < 6000 and 1 of ( $sus* ) ) )
 }
 
-rule WEBSHELL_ASP_OBFUSC {
+rule WEBSHELL_ASP_OBFUSC
+{
     meta:
         description = "ASP webshell obfuscated"
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -3338,7 +3365,8 @@ rule WEBSHELL_ASP_OBFUSC {
         and not any of ( $m_fp* )
 }
 
-rule WEBSHELL_ASP_Generic_Eval_On_Input {
+rule WEBSHELL_ASP_Generic_Eval_On_Input
+{
     meta:
         description = "Generic ASP webshell which uses any eval/exec function directly on user input"
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -3443,7 +3471,8 @@ rule WEBSHELL_ASP_Generic_Eval_On_Input {
         ( filesize < 100 and any of ( $payload_and_input* ) )
 }
 
-rule WEBSHELL_ASP_Nano {
+rule WEBSHELL_ASP_Nano
+{
     meta:
         description = "Generic ASP webshell which uses any eval/exec function"
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -3635,7 +3664,8 @@ rule WEBSHELL_ASP_Nano {
         ( filesize < 1000 and any of ( $susasp* ) ) )
 }
 
-rule WEBSHELL_ASP_Encoded {
+rule WEBSHELL_ASP_Encoded
+{
     meta:
         description = "Webshell in VBscript or JScript encoded using *.Encode plus a suspicious string"
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -3746,7 +3776,8 @@ rule WEBSHELL_ASP_Encoded {
         ( filesize < 700 and #data1 > 0 ) )
 }
 
-rule WEBSHELL_ASP_Encoded_AspCoding {
+rule WEBSHELL_ASP_Encoded_AspCoding
+{
     meta:
         description = "ASP Webshell encoded using ASPEncodeDLL.AspCoding"
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -3853,7 +3884,8 @@ rule WEBSHELL_ASP_Encoded_AspCoding {
         and all of ( $encoded* ) and any of ( $data* )
 }
 
-rule WEBSHELL_ASP_By_String {
+rule WEBSHELL_ASP_By_String
+{
     meta:
         description = "Known ASP Webshells which contain unique strings, lousy rule for low hanging fruits. Most are catched by other rules in here but maybe these catch different versions."
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -4032,7 +4064,8 @@ rule WEBSHELL_ASP_By_String {
         and any of ( $asp_string* )
 }
 
-rule WEBSHELL_ASP_Sniffer {
+rule WEBSHELL_ASP_Sniffer
+{
     meta:
         description = "ASP webshell which can sniff local traffic"
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -4168,7 +4201,8 @@ rule WEBSHELL_ASP_Sniffer {
         and filesize < 30KB and all of ( $sniff* )
 }
 
-rule WEBSHELL_ASP_Generic_Tiny {
+rule WEBSHELL_ASP_Generic_Tiny
+{
     meta:
         description = "Generic tiny ASP webshell which uses any eval/exec function indirectly on user input or writes a file"
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -4681,7 +4715,8 @@ rule WEBSHELL_ASP_Generic : FILE {
         ) )
 }
 
-rule WEBSHELL_ASP_Generic_Registry_Reader {
+rule WEBSHELL_ASP_Generic_Registry_Reader
+{
     meta:
         description = "Generic ASP webshell which reads the registry (might look for passwords, license keys, database settings, general recon, ..."
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -4696,8 +4731,7 @@ rule WEBSHELL_ASP_Generic_Registry_Reader {
 
         id = "02d6f95f-1801-5fb0-8ab8-92176cf2fdd7"
     strings:
-      /* $asp_reg1  = "Registry" fullword wide ascii */
-      /* too many matches issues */
+        /* $asp_reg1  = "Registry" fullword wide ascii */ /* too many matches issues */
         $asp_reg2  = "LocalMachine" fullword wide ascii
         $asp_reg3  = "ClassesRoot" fullword wide ascii
         $asp_reg4  = "CurrentUser" fullword wide ascii
@@ -4830,7 +4864,8 @@ rule WEBSHELL_ASP_Generic_Registry_Reader {
         ) )
 }
 
-rule WEBSHELL_ASPX_Regeorg_CSHARP {
+rule WEBSHELL_ASPX_Regeorg_CSHARP
+{
     meta:
         description = "Webshell regeorg aspx c# version"
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -4941,7 +4976,8 @@ rule WEBSHELL_ASPX_Regeorg_CSHARP {
         ( all of ( $sa* ) and any of ( $input_sa* ) ) )
 }
 
-rule WEBSHELL_CSHARP_Generic {
+rule WEBSHELL_CSHARP_Generic
+{
     meta:
         description = "Webshell in c#"
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -5150,7 +5186,8 @@ rule WEBSHELL_ASP_Runtime_Compile : FILE {
         )
 }
 
-rule WEBSHELL_ASP_SQL {
+rule WEBSHELL_ASP_SQL
+{
     meta:
         description = "ASP webshell giving SQL access. Might also be a dual use tool."
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -5332,7 +5369,8 @@ rule WEBSHELL_ASP_SQL {
         ( filesize < 5KB and any of ( $slightly_sus* ) ) )
 }
 
-rule WEBSHELL_ASP_Scan_Writable {
+rule WEBSHELL_ASP_Scan_Writable
+{
     meta:
         description = "ASP webshell searching for writable directories (to hide more webshells ...)"
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -5476,7 +5514,8 @@ rule WEBSHELL_ASP_Scan_Writable {
         and 6 of ( $scan* ) and any of ( $sus* )
 }
 
-rule WEBSHELL_JSP_ReGeorg {
+rule WEBSHELL_JSP_ReGeorg
+{
     meta:
         description = "Webshell regeorg JSP version"
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -5527,7 +5566,8 @@ rule WEBSHELL_JSP_ReGeorg {
         and all of ( $jgeorg* )
 }
 
-rule WEBSHELL_JSP_HTTP_Proxy {
+rule WEBSHELL_JSP_HTTP_Proxy
+{
     meta:
         description = "Webshell JSP HTTP proxy"
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -5576,7 +5616,8 @@ rule WEBSHELL_JSP_HTTP_Proxy {
         and all of ( $jh* )
 }
 
-rule WEBSHELL_JSP_Writer_Nano {
+rule WEBSHELL_JSP_Writer_Nano
+{
     meta:
         description = "JSP file writer"
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -5658,7 +5699,8 @@ rule WEBSHELL_JSP_Writer_Nano {
             )
 }
 
-rule EXT_WEBSHELL_JSP_Generic_Tiny {
+rule EXT_WEBSHELL_JSP_Generic_Tiny
+{
     meta:
         description = "Generic JSP webshell tiny"
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -5750,7 +5792,8 @@ rule EXT_WEBSHELL_JSP_Generic_Tiny {
       )
 }
 
-rule WEBSHELL_JSP_Generic {
+rule WEBSHELL_JSP_Generic
+{
     meta:
         description = "Generic JSP webshell"
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -5845,7 +5888,8 @@ rule WEBSHELL_JSP_Generic {
         and not any of ( $fp* ) and any of ( $susp* )
 }
 
-rule WEBSHELL_JSP_Generic_Base64 {
+rule WEBSHELL_JSP_Generic_Base64
+{
     meta:
         description = "Generic JSP webshell with base64 encoded payload"
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -5923,7 +5967,8 @@ rule WEBSHELL_JSP_Generic_Base64 {
         ( any of ( $one* ) and any of ( $two* ) or any of ( $three* ) )
 }
 
-rule WEBSHELL_JSP_Generic_ProcessBuilder {
+rule WEBSHELL_JSP_Generic_ProcessBuilder
+{
     meta:
         description = "Generic JSP webshell which uses processbuilder to execute user input"
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -5961,7 +6006,8 @@ rule WEBSHELL_JSP_Generic_ProcessBuilder {
         and $exec and $start
 }
 
-rule WEBSHELL_JSP_Generic_Reflection {
+rule WEBSHELL_JSP_Generic_Reflection
+{
     meta:
         description = "Generic JSP webshell which uses reflection to execute user input"
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -6044,7 +6090,8 @@ rule WEBSHELL_JSP_Generic_Reflection {
 
 }
 
-rule WEBSHELL_JSP_Generic_Classloader {
+rule WEBSHELL_JSP_Generic_Classloader
+{
     meta:
         description = "Generic JSP webshell which uses classloader to execute user input"
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -6122,7 +6169,8 @@ rule WEBSHELL_JSP_Generic_Classloader {
         )
 }
 
-rule WEBSHELL_JSP_Generic_Encoded_Shell {
+rule WEBSHELL_JSP_Generic_Encoded_Shell
+{
     meta:
         description = "Generic JSP webshell which contains cmd or /bin/bash encoded in ascii ord"
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -6149,7 +6197,8 @@ rule WEBSHELL_JSP_Generic_Encoded_Shell {
         filesize <300KB and any of ($sj*)
 }
 
-rule WEBSHELL_JSP_NetSpy {
+rule WEBSHELL_JSP_NetSpy
+{
     meta:
         description = "JSP netspy webshell"
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -6216,7 +6265,8 @@ rule WEBSHELL_JSP_NetSpy {
         and 4 of ( $scan* ) and 1 of ( $write* ) and $http
 }
 
-rule WEBSHELL_JSP_By_String {
+rule WEBSHELL_JSP_By_String
+{
     meta:
         description = "JSP Webshells which contain unique strings, lousy rule for low hanging fruits. Most are catched by other rules in here but maybe these catch different versions."
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -6316,7 +6366,8 @@ rule WEBSHELL_JSP_By_String {
         )
 }
 
-rule WEBSHELL_JSP_Input_Upload_Write {
+rule WEBSHELL_JSP_Input_Upload_Write
+{
     meta:
         description = "JSP uploader which gets input, writes files and contains \"upload\""
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -6548,7 +6599,8 @@ rule WEBSHELL_Generic_OS_Strings : FILE {
         and not any of ( $fp* )
 }
 
-rule WEBSHELL_In_Image {
+rule WEBSHELL_In_Image
+{
     meta:
         description = "Webshell in GIF, PNG or JPG"
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
