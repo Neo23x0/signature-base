@@ -23,7 +23,7 @@ rule Agent_BTZ_Proxy_DLL_1 {
    strings:
       $s1 = "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Modules" fullword wide
    condition:
-      (uint16(0) == 0x5a4d and filesize < 300KB and all of them and pe.exports("Entry"))
+      ( uint16(0) == 0x5a4d and filesize < 300KB and all of them and pe.exports("Entry") )
 }
 
 rule Agent_BTZ_Proxy_DLL_2 {
@@ -97,7 +97,7 @@ rule APT_Turla_Agent_BTZ_Gen_1 {
    condition:
       uint16(0) == 0x5a4d and filesize < 500KB and (
          pe.imphash() == "9d0d6daa47d6e6f2d80eb05405944f87" or
-         (pe.exports("Entry") and pe.exports("InstallM") and pe.exports("InstallS")) or
+         ( pe.exports("Entry") and pe.exports("InstallM") and pe.exports("InstallS") ) or
          $x1 or 3 of them
-      ) or (5 of them)
+      ) or ( 5 of them )
 }

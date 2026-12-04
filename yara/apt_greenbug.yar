@@ -22,7 +22,7 @@ rule Greenbug_Malware_1 {
       $s1 = "vailablez" fullword ascii
       $s2 = "Sfouglr" fullword ascii
    condition:
-      (uint16(0) == 0x5a4d and filesize < 400KB and all of them)
+      ( uint16(0) == 0x5a4d and filesize < 400KB and all of them )
 }
 
 rule Greenbug_Malware_2 {
@@ -50,7 +50,7 @@ rule Greenbug_Malware_2 {
       $s3 = "Set-Cookie:\\b*{.+?}\\n" fullword wide
       $s4 = "SELECT * FROM AntiVirusProduct" fullword wide
    condition:
-      (uint16(0) == 0x5a4d and filesize < 1000KB and (1 of ($x*) or 2 of them)) or (3 of them)
+      ( uint16(0) == 0x5a4d and filesize < 1000KB and ( 1 of ($x*) or 2 of them ) ) or ( 3 of them )
 }
 
 rule Greenbug_Malware_3 {
@@ -97,7 +97,7 @@ rule Greenbug_Malware_4 {
       $s11 = "Microsoft\\Windows\\Tmp9932u1.bat\"" fullword ascii
       $s12 = "Microsoft\\Windows\\tmp43hh11.txt" fullword wide
    condition:
-      (uint16(0) == 0x5a4d and filesize < 2000KB and 1 of them) or (3 of them)
+      ( uint16(0) == 0x5a4d and filesize < 2000KB and 1 of them ) or ( 3 of them )
 }
 
 rule Greenbug_Malware_5 {
@@ -122,10 +122,11 @@ rule Greenbug_Malware_5 {
       $o1 = "========================== (Net User) ==========================" ascii fullword
    condition:
       filesize < 2000KB and (
-         (uint16(0) == 0x5a4d and 1 of them) or
+         ( uint16(0) == 0x5a4d and 1 of them ) or
          $o1
       )
 }
+
 
 /*
    Yara Rule Set
@@ -160,9 +161,9 @@ rule Greenbug_Malware_Nov17_1 {
       $s3 = "Agent can not be configured" fullword ascii
    condition:
       uint16(0) == 0x5a4d and filesize < 400KB and (
-         pe.imphash() == "58ba44f7ff5436a603fec3df97d815ea" or
-         pe.imphash() == "538805ecd776b9a42e71aebf94fde1b1" or
-         1 of ($x*) or
-         3 of them
+        pe.imphash() == "58ba44f7ff5436a603fec3df97d815ea" or
+        pe.imphash() == "538805ecd776b9a42e71aebf94fde1b1" or
+        1 of ($x*) or
+        3 of them
       )
 }

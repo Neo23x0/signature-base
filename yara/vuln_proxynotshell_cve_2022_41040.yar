@@ -1,3 +1,4 @@
+
 rule LOG_ProxyNotShell_POC_CVE_2022_41040_Nov22 {
    meta:
       description = "Detects logs generated after a successful exploitation using the PoC code against CVE-2022-41040 and CVE-2022-41082 (aka ProxyNotShell) in Microsoft Exchange servers"
@@ -13,7 +14,6 @@ rule LOG_ProxyNotShell_POC_CVE_2022_41040_Nov22 {
       /*C:\Program Files\Microsoft\Exchange Server\V15\Logging\HttpProxy\Autodiscover\ */
       $x2 = "/autodiscover/admin@localhost/powershell/autodiscover.json" ascii wide fullword
       /* IIS W3SVC1 logs*/
-
       $aa1 = " POST " ascii wide
 
       $ab1 = " 200 " ascii wide

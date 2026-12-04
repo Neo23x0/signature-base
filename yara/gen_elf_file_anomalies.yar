@@ -1,3 +1,4 @@
+
 rule SUSP_ELF_LNX_UPX_Compressed_File {
    meta:
       description = "Detects a suspicious ELF binary with UPX compression"

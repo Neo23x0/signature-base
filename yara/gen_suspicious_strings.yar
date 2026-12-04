@@ -1,3 +1,4 @@
+
 rule Ping_Command_in_EXE {
    meta:
       description = "Detects an suspicious ping command execution in an executable"
@@ -27,7 +28,7 @@ rule GoogleBot_UserAgent {
 
       $fp1 = "McAfee, Inc." wide
    condition:
-      (uint16(0) == 0x5a4d and filesize < 500KB and $x1 and not 1 of ($fp*))
+      ( uint16(0) == 0x5a4d and filesize < 500KB and $x1 and not 1 of ($fp*) )
 }
 
 rule Gen_Net_LocalGroup_Administrators_Add_Command {
@@ -41,7 +42,7 @@ rule Gen_Net_LocalGroup_Administrators_Add_Command {
    strings:
       $x1 = /net localgroup administrators [a-zA-Z0-9]{1,16} \/add/ nocase ascii
    condition:
-      (uint16(0) == 0x5a4d and filesize < 400KB and 1 of them)
+      ( uint16(0) == 0x5a4d and filesize < 400KB and 1 of them )
 }
 
 rule Suspicious_Script_Running_from_HTTP {
@@ -62,7 +63,7 @@ rule Suspicious_Script_Running_from_HTTP {
       1 of them
 }
 
-rule ReconCommands_in_File: FILE {
+rule ReconCommands_in_File : FILE {
    meta:
       description = "Detects various recon commands in a single file"
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -94,18 +95,18 @@ rule VBS_dropper_script_Dec17_1 {
       score = 80
       id = "60f23d32-0737-501f-bf1c-1ca32af62efc"
    strings:
-      $s1 = "TVpTAQEAAAAEAA"  // 14 samples in goodware archive
-      $s2 = "TVoAAAAAAAAAAA"  // 26 samples in goodware archive
-      $s3 = "TVqAAAEAAAAEAB"  // 75 samples in goodware archive
-      $s4 = "TVpQAAIAAAAEAA"  // 168 samples in goodware archive
-      $s5 = "TVqQAAMAAAAEAA"  // 28,529 samples in goodware archive
+      $s1 = "TVpTAQEAAAAEAA" // 14 samples in goodware archive
+      $s2 = "TVoAAAAAAAAAAA" // 26 samples in goodware archive
+      $s3 = "TVqAAAEAAAAEAB" // 75 samples in goodware archive
+      $s4 = "TVpQAAIAAAAEAA" // 168 samples in goodware archive
+      $s5 = "TVqQAAMAAAAEAA" // 28,529 samples in goodware archive
 
       $a1 = "= CreateObject(\"Wscript.Shell\")" fullword ascii
    condition:
       filesize < 600KB and $a1 and 1 of ($s*)
 }
 
-rule SUSP_PDB_Strings_Keylogger_Backdoor: HIGHVOL {
+rule SUSP_PDB_Strings_Keylogger_Backdoor : HIGHVOL {
    meta:
       description = "Detects PDB strings used in backdoors or keyloggers"
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
@@ -269,9 +270,9 @@ rule SUSP_JAVA_Class_with_VBS_Content {
       $fp1 = "com/smm/"
       $fp2 = "install"
    condition:
-      (uint16(0) == 0xfeca or uint16(0) == 0xfacf or uint32(0) == 0xbebafeca)
-      and filesize < 100KB
-      and $a1
+      ( uint16(0) == 0xfeca or uint16(0) == 0xfacf or uint32(0) == 0xbebafeca ) 
+      and filesize < 100KB 
+      and $a1 
       and all of ($s*)
       and not 1 of ($fp*)
 }
@@ -406,12 +407,12 @@ rule SUSP_Disable_ETW_Jun20_1 {
       $x2 = "$env:COMPlus_ETWEnabled=0" ascii wide fullword
 
       $s1 = "Software\\Microsoft.NETFramework" ascii wide
-      $sa1 = "/v ETWEnabled" ascii wide fullword
+      $sa1 = "/v ETWEnabled" ascii wide fullword 
       $sa2 = " /d 0" ascii wide
       $sb4 = "-Name ETWEnabled"
       $sb5 = " -Value 0 "
    condition:
-      1 of ($x*) or 3 of them
+      1 of ($x*) or 3 of them 
 }
 
 rule SUSP_PE_Discord_Attachment_Oct21_1 {
@@ -426,7 +427,7 @@ rule SUSP_PE_Discord_Attachment_Oct21_1 {
       $x1 = "https://cdn.discordapp.com/attachments/" ascii wide
    condition:
       uint16(0) == 0x5a4d
-      and filesize < 5000KB
+      and filesize < 5000KB 
       and 1 of them
 }
 

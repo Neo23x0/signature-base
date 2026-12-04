@@ -1,4 +1,4 @@
-/* Old webshell rule from THOR's signature set - donation to the community */
+/* Old webshell rule from THOR's signature set - donation to the community */ 
 rule WEBSHELL_JSP_Nov21_1 {
    meta:
       description = "Detects JSP webshells"
@@ -11,7 +11,6 @@ rule WEBSHELL_JSP_Nov21_1 {
    strings:
       $s1 = "request.getParameter(\"pwd\")" ascii
       $s2 = "java.lang.Runtime"
-
       $x2 = "excuteCmd(request.getParameter(" ascii
       $x3 = "getRuntime().exec (request.getParameter(" ascii
       $x4 = "private static final String PW = \"whoami\"" ascii
@@ -51,5 +50,5 @@ rule EXPL_POC_SpringCore_0day_Webshell_Mar22_1 {
       $x2 = "if(\"j\".equals(request.getParameter(\"pwd\")"
       $x3 = ".getRuntime().exec(request.getParameter(\"cmd\")).getInputStream();"
    condition:
-      filesize < 200KB and 1 of them
+     filesize < 200KB and 1 of them
 }

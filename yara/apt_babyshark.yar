@@ -1,3 +1,4 @@
+
 import "pe"
 
 rule MAL_PE_Type_BabyShark_Loader {
@@ -55,6 +56,6 @@ rule APT_NK_BabyShark_KimJoingRAT_Apr19_1 {
    condition:
       uint16(0) == 0x5a4d and filesize < 2000KB and (
          1 of ($x*) or
-         ($a1 and 3 of ($s*))
+         ( $a1 and 3 of ($s*) )
       )
 }

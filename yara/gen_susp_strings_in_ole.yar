@@ -1,3 +1,4 @@
+
 rule MAL_RTF_Embedded_OLE_PE {
    meta:
       description = "Detects a suspicious string often used in PE files in a hex encoded object stream"
@@ -15,7 +16,6 @@ rule MAL_RTF_Embedded_OLE_PE {
       $r1 = { 84 10 0C 00 00 00 00 00 C0 00 00 00 00 00 00 46 }
       /* Hex encoded strings */
       /* This program cannot be run in DOS mode */
-
       $a1 = "546869732070726f6772616d2063616e6e6f742062652072756e20696e20444f53206d6f6465" ascii
       /* KERNEL32.dll */
       $a2 = "4b45524e454c33322e646c6c" ascii

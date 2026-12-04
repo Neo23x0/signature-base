@@ -32,7 +32,7 @@ rule BronzeButler_Daserf_Delphi_1 {
       $s8 = "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\run" fullword ascii
       $s9 = "ms1ng2d3d2.exe" fullword ascii
    condition:
-      (uint16(0) == 0x5a4d and filesize < 400KB and 3 of them)
+      ( uint16(0) == 0x5a4d and filesize < 400KB and 3 of them )
 }
 
 rule BronzeButler_Daserf_C_1 {
@@ -89,7 +89,7 @@ rule BronzeButler_DGet_1 {
    strings:
       $s2 = "DGet Tool Made by XZ" fullword ascii
    condition:
-      (uint16(0) == 0x5a4d and filesize < 10KB and 1 of them)
+      ( uint16(0) == 0x5a4d and filesize < 10KB and 1 of them )
 }
 
 rule BronzeButler_UACBypass_1 {
@@ -109,7 +109,7 @@ rule BronzeButler_UACBypass_1 {
       $x5 = "[bypassUAC] started X64" fullword wide
       $x6 = "[bypassUAC] started X86" fullword wide
    condition:
-      (uint16(0) == 0x5a4d and filesize < 1000KB and 1 of them)
+      ( uint16(0) == 0x5a4d and filesize < 1000KB and 1 of them )
 }
 
 rule BronzeButler_xxmm_1 {
@@ -155,7 +155,7 @@ rule BronzeButler_RarStar_1 {
       $s3 = "16D73E22-873D-D58E-4F42-E6055BC9825E" fullword ascii
       $s4 = "\\*.rar" ascii fullword
    condition:
-      (uint16(0) == 0x5a4d and filesize < 200KB and 2 of them)
+      ( uint16(0) == 0x5a4d and filesize < 200KB and 2 of them )
 }
 
 /*
@@ -193,5 +193,6 @@ rule Daserf_Nov1_BronzeButler {
       $s7 = "ws\\CurrentVersion\\Inter" fullword ascii
       $s8 = "Documents an" fullword ascii
    condition:
-      uint16(0) == 0x5a4d and filesize < 700KB and (1 of ($x*) or 5 of them)
+      uint16(0) == 0x5a4d and filesize < 700KB and ( 1 of ($x*) or 5 of them )
 }
+

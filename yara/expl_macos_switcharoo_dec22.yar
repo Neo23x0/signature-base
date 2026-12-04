@@ -1,3 +1,4 @@
+
 rule EXPL_HKTL_macOS_Switcharoo_CVE_2022_46689_Dec22 {
    meta:
       description = "Detects POCs that exploit privilege escalation vulnerability CVE-2022-46689 on macOS"
@@ -21,7 +22,7 @@ rule EXPL_HKTL_macOS_Switcharoo_CVE_2022_46689_Dec22 {
       $x2 = "Execting: %s (posix_spawn returned: %d)" ascii fullword
       $x3 = "/usr/bin/sed -e \"s/rootok/permit/g\" /etc" ascii fullword
       $x4 = "vm_unaligned_copy_switch_race" ascii fullword
-
+      
       $s1 = "RO mapping was modified" ascii fullword
       $s2 = "Ran %d times in %ld seconds with no failure" ascii fullword
 
@@ -31,7 +32,7 @@ rule EXPL_HKTL_macOS_Switcharoo_CVE_2022_46689_Dec22 {
 
       $opb1 = { 55 48 89 e5 48 83 ec 60 48 8b 05 ?1 06 00 00 48 8b 00 48 89 45 f8 0f 28 05 ?b 07 00 00 48 8d 75 d0 }
    condition:
-      (filesize < 400KB and 1 of ($x*)) or
+      ( filesize < 400KB and 1 of ($x*) ) or
       (
          (uint16(0) == 0xfeca or uint16(0) == 0xfacf or uint32(0) == 0xbebafeca) and
          filesize < 400KB and

@@ -1,3 +1,4 @@
+
 rule MAL_WIPER_Unknown_Jun25 {
    meta:
       description = "Detects unknown disk wiper first spotted in June 2025 and uploaded from Israel"
@@ -20,7 +21,6 @@ rule MAL_WIPER_Unknown_Jun25 {
          or all of ($s*)
       )
 }
-
 rule SUSP_LNX_SH_Disk_Wiper_Script_Jun25 {
    meta:
       description = "Detects unknown disk wiper script for Linux systems"
@@ -54,7 +54,7 @@ rule SUSP_PY_PYInstaller_Swiper_Jun25 {
       $a2 = "VCRUNTIME140_1.dll" wide fullword
       $a3 = "%s%c%s.exe" ascii fullword
 
-      $sc1 = { 73 77 69 70 65 72 00 00 00 }  // "swiper\0\0\0"
+      $sc1 = { 73 77 69 70 65 72 00 00 00 } // "swiper\0\0\0"
    condition:
       uint16(0) == 0x5a4d
       and filesize < 40MB
@@ -87,7 +87,7 @@ rule APT_MAL_IR_DruidFly_Wiper_Jun25 {
    condition:
       uint16(0) == 0x5a4d
       and filesize < 2MB
-      and (
+      and ( 
          1 of ($x*)
          or 2 of them
       )
