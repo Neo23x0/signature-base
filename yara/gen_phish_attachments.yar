@@ -37,7 +37,7 @@ rule SUSP_ZIP_ISO_PhishAttachment_Pattern_Jun22_1 {
       $iso_2 = "5pc29QS"
       $iso_3 = "uaXNvUE"
    condition:
-      filesize < 2000KB and 1 of ($pk*) and 1 of ($iso*)
+      filesize < 2MB and 1 of ($pk*) and 1 of ($iso*)
 }
 
 rule SUSP_Archive_Phishing_Attachment_Characteristics_Jun22_1 {

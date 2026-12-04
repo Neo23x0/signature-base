@@ -106,7 +106,7 @@ rule OilRig_Malware_Campaign_Gen2 {
       $s8 = "&{$rn = Get-Random -minimum 1 -maximum 10000; $id = 'AZ" fullword ascii
       $s9 = "http://www.israirairlines.com/?mode=page&page=14635&lang=eng<" fullword ascii
    condition:
-      ( uint16(0) == 0xcfd0 and filesize < 4096KB and 2 of ($s*) ) or ( 4 of them )
+      ( uint16(0) == 0xcfd0 and filesize < 4000KB and 2 of ($s*) ) or ( 4 of them )
 }
 
 rule OilRig_Malware_Campaign_Gen3 {

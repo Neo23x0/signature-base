@@ -114,7 +114,7 @@ rule StoneDrill_ntssrvr32 {
       $op2 = { 80 7c 41 01 00 74 0a 3d }
       $op3 = { 74 0a 3d 00 94 35 77 }
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 4096KB and 3 of them )
+      ( uint16(0) == 0x5a4d and filesize < 4000KB and 3 of them )
 }
 
 rule StoneDrill_Malware_2 {

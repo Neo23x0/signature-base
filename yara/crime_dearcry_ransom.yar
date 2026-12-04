@@ -48,6 +48,6 @@ rule MAL_CRIME_RANSOM_DearCry_Mar21_1 {
       $op3 = { 31 40 00 13 31 40 00 a4 31 40 00 41 32 40 00 5f 33 40 00 e5 }
    condition:
       uint16(0) == 0x5a4d and
-      filesize < 4096KB and
+      filesize < 4000KB and
       3 of them or 5 of them
 }

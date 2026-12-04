@@ -12,7 +12,7 @@ rule SUSP_RAR_Single_Doc_File {
       $s1 = ".doc"
    condition:
       uint16(0) == 0x6152 and
-      filesize < 4096KB and
+      filesize < 4000KB and
       $s1 at (
          uint16(5) +  // header size
          uint16(uint16(5)+5) +  // rar header size

@@ -58,5 +58,5 @@ rule SFXRAR_Acrotray {
       $s3 = "acrotray.exe" fullword ascii
       $s4 = "CryptUnprotectMemory failed" fullword wide  /* PEStudio Blacklist: strings */
    condition:
-      uint16(0) == 0x5a4d and filesize < 2048KB and all of them
+      uint16(0) == 0x5a4d and filesize < 2000KB and all of them
 }

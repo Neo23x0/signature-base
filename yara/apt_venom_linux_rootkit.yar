@@ -28,5 +28,5 @@ rule Venom_Rootkit {
       $s10 = "venom by mouzone" ascii fullword
       $s11 = "justCANTbeSTOPPED" ascii fullword
    condition:
-      filesize < 4096KB and 2 of them
+      filesize < 4000KB and 2 of them
 }

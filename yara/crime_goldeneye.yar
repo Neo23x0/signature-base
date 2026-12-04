@@ -20,7 +20,7 @@ rule GoldenEye_Ransomware_XLS {
       $x1 = "fso.GetTempName();tmp_path = tmp_path.replace('.tmp', '.exe')" fullword ascii
       $x2 = "var shell = new ActiveXObject('WScript.Shell');shell.run(t'" fullword ascii
    condition:
-      ( uint16(0) == 0xcfd0 and filesize < 4096KB and 1 of them )
+      ( uint16(0) == 0xcfd0 and filesize < 4000KB and 1 of them )
 }
 
 rule GoldenEyeRansomware_Dropper_MalformedZoomit {
