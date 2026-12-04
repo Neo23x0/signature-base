@@ -5707,8 +5707,8 @@ rule EXT_WEBSHELL_JSP_Generic_Tiny
         author = "Arnim Rupp (https://github.com/ruppde)"
         reference = "Internal Research"
         score = 75
-        date = "2021/01/07"
-        modified = "2024-12-16"
+      date = "2021-01-07"
+      modified = "2026-12-03"
         hash = "8fd343db0442136e693e745d7af1018a99b042af"
         hash = "87c3ac9b75a72187e8bc6c61f50659435dbdc4fde6ed720cebb93881ba5989d8"
         hash = "1aa6af726137bf261849c05d18d0a630d95530588832aadd5101af28acc034b5"
@@ -5754,6 +5754,8 @@ rule EXT_WEBSHELL_JSP_Generic_Tiny
         $fixed_cmd1 = "bash -i >& /dev/" ascii wide
 
         $fp1 = "Find Security Bugs is a plugin that aims to help security audit.</Details>"
+
+      $md = "\n```"  // markdown
     condition:
         //any of them or
         (
@@ -5784,6 +5786,10 @@ rule EXT_WEBSHELL_JSP_Generic_Tiny
         and
         ( 1 of ( $payload* ) or all of ( $payload_rt* ) )
         and not any of ( $fp* )
+      and not (
+         $md  // exclude markdown
+         and uint16(0) != 0x253C  // markdown inside JSP
+      )
 }
 
 rule WEBSHELL_JSP_Generic

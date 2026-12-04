@@ -17,14 +17,14 @@ rule Weevely_Webshell {
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
       author = "Florian Roth (Nextron Systems)"
       reference = "http://www.ehacking.net/2014/12/weevely-php-stealth-web-backdoor-kali.html"
-      date = "2014/12/14"
+      date = "2014-12-14"
+      modified = "2026-12-03"
       score = 60
       id = "12aa177a-4ebc-5ed8-a81b-34ec83395ec4"
    strings:
       $s0 = /\$[a-z]{4} = \$[a-z]{4}\("[a-z][a-z]?",[\s]?"",[\s]?"/ ascii
       $s1 = /\$[a-z]{4} = str_replace\("[a-z][a-z]?","","/ ascii
       $s2 = /\$[a-z]{4}\.\$[a-z]{4}\.\$[a-z]{4}\.\$[a-z]{4}\)\)\); \$[a-z]{4}\(\);/ ascii
-      $s4 = /\$[a-z]{4}="[a-zA-Z0-9]{70}/ ascii
    condition:
       uint32(0) == 0x68703f3c and all of ($s*) and filesize > 570 and filesize < 800
 }
@@ -3538,7 +3538,7 @@ rule webshell_webshell_123 {
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
       author = "Florian Roth (Nextron Systems)"
       date = "2014-03-28"
-      modified = "2023-01-27"
+      modified = "2026-12-03"
       score = 70
       hash = "2782bb170acaed3829ea9a04f0ac7218"
       id = "ec897867-98a2-4a7c-95ab-a5982432399e"
@@ -3546,7 +3546,7 @@ rule webshell_webshell_123 {
       $s0 = "// Web Shell!!" fullword
       $s1 = "@preg_replace(\"/.*/e\",\"\\x65\\x76\\x61\\x6C\\x28\\x67\\x7A\\x69\\x6E\\x66\\x6"
       $s3 = "$default_charset = \"UTF-8\";" fullword
-      $s4 = "// url:http://www.weigongkai.com/shell/"
+      $s4 = "// url:http://www.weigongkai.com/shell/" fullword
    condition:
       2 of them
 }
@@ -3898,11 +3898,11 @@ rule shankar_php_php {
       hash = "6eb9db6a3974e511b7951b8f7e7136bb"
       id = "0c8ab3eb-574b-5e5a-8117-4efecef94f83"
    strings:
-      $sAuthor = "ShAnKaR"
+      $Author = "ShAnKaR"
       $s0 = "<input type=checkbox name='dd' \".(isset($_POST['dd'])?'checked':'').\">DB<input"
       $s3 = "Show<input type=text size=5 value=\".((isset($_POST['br_st']) && isset($_POST['b"
    condition:
-      1 of ($s*) and $sAuthor
+      1 of ($s*) and $Author
 }
 
 rule Casus15_php_php {
@@ -5949,17 +5949,16 @@ rule WebShell_simattacker {
       author = "Florian Roth (Nextron Systems)"
       hash = "258297b62aeaf4650ce04642ad5f19be25ec29c9"
       id = "2408fad8-780f-50de-a309-99d14a1d87b6"
+      date = "2014-04-05"
+      modified = "2026-10-22"
    strings:
       $s1 = "$from = rand (71,1020000000).\"@\".\"Attacker.com\";" fullword
       $s4 = "&nbsp;Turkish Hackers : WWW.ALTURKS.COM <br>" fullword
       $s5 = "&nbsp;Programer : SimAttacker - Edited By KingDefacer<br>" fullword
       $s6 = "//fake mail = Use victim server 4 DOS - fake mail " fullword
-      $s10 = "&nbsp;e-mail : kingdefacer@msn.com<br>" fullword
-      $s17 = "error_reporting(E_ERROR | E_WARNING | E_PARSE);" fullword
       $s18 = "echo \"<font size='1' color='#999999'>Dont in windows\";" fullword
-      $s20 = "$Comments=$_POST['Comments'];" fullword
    condition:
-      2 of them
+      1 of them
 }
 
 rule WebShell_DTool_Pro {
@@ -5990,17 +5989,17 @@ rule WebShell_IronShell_4 {
       old_rule_name = "WebShell_ironshell"
       hash = "d47b8ba98ea8061404defc6b3a30839c4444a262"
       id = "06e87e02-372b-5d4e-be52-5515a068665b"
+      date = "2014-04-06"
+      modified = "2026-12-03"
    strings:
       $s0 = "<title>'.getenv(\"HTTP_HOST\").' ~ Shell I</title>" fullword
-      $s2 = "$link = mysql_connect($_POST['host'], $_POST['username'], $_POST"
-      $s4 = "error_reporting(0); //If there is an error, we'll show it, k?" fullword
       $s8 = "print \"<form action=\\\"\".$me.\"?p=chmod&file=\".$content.\"&d"
       $s15 = "if(!is_numeric($_POST['timelimit']))" fullword
       $s16 = "if($_POST['chars'] == \"9999\")" fullword
       $s17 = "<option value=\\\"az\\\">a - zzzzz</option>" fullword
       $s18 = "print shell_exec($command);" fullword
    condition:
-      3 of them
+      1 of them
 }
 
 rule WebShell_indexer_asp_php {
@@ -6030,8 +6029,8 @@ rule WebShell_toolaspshell {
       id = "016af030-4991-583c-aab5-a2933ae0eeec"
    strings:
       $s0 = "cprthtml = \"<font face='arial' size='1'>RHTOOLS 1.5 BETA(PVT) Edited By KingDef"
-      $s12 = "barrapos = CInt(InstrRev(Left(raiz,Len(raiz) - 1),\"\\\")) - 1" fullword
-      $s20 = "destino3 = folderItem.path & \"\\index.asp\"" fullword
+      $s1 = "barrapos = CInt(InstrRev(Left(raiz,Len(raiz) - 1),\"\\\")) - 1" fullword
+      $s2 = "destino3 = folderItem.path & \"\\index.asp\"" fullword
    condition:
       2 of them
 }
@@ -6149,15 +6148,16 @@ rule WebShell_php_webshells_pws {
       author = "Florian Roth (Nextron Systems)"
       hash = "7a405f1c179a84ff8ac09a42177a2bcd8a1a481b"
       id = "f8eb999f-30c1-4682-bb7e-afab57591298"
+      date = "2014-04-06"
+      modified = "2026-12-03"
    strings:
       $s6 = "if ($_POST['cmd']){" fullword
       $s7 = "$cmd = $_POST['cmd'];" fullword
       $s10 = "echo \"FILE UPLOADED TO $dez\";" fullword
       $s11 = "if (file_exists($uploaded)) {" fullword
       $s12 = "copy($uploaded, $dez);" fullword
-      $s17 = "passthru($cmd);" fullword
    condition:
-      4 of them
+      3 of them
 }
 
 rule WebShell_reader_asp_php {
@@ -6237,6 +6237,8 @@ rule WebShell_Worse_Linux_Shell_2 {
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
       author = "Florian Roth (Nextron Systems)"
       old_rule_name = "WebShell_Worse_Linux_Shell"
+      date = "2014-04-06"
+      modified = "2026-12-03"
       hash = "64623ab1246bc8f7d256b25f244eb2b41f543e96"
       id = "04ed7464-29d1-54b9-98ff-afc03475b220"
    strings:
@@ -6245,9 +6247,8 @@ rule WebShell_Worse_Linux_Shell_2 {
       $s7 = "print \"<center><h1>Linux Shells</h1></center>\";" fullword
       $s8 = "$currentCMD = \"ls -la\";" fullword
       $s14 = "print \"<tr><td><b>System type:</b></td><td>$UName</td></tr>\";" fullword
-      $s19 = "$currentCMD = str_replace(\"\\\\\\\\\",\"\\\\\",$_POST['_cmd']);" fullword
    condition:
-      2 of them
+      1 of them
 }
 
 rule WebShell_php_webshells_pHpINJ {
@@ -6462,18 +6463,16 @@ rule WebShell_simple_backdoor_2 {
       old_rule_name = "WebShell_simple_backdoor"
       hash = "edcd5157a68fa00723a506ca86d6cbb8884ef512"
       id = "faddd38e-d0c6-5299-9983-53351af1ece5"
+      date = "2014-04-06"
+      modified = "2026-12-03"
    strings:
-      $s0 = "<!-- Simple PHP backdoor by DK (http://michaeldaw.org) -->" fullword
-      $s1 = "<!--    http://michaeldaw.org   2006    -->" fullword
+      $s0 = "<!-- Simple PHP backdoor by" fullword
       $s2 = "Usage: http://target.com/simple-backdoor.php?cmd=cat+/etc/passwd" fullword
-      $s3 = "        echo \"</pre>\";" fullword
       $s4 = "        $cmd = ($_REQUEST['cmd']);" fullword
-      $s5 = "        echo \"<pre>\";" fullword
       $s6 = "if(isset($_REQUEST['cmd'])){" fullword
-      $s7 = "        die;" fullword
       $s8 = "        system($cmd);" fullword
    condition:
-      all of them
+      2 of them
 }
 
 rule WebShell_Safe_Mode_Bypass_PHP_4_4_2_and_PHP_5_1_2_2 {
@@ -6582,18 +6581,19 @@ rule WebShell_CmdAsp_asp_php {
       author = "Florian Roth (Nextron Systems)"
       hash = "cb18e1ac11e37e236e244b96c2af2d313feda696"
       id = "184b1731-31a9-5040-aa25-d145e8064758"
+      date = "2014-04-06"
+      modified = "2026-12-03"
    strings:
       $s1 = "szTempFile = \"C:\\\" & oFileSys.GetTempName( )" fullword
       $s4 = "' Author: Maceo <maceo @ dogmile.com>" fullword
       $s5 = "' -- Use a poor man's pipe ... a temp file -- '" fullword
       $s6 = "' --------------------o0o--------------------" fullword
-      $s8 = "' File: CmdAsp.asp" fullword
       $s11 = "<-- CmdAsp.asp -->" fullword
       $s14 = "Call oScript.Run (\"cmd.exe /c \" & szCMD & \" > \" & szTempFile, 0, True)" fullword
       $s16 = "Set oScriptNet = Server.CreateObject(\"WSCRIPT.NETWORK\")" fullword
       $s19 = "<%= \"\\\\\" & oScriptNet.ComputerName & \"\\\" & oScriptNet.UserName %>" fullword
    condition:
-      4 of them
+      2 of them
 }
 
 rule WebShell_NCC_Shell {
@@ -6635,10 +6635,11 @@ rule WebShell_backupsql {
       author = "Florian Roth (Nextron Systems)"
       hash = "863e017545ec8e16a0df5f420f2d708631020dd4"
       id = "15d6e967-1e53-53b4-a2cf-7786452495d4"
+      date = "2014-04-06"
+      modified = "2026-12-03"
    strings:
       $s0 = "$headers .= \"\\nMIME-Version: 1.0\\n\" .\"Content-Type: multipart/mixed;\\n\" ."
       $s1 = "$ftpconnect = \"ncftpput -u $ftp_user_name -p $ftp_user_pass -d debsender_ftplog"
-      $s2 = "* as email attachment, or send to a remote ftp server by" fullword
       $s16 = "* Neagu Mihai<neagumihai@hotmail.com>" fullword
       $s17 = "$from    = \"Neu-Cool@email.com\";  // Who should the emails be sent from?, may "
    condition:
@@ -6698,13 +6699,13 @@ rule WebShell_php_webshells_529 {
       author = "Florian Roth (Nextron Systems)"
       hash = "ba3fb2995528307487dff7d5b624d9f4c94c75d3"
       id = "f8e87d29-0fb8-4adb-b976-78ddff53db1c"
+      date = "2014-04-06"
+      modified = "2026-12-03"
    strings:
       $s0 = "<p>More: <a href=\"/\">Md5Cracking.Com Crew</a> " fullword
       $s7 = "href=\"/\" title=\"Securityhouse\">Security House - Shell Center - Edited By Kin"
       $s9 = "echo '<PRE><P>This is exploit from <a " fullword
       $s10 = "This Exploit Was Edited By KingDefacer" fullword
-      $s13 = "safe_mode and open_basedir Bypass PHP 5.2.9 " fullword
-      $s14 = "$hardstyle = explode(\"/\", $file); " fullword
       $s20 = "while($level--) chdir(\"..\"); " fullword
    condition:
       2 of them
@@ -6747,16 +6748,15 @@ rule WebShell_dC3_Security_Crew_Shell_PRiV_2 {
       description = "PHP Webshells Github Archive - file dC3 Security Crew Shell PRiV.php"
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
       author = "Florian Roth (Nextron Systems)"
+      date = "2014-04-06"
+      modified = "2026-11-30"
       hash = "9077eb05f4ce19c31c93c2421430dd3068a37f17"
       id = "1d4a95c4-8128-504d-958f-dcc5c68f4975"
    strings:
       $s0 = "@rmdir($_GET['file']) or die (\"[-]Error deleting dir!\");" fullword
-      $s9 = "header(\"Last-Modified: \".date(\"r\",filemtime(__FILE__)));" fullword
-      $s13 = "header(\"Content-type: image/gif\");" fullword
       $s14 = "@copy($file,$to) or die (\"[-]Error copying file!\");" fullword
-      $s20 = "if (isset($_GET['rename_all'])) {" fullword
    condition:
-      3 of them
+      1 of them
 }
 
 rule WebShell_qsd_php_backdoor {
@@ -6766,13 +6766,14 @@ rule WebShell_qsd_php_backdoor {
       author = "Florian Roth (Nextron Systems)"
       hash = "4856bce45fc5b3f938d8125f7cdd35a8bbae380f"
       id = "f8208851-159c-5d0b-91ad-478aeb4fc9fd"
+      date = "2014-04-06"
+      modified = "2026-12-03"
    strings:
-      $s1 = "// A robust backdoor script made by Daniel Berliner - http://www.qsdconsulting.c"
-      $s2 = "if(isset($_POST[\"newcontent\"]))" fullword
+      $s1 = "// A robust backdoor script made"
       $s3 = "foreach($parts as $val)//Assemble the path back together" fullword
       $s7 = "$_POST[\"newcontent\"]=urldecode(base64_decode($_POST[\"newcontent\"]));" fullword
    condition:
-      2 of them
+      1 of them
 }
 
 rule WebShell_php_webshells_spygrup {
@@ -6782,13 +6783,15 @@ rule WebShell_php_webshells_spygrup {
       author = "Florian Roth (Nextron Systems)"
       hash = "12f9105332f5dc5d6360a26706cd79afa07fe004"
       id = "24c67e66-d644-4f0e-a94e-259c4921d357"
+      date = "2014-04-06"
+      modified = "2026-11-30"
    strings:
       $s2 = "kingdefacer@msn.com</FONT></CENTER></B>\");" fullword
       $s6 = "if($_POST['root']) $root = $_POST['root'];" fullword
       $s12 = "\".htmlspecialchars($file).\" Bu Dosya zaten Goruntuleniyor<kingdefacer@msn.com>" fullword
       $s18 = "By KingDefacer From Spygrup.org>" fullword
    condition:
-      3 of them
+      2 of them
 }
 
 rule WebShell_Web_shell__c_ShAnKaR {
@@ -6814,13 +6817,14 @@ rule WebShell_Ayyildiz_Tim___AYT__Shell_v_2_1_Biz {
       author = "Florian Roth (Nextron Systems)"
       hash = "5fe8c1d01dc5bc70372a8a04410faf8fcde3cb68"
       id = "fdd9bae9-80f3-5200-b922-e7d194009af8"
+      date = "2014-04-06"
+      modified = "2026-12-03"
    strings:
       $s7 = "<meta name=\"Copyright\" content=TouCh By iJOo\">" fullword
       $s11 = "directory... Trust me - it works :-) */" fullword
       $s15 = "/* ls looks much better with ' -F', IMHO. */" fullword
-      $s16 = "} else if ($command == 'ls') {" fullword
    condition:
-      3 of them
+      1 of them
 }
 
 rule WebShell_Gamma_Web_Shell {
@@ -7271,6 +7275,8 @@ rule WebShell__PH_Vayv_PHVayv_PH_Vayv_klasvayv_asp_php {
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
       author = "Florian Roth (Nextron Systems)"
       super_rule = 1
+      date = "2014-04-06"
+      modified = "2026-12-03"
       hash0 = "b51962a1ffa460ec793317571fc2f46042fd13ee"
       hash1 = "408ac9ca3d435c0f78bda370b33e84ba25afc357"
       hash2 = "4003ae289e3ae036755976f8d2407c9381ff5653"
@@ -7282,7 +7288,7 @@ rule WebShell__PH_Vayv_PHVayv_PH_Vayv_klasvayv_asp_php {
       $s6 = "onfocus=\"if (this.value == 'Kullan" fullword
       $s16 = "<img border=\"0\" src=\"http://www.aventgrup.net/arsiv/klasvayv/1.0/2.gif\">"
    condition:
-      2 of them
+      1 of them
 }
 
 rule WebShell_Generic_PHP_9 {
@@ -7313,6 +7319,8 @@ rule WebShell__PH_Vayv_PHVayv_PH_Vayv {
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
       author = "Florian Roth (Nextron Systems)"
       super_rule = 1
+      date = "2014-04-06"
+      modified = "2026-12-03"
       hash0 = "b51962a1ffa460ec793317571fc2f46042fd13ee"
       hash1 = "408ac9ca3d435c0f78bda370b33e84ba25afc357"
       hash2 = "4003ae289e3ae036755976f8d2407c9381ff5653"
@@ -7322,7 +7330,7 @@ rule WebShell__PH_Vayv_PHVayv_PH_Vayv {
       $s12 = "<? if ($ekinci==\".\" or  $ekinci==\"..\") {" fullword
       $s17 = "name=\"duzenx2\" value=\"Klas" fullword
    condition:
-      2 of them
+      1 of them
 }
 
 rule WebShell_Generic_PHP_1 {
@@ -7425,12 +7433,12 @@ rule WebShell_Generic_PHP_4 {
       hash3 = "36d8782d749638fdcaeed540d183dd3c8edc6791"
       hash4 = "03f88f494654f2ad0361fb63e805b6bbfc0c86de"
       id = "2932cb85-927e-536b-b8d8-a0ac0d1ef8ec"
+      date = "2014-04-06"
+      modified = "2026-12-03"
    strings:
       $s0 = "if ($filename != \".\" and $filename != \"..\"){" fullword
       $s2 = "$owner[\"write\"] = ($mode & 00200) ? 'w' : '-';" fullword
       $s5 = "$owner[\"execute\"] = ($mode & 00100) ? 'x' : '-';" fullword
-      $s6 = "$world[\"write\"] = ($mode & 00002) ? 'w' : '-';" fullword
-      $s7 = "$world[\"execute\"] = ($mode & 00001) ? 'x' : '-';" fullword
       $s10 = "foreach ($arr as $filename) {" fullword
       $s19 = "else if( $mode & 0x6000 ) { $type='b'; }" fullword
    condition:
@@ -7483,6 +7491,8 @@ rule WebShell_Generic_PHP_10 {
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
       author = "Florian Roth (Nextron Systems)"
       super_rule = 1
+      date = "2014-04-06"
+      modified = "2026-12-03"
       hash0 = "ef7f7c45d26614cea597f2f8e64a85d54630fe38"
       hash1 = "cabf47b96e3b2c46248f075bdbc46197db28a25f"
       hash2 = "9e165d4ed95e0501cd9a90155ac60546eb5b1076"
@@ -7491,12 +7501,10 @@ rule WebShell_Generic_PHP_10 {
    strings:
       $s2 = "$world[\"execute\"] = ($world['execute']=='x') ? 't' : 'T'; " fullword
       $s6 = "$owner[\"write\"] = ($mode & 00200) ? 'w' : '-'; " fullword
-      $s11 = "$world[\"execute\"] = ($mode & 00001) ? 'x' : '-'; " fullword
       $s12 = "else if( $mode & 0xA000 ) " fullword
       $s17 = "$s=sprintf(\"%1s\", $type); " fullword
-      $s20 = "font-size: 8pt;" fullword
    condition:
-      all of them
+      2 of them
 }
 
 rule WebShell_Generic_PHP_11 {
@@ -7950,18 +7958,16 @@ rule winshell {
       author = "Florian Roth (Nextron Systems)"
       hash = "3144410a37dd4c29d004a814a294ea26"
       id = "24edd03a-df71-5d84-9764-ba7903b68064"
+      date = "2014-04-06"
+      modified = "2026-12-03"
    strings:
       $s0 = "Software\\Microsoft\\Windows\\CurrentVersion\\RunServices"
       $s1 = "WinShell Service"
       $s2 = "__GLOBAL_HEAP_SELECTED"
       $s3 = "__MSVCRT_HEAP_SELECT"
-      $s4 = "Provide Windows CmdShell Service"
-      $s5 = "URLDownloadToFileA"
-      $s6 = "RegisterServiceProcess"
-      $s7 = "GetModuleBaseNameA"
-      $s8 = "WinShell v5.0 (C)2002 janker.org"
+      $s8 = "WinShell v"
    condition:
-      all of them
+      4 of them
 }
 
 rule FSO_s_remview {
@@ -8490,6 +8496,8 @@ rule byloader {
       description = "Webshells Auto-generated - file byloader.exe"
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
       author = "Florian Roth (Nextron Systems)"
+      date = "2014-04-07"
+      modified = "2026-11-30"
       hash = "0f0d6dc26055653f5844ded906ce52df"
       id = "24940e4b-06eb-548d-9e14-1a8f9c864bd3"
    strings:
@@ -8499,7 +8507,7 @@ rule byloader {
       $s3 = "Dumping Description to Registry..."
       $s4 = "Opening Service .... Failure !"
    condition:
-      all of them
+      3 of them
 }
 
 rule shelltools_g0t_root_Fport {
@@ -9195,12 +9203,15 @@ rule screencap {
       author = "Florian Roth (Nextron Systems)"
       hash = "51139091dea7a9418a50f2712ea72aa6"
       id = "0c1b71d3-ad54-5230-b1ab-971647e76139"
+      date = "2014-04-07"
+      modified = "2026-12-03"
    strings:
       $s0 = "GetDIBColorTable"
       $s1 = "Screen.bmp"
       $s2 = "CreateDCA"
    condition:
-      all of them
+      filesize < 1048576
+      and all of them
 }
 
 rule FSO_s_phpinj_2 {

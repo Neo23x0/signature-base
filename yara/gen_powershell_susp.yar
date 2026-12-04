@@ -176,6 +176,7 @@ rule WScript_Shell_PowerShell_Combo {
       author = "Florian Roth (Nextron Systems)"
       reference = "http://blog.talosintelligence.com/2018/02/targeted-attacks-in-middle-east.html"
       date = "2018-02-07"
+      modified = "2026-12-03"
       score = 50
       hash1 = "15f5aaa71bfa3d62fd558a3e88dd5ba26f7638bf2ac653b8d6b8d54dc7e5926b"
       id = "265ec471-d9ed-5cb6-a32b-cfa62fccdf64"
@@ -187,6 +188,7 @@ rule WScript_Shell_PowerShell_Combo {
       $p3 = "[System.Convert]::FromBase64String(" ascii
 
       $fp1 = "Copyright: Microsoft Corp." ascii
+      $fp2 = "Copyright (C) Microsoft Corporation" ascii fullword
    condition:
       filesize < 400KB and $s1 and 1 of ($p*)
       and not 1 of ($fp*)
@@ -280,5 +282,5 @@ rule SUSP_PS1_FromBase64String_Content_Indicator : FILE {
       $ = "::FromBase64String('Yzpc" ascii wide
       $ = "::FromBase64String('IAB" ascii wide
    condition:
-      filesize < 5000KB and 1 of them
+      filesize < 5MB and 1 of them
 }

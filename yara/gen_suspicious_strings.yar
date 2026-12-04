@@ -205,14 +205,15 @@ rule SUSP_PowerShell_IEX_Download_Combo {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://twitter.com/JaromirHorejsi/status/1047084277920411648"
       date = "2018-10-04"
+      modified = "2026-12-03"
       hash1 = "13297f64a5f4dd9b08922c18ab100d3a3e6fdeab82f60a4653ab975b8ce393d5"
       id = "1dfedcb0-345c-548c-85ac-3c1e78bfd9e2"
    strings:
-      $x1 = "IEX ((new-object net.webclient).download" ascii nocase
+      $x1 = "IEX ((new-object net.webclient).download" ascii nocase wide
 
-      $fp1 = "chocolatey.org"
-      $fp2 = "Remote Desktop in the Appveyor"
-      $fp3 = "/appveyor/" ascii
+      $fp1 = "chocolatey.org" ascii wide
+      $fp2 = "Remote Desktop in the Appveyor" ascii wide
+      $fp3 = "/appveyor/" ascii wide
    condition:
       $x1 and not 1 of ($fp*)
 }

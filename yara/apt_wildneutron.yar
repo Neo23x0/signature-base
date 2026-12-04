@@ -63,12 +63,14 @@ rule WildNeutron_Sample_3 {
 		author = "Florian Roth (Nextron Systems)"
 		reference = "https://securelist.com/blog/research/71275/wild-neutron-economic-espionage-threat-actor-returns-with-new-tricks/"
 		date = "2015-07-10"
+      modified = "2026-12-03"
 		score = 60
 		hash = "c2c761cde3175f6e40ed934f2e82c76602c81e2128187bab61793ddb3bc686d0"
 		id = "1c5d1442-b2be-5a34-b5c9-78aaf67072c4"
 	strings:
 		$x1 = "178.162.197.9" fullword ascii /* score: '9.00' */
 		$x2 = "\"http://fw.ddosprotected.eu:80 /opts resolv=drfx.chickenkiller.com\"" fullword wide /* PEStudio Blacklist: strings */ /* score: '33.00' */
+      $x3 = ".chickenkiller.com" ascii
 
 		$s1 = "LiveUpdater.exe" fullword wide /* PEStudio Blacklist: strings */ /* score: '25.00' */
 		$s2 = "id-at-postalAddress" fullword ascii /* PEStudio Blacklist: strings */ /* score: '18.00' */

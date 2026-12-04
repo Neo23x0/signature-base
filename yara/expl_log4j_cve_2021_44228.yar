@@ -185,14 +185,14 @@ rule SUSP_EXPL_OBFUSC_Dec21_1{
       author = "Florian Roth (Nextron Systems)"
       reference = "https://twitter.com/testanull/status/1469549425521348609"
       date = "2021-12-11"
-      modified = "2022-11-08"
+      modified = "2026-12-03"
       score = 60
       id = "b8f56711-7922-54b9-9ce2-6ba05d64c80d"
    strings:
       /* ${lower:X} - single character match */
-      $f1 = { 24 7B 6C 6F 77 65 72 3A ?? 7D }
+      $x1 = { 24 7B 6C 6F 77 65 72 3A ?? 7D }
       /* ${upper:X} - single character match */
-      $f2 = { 24 7B 75 70 70 65 72 3A ?? 7D }
+      $x2 = { 24 7B 75 70 70 65 72 3A ?? 7D }
       /* URL encoded lower - obfuscation in URL */
       $x3 = "$%7blower:"
       $x4 = "$%7bupper:"
@@ -203,10 +203,7 @@ rule SUSP_EXPL_OBFUSC_Dec21_1{
 
       $fp1 = "<html"
    condition:
-      ( 
-         1 of ($x*) or 
-         filesize < 200KB and 1 of ($f*) 
-      ) 
+      1 of ($x*)
       and not 1 of ($fp*)
 }
 
