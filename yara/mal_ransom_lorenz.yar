@@ -20,7 +20,7 @@ rule MAL_RANSOM_Lorenz_May21_1 {
       $op2 = { 6a 02 e8 ?? ?? 0? 00 83 c4 18 83 f8 01 75 01 cc 6a 00 68 ?? ?? 00 00 }
    condition:
       uint16(0) == 0x5a4d and
-      filesize < 4096KB and (
+      filesize < 4000KB and (
          1 of ($x*) or 
          all of ($op*) 
          or 3 of them

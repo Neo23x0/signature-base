@@ -281,5 +281,5 @@ rule SUSP_PS1_FromBase64String_Content_Indicator: FILE {
       $ = "::FromBase64String('Yzpc" ascii wide
       $ = "::FromBase64String('IAB" ascii wide
    condition:
-      filesize < 5000KB and 1 of them
+      filesize < 5MB and 1 of them
 }
