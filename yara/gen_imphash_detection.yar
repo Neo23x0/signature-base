@@ -97,7 +97,7 @@ rule HKTL_Imphashes_Aug22_1 {
       reference = "Internal Research"
       score = 80
       date = "2022-08-17"
-      modified = "2023-03-21"
+      modified = "2026-12-07"
       id = "e1d4dde6-16ad-5495-b3a7-01a86c830761"
    condition:
       uint16(0) == 0x5a4d and (
@@ -182,10 +182,10 @@ rule HKTL_Imphashes_Aug22_1 {
             pe.imphash() == "a53a02b997935fd8eedcb5f7abab9b9f" or // WCE
             pe.imphash() == "e96a73c7bf33a464c510ede582318bf2" or // WCE
             pe.imphash() == "32089b8851bbf8bc2d014e9f37288c83" or // Sliver Stagers
-            pe.imphash() == "09D278F9DE118EF09163C6140255C690" or // Dumpert
+            pe.imphash() == "09d278f9de118ef09163c6140255c690" or // Dumpert
             pe.imphash() == "03866661686829d806989e2fc5a72606" or // Dumpert
             pe.imphash() == "e57401fbdadcd4571ff385ab82bd5d6d" or // Dumpert
-            pe.imphash() == "84B763C45C0E4A3E7CA5548C710DB4EE" or // SysmonEnte
+            pe.imphash() == "84b763c45c0e4a3e7ca5548c710db4ee" or // SysmonEnte
             pe.imphash() == "19584675d94829987952432e018d5056" or // SysmonQuiet
             pe.imphash() == "330768a4f172e10acb6287b87289d83b" // ShaprEvtMute Hook
       )
