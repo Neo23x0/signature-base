@@ -152,7 +152,7 @@ rule EXPL_NemesIIS_CVE_2026_142748_Request_Dec26_2: SCRIPT {
       $sc10 = "End+Sub"
       $sc11 = "powershell+"
 
-      $fp1 = " 404 " ascii
+      $fp1 = " 404" ascii
    condition:
       filesize < 20KB
       and 1 of ($sa*)
