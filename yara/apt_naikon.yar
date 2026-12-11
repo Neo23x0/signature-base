@@ -21,7 +21,7 @@ rule MAL_Backdoor_Naikon_APT_Sample1 {
       $s3 = "User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; zh-EN; rv:1.7.12) Gecko/200" ascii
       $s4 = "\\UserProfile.dll" wide
       $s5 = "Connection:Keep-Alive: %d" fullword ascii
-      $s6 = "Referer: http://%s:%d/" ascii
+      $s6 = "Referer: http://%s:%d/" ascii fullword
       $s7 = "%s %s %s %d %d %d " fullword ascii
       $s8 = "%s--%s" fullword wide
       $s9 = "Run File Success!" fullword wide

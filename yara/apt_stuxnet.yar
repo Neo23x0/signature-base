@@ -116,15 +116,21 @@ rule Stuxnet_Malware_4 {
 		author = "Florian Roth (Nextron Systems)"
 		reference = "Internal Research"
 		date = "2016-07-09"
+      modified = "2026-12-03"
 		hash1 = "0d8c2bcb575378f6a88d17b5f6ce70e794a264cdc8556c8e812f0b5f9c709198"
 		hash2 = "1635ec04f069ccc8331d01fdf31132a4bc8f6fd3830ac94739df95ee093c555c"
 		id = "fd3fa395-15f1-5a11-9740-03b897e4620b"
 	strings:
-		$x1 = "\\objfre_w2k_x86\\i386\\guava.pdb" ascii
-		$x2 = "MRxCls.sys" fullword wide
-		$x3 = "MRXNET.Sys" fullword wide
+      $s1 = "\\objfre_w2k_x86\\i386\\guava.pdb" ascii
+      $s2 = "MRxCls.sys" wide fullword
+      $s3 = "MRXNET.Sys" wide fullword
 	condition:
-		( uint16(0) == 0x5a4d and filesize < 80KB and 1 of them ) or ( all of them )
+      (
+         uint16(0) == 0x5a4d
+         and filesize < 80KB
+         and 2 of them
+      )
+      or all of them
 }
 
 rule Stuxnet_maindll_decrypted_unpacked {
