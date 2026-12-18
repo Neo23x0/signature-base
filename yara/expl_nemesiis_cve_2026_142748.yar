@@ -126,6 +126,7 @@ rule EXPL_NemesIIS_CVE_2026_142748_Request_Dec26_2: SCRIPT {
       description = "Detects NemesIIS (CVE-2026-142748) exploit requests against IIS with ASP.NET Framework in exploit code, captured requests, web server logs"
       author = "X__Junior"
       date = "2026-12-09"
+      modified = "2026-12-18"
       reference = "https://www.slcyber.io/research/nemesiis-writeup"
       score = 70
       id = "7ed76921-fc24-4e4c-8dec-34be4e6401b8"
@@ -151,6 +152,8 @@ rule EXPL_NemesIIS_CVE_2026_142748_Request_Dec26_2: SCRIPT {
       $sc9 = "(__ctrl)"
       $sc10 = "End+Sub"
       $sc11 = "powershell+"
+      $sc12 = "/Windows/WinSxS/"
+      $sc13 = "HttpContext.Current.Request"
 
       $fp1 = " 404" ascii
    condition:

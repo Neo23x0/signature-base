@@ -14,20 +14,27 @@ rule bin_ndisk {
 		author = "Florian Roth (Nextron Systems)"
 		reference = "https://www.virustotal.com/en/file/a03a6ed90b89945a992a8c69f716ec3c743fa1d958426f4c50378cca5bef0a01/analysis/1436184181/"
 		date = "2015-07-07"
+    modified = "2026-12-18"
 		score = 100
 		hash = "cf5089752ba51ae827971272a5b761a4ab0acd84"
 		id = "f442315e-67c2-55a5-954e-8e7e48aa1243"
 	strings:
-		$s1 = "\\Registry\\Machine\\System\\ControlSet00%d\\services\\ndisk.sys" fullword wide 
-		$s2 = "\\Registry\\Machine\\System\\ControlSet00%d\\Enum\\Root\\LEGACY_NDISK.SYS" fullword wide 
-		$s3 = "\\Driver\\DeepFrz" wide
-		$s4 = "Microsoft Kernel Disk Manager" fullword wide 
-		$s5 = "ndisk.sys" fullword wide
-		$s6 = "\\Device\\MSH4DEV1" wide
-		$s7 = "\\DosDevices\\MSH4DEV1" wide
-		$s8 = "built by: WinDDK" fullword wide
-	condition:
-		uint16(0) == 0x5a4d and filesize < 30KB and 6 of them
+      $x1 = "\\Registry\\Machine\\System\\ControlSet00%d\\services\\ndisk.sys" wide
+      $x2 = "\\Registry\\Machine\\System\\ControlSet00%d\\Enum\\Root\\LEGACY_NDISK.SYS" wide
+      $x3 = "\\Device\\MSH4DEV1" wide
+      $x4 = "\\DosDevices\\MSH4DEV1" wide
+      $x5 = "\\Driver\\DeepFrz" wide
+
+      $s2 = "Microsoft Kernel Disk Manager" wide fullword
+      $s3 = "ndisk.sys" wide fullword
+      $s8 = "built by: WinDDK" wide fullword
+   condition:
+      uint16(0) == 0x5a4d
+      and filesize < 2048000
+      and (
+         1 of ($x*)
+         and 1 of ($s*)
+      )
 }
 
 rule Hackingteam_Elevator_DLL {

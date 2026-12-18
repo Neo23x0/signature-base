@@ -121,6 +121,7 @@ rule HKTL_Empire_PowerUp {
       ( uint16(0) == 0x233c and filesize < 2000KB and 1 of them ) or all of them
 }
 
+
 rule Empire_Invoke_Mimikatz_Gen {
    meta:
       description = "Detects Empire component - file Invoke-Mimikatz.ps1"
@@ -128,13 +129,14 @@ rule Empire_Invoke_Mimikatz_Gen {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://github.com/adaptivethreat/Empire"
       date = "2016-11-05"
+      modified = "2026-12-18"
       hash1 = "4725a57a5f8b717ce316f104e9472e003964f8eae41a67fd8c16b4228e3d00b3"
       id = "1f771a17-2534-5811-80bd-bc1bab37d97c"
    strings:
       $s1 = "= \"TVqQAAMAAAAEAAAA//8AALgAAAAAAAAAQ" ascii
       $s2 = "Invoke-Command -ScriptBlock $RemoteScriptBlock -ArgumentList @($PEBytes64, $PEBytes32, \"Void\", 0, \"\", $ExeArgs)" fullword ascii
    condition:
-      ( uint16(0) == 0x7566 and filesize < 4000KB and 1 of them ) or all of them
+      ( uint16(0) == 0x7566 and filesize < 7000KB and 1 of them ) or all of them
 }
 
 rule Empire_Get_GPPPassword {

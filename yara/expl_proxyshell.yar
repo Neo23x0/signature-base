@@ -260,12 +260,14 @@ rule WEBSHELL_ProxyShell_Exploitation_Nov21_1 {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://www.deepinstinct.com/blog/do-not-exchange-it-has-a-shell-inside"
       date = "2021-11-01"
+      modified = "2026-12-18" 
       score = 85
       id = "300eaadf-db0c-5591-84fc-abdf7cdd90c1"
    strings:
-      $s01 = ".LoadXml(System.Text.Encoding.UTF8.GetString(System.Convert.FromBase64String(Request[" ascii wide
-      $s02 = "new System.IO.MemoryStream()" ascii wide
-      $s03 = "Transform(" ascii wide
+      $s1 = "DropHell" ascii wide
+      $s2 = "new System.IO.MemoryStream()" wide
+      $s3 = "Transform(" wide
+      $s4 = ".LoadXml(System.Text.Encoding.UTF8.GetString(System.Convert.FromBase64String(Request[" wide
    condition:
-      all of ($s*)
+      3 of them
 }

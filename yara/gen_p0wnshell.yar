@@ -66,16 +66,23 @@ rule p0wnedPotato {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://github.com/Cn33liz/p0wnedShell"
       date = "2017-01-14"
+      modified = "2026-12-18"
       hash1 = "aff2b694a01b48ef96c82daf387b25845abbe01073b76316f1aab3142fdb235b"
       id = "2c2378e3-b948-5325-9afd-76424a7130b1"
    strings:
-      $x1 = "Invoke-Tater" fullword ascii
-      $x2 = "P0wnedListener.Execute(WPAD_Proxy);" fullword ascii
-      $x3 = " -SpooferIP " ascii
-      $x4 = "TaterCommand()" ascii
-      $x5 = "FileName = \"cmd.exe\"," fullword ascii
+      $x1 = "Invoke-Tater" ascii wide fullword
+      $x2 = "P0wnedListener.Execute(WPAD_Proxy);" ascii wide fullword
+      $x3 = " -SpooferIP " ascii wide
+      $x4 = "TaterCommand()" ascii wide
+
+      $fp1 = "Deep Instinct Agent" wide
    condition:
-      1 of them
+      (
+         filesize < 500KB
+         and 1 of them
+         or 2 of ($x*)
+      )
+      and not 1 of ($fp*)
 }
 
 rule p0wnedExploits {

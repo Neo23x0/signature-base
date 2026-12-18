@@ -15,34 +15,49 @@ rule WannaCry_Ransomware {
       author = "Florian Roth (Nextron Systems) (with the help of binar.ly)"
       reference = "https://goo.gl/HG2j5T"
       date = "2017-05-12"
+      modified = "2026-12-18"
       hash1 = "ed01ebfbc9eb5bbea545af4d01bf5f1071661840480439c6e5babe8e080e41aa"
       id = "2e46b4db-8c94-53ed-ae27-31dd37b04940"
    strings:
-      $x1 = "icacls . /grant Everyone:F /T /C /Q" fullword ascii
-      $x2 = "taskdl.exe" fullword ascii
-      $x3 = "tasksche.exe" fullword ascii
-      $x4 = "Global\\MsWinZonesCacheCounterMutexA" fullword ascii
-      $x5 = "WNcry@2ol7" fullword ascii
+      $x1 = "icacls . /grant Everyone:F /T /C /Q" ascii fullword
+      $x2 = "taskdl.exe" ascii fullword
+      $x3 = "tasksche.exe" ascii fullword
+      $x4 = "Global\\MsWinZonesCacheCounterMutexA" ascii fullword
+      $x5 = "WNcry@2ol7" ascii fullword
       $x6 = "www.iuqerfsodp9ifjaposdfjhgosurijfaewrwergwea.com" ascii
-      $x7 = "mssecsvc.exe" fullword ascii
-      $x8 = "C:\\%s\\qeriuwjhrf" fullword ascii
-      $x9 = "icacls . /grant Everyone:F /T /C /Q" fullword ascii
+      $x7 = "mssecsvc.exe" ascii fullword
+      $x8 = "C:\\%s\\qeriuwjhrf" ascii fullword
+      $x9 = "icacls . /grant Everyone:F /T /C /Q" ascii fullword
+      $x10 = "taskhsvc.exe" ascii fullword
+      $x11 = "@WanaDecryptor@.exe.lnk" wide fullword
+      $x12 = "/c vssadmin delete shadows /all /quiet" ascii
+      $x13 = "@Please_Read_Me@.txt" wide fullword
+      $x14 = "@WanaDecryptor@.bmp" wide fullword
 
-      $s1 = "C:\\%s\\%s" fullword ascii
-      $s2 = "<!-- Windows 10 --> " fullword ascii
-      $s3 = "cmd.exe /c \"%s\"" fullword ascii
-      $s4 = "msg/m_portuguese.wnry" fullword ascii
-      $s5 = "\\\\192.168.56.20\\IPC$" fullword wide
-      $s6 = "\\\\172.16.99.5\\IPC$" fullword wide
+      $s1 = "C:\\%s\\%s" ascii fullword
+      $s2 = "<!-- Windows 10 --> " ascii fullword
+      $s3 = "cmd.exe /c \"%s\"" ascii fullword
+      $s4 = "msg/m_portuguese.wnry" ascii fullword
+      $s5 = "\\\\192.168.56.20\\IPC$" wide fullword
+      $s6 = "\\\\172.16.99.5\\IPC$" wide fullword
 
-      $op1 = { 10 ac 72 0d 3d ff ff 1f ac 77 06 b8 01 00 00 00 }
-      $op2 = { 44 24 64 8a c6 44 24 65 0e c6 44 24 66 80 c6 44 }
-      $op3 = { 18 df 6c 24 14 dc 64 24 2c dc 6c 24 5c dc 15 88 }
-      $op4 = { 09 ff 76 30 50 ff 56 2c 59 59 47 3b 7e 0c 7c }
-      $op5 = { c1 ea 1d c1 ee 1e 83 e2 01 83 e6 01 8d 14 56 }
-      $op6 = { 8d 48 ff f7 d1 8d 44 10 ff 23 f1 23 c1 }
+      $op1 = { 10 AC 72 0D 3D FF FF 1F AC 77 06 B8 01 00 00 00 }
+      $op2 = { 44 24 64 8A C6 44 24 65 0E C6 44 24 66 80 C6 44 }
+      $op3 = { 18 DF 6C 24 14 DC 64 24 2C DC 6C 24 5C DC 15 88 }
+      $op4 = { 09 FF 76 30 50 FF 56 2C 59 59 47 3B 7E 0C 7C }
+      $op5 = { C1 EA 1D C1 EE 1E 83 E2 01 83 E6 01 8D 14 56 }
+      $op6 = { 8D 48 FF F7 D1 8D 44 10 FF 23 F1 23 C1 }
+      $op7 = { FE 8B E8 8B 43 04 45 0F AF EE 8D 73 08 3B C6 75 }
+      $op8 = { 17 03 8B C8 88 5C 24 18 8B D1 8D 44 04 19 C1 E9 }
+      $op9 = { 1E 55 8A 14 06 32 D1 88 14 06 8A 5F 26 8A 4F 13 }
    condition:
-      uint16(0) == 0x5a4d and filesize < 10000KB and ( 1 of ($x*) and 1 of ($s*) or 3 of ($op*) )
+      uint16(0) == 0x5a4d
+      and filesize < 10240000
+      and (
+         1 of ($x*)
+         and 1 of ($s*)
+         or 3 of ($op*)
+      )
 }
 
 rule WannaCry_Ransomware_Gen {

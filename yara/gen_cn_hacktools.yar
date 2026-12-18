@@ -223,17 +223,16 @@ rule ms10048_x86 {
 		author = "Florian Roth (Nextron Systems)"
 		reference = "http://tools.zjqhr.com/"
 		date = "2015-06-13"
+    modified = "2026-12-18"
 		hash = "e57b453966e4827e2effa4e153f2923e7d058702"
 		id = "373f0419-5a7d-5f01-968c-5d3e7b1c0670"
 	strings:
-		$s1 = "[ ] Resolving PsLookupProcessByProcessId" fullword ascii
-		$s2 = "The target is most likely patched." fullword ascii
-		$s3 = "Dojibiron by Ronald Huizer, (c) master@h4cker.us ." fullword ascii
-		$s4 = "[ ] Creating evil window" fullword ascii
-		$s5 = "%sHANDLEF_INDESTROY" fullword ascii
-		$s6 = "[+] Set to %d exploit half succeeded" fullword ascii
-	condition:
-		uint16(0) == 0x5a4d and filesize < 100KB and 4 of them
+      $s4 = "[ ] Creating evil window" ascii fullword
+      $s6 = "[+] Set to %d exploit half succeeded" ascii fullword
+   condition:
+      uint16(0) == 0x5a4d
+      and filesize < 100KB
+      and 1 of them
 }
 
 rule Dos_ch {
@@ -243,17 +242,17 @@ rule Dos_ch {
 		author = "Florian Roth (Nextron Systems)"
 		reference = "http://tools.zjqhr.com/"
 		date = "2015-06-13"
+    modified = "2026-12-18"
 		hash = "60bbb87b08af840f21536b313a76646e7c1f0ea7"
 		id = "2e8319de-fe54-5083-968c-4707d127f072"
 	strings:
-		$s0 = "/Churraskito/-->Usage: Churraskito.exe \"command\" " fullword ascii
-		$s4 = "fuck,can't find WMI process PID." fullword ascii
-		$s5 = "/Churraskito/-->Found token %s " fullword ascii
-		$s8 = "wmiprvse.exe" fullword ascii
-		$s10 = "SELECT * FROM IIsWebInfo" fullword ascii
-		$s17 = "WinSta0\\Default" fullword ascii  /* Goodware String - occured 22 times */
-	condition:
-		uint16(0) == 0x5a4d and filesize < 260KB and 3 of them
+      $s1 = "/Churraskito/-->Usage: Churraskito.exe \"command\" " ascii fullword
+      $s4 = "fuck,can't find WMI process PID." ascii fullword
+      $s5 = "/Churraskito/-->Found token %s " ascii fullword
+   condition:
+      uint16(0) == 0x5a4d
+      and filesize < 260KB
+      and 1 of them
 }
 
 rule DUBrute_DUBrute {

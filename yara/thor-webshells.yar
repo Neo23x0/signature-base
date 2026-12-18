@@ -2870,32 +2870,6 @@ rule webshell_2_520_job_JspWebshell_1_2_ma1_ma4_2 {
       2 of them
 }
 
-rule webshell_shell_2008_2009mssql_phpspy_2005_full_phpspy_2006_arabicspy_hkrkoz {
-   meta:
-      description = "Web Shell"
-      license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
-      author = "Florian Roth (Nextron Systems)"
-      date = "2014/01/28"
-      score = 60
-      super_rule = 1
-      hash0 = "791708057d8b429d91357d38edf43cc0"
-      hash1 = "3e4ba470d4c38765e4b16ed930facf2c"
-      hash2 = "aa17b71bb93c6789911bd1c9df834ff9"
-      hash3 = "b68bfafc6059fd26732fa07fb6f7f640"
-      hash4 = "40a1f840111996ff7200d18968e42cfe"
-      hash5 = "e0202adff532b28ef1ba206cf95962f2"
-      hash6 = "802f5cae46d394b297482fd0c27cb2fc"
-      id = "179794bb-8c00-4667-912e-58d0af2058e0"
-   strings:
-      $s0 = "$tabledump .= \"'\".mysql_escape_string($row[$fieldcounter]).\"'\";" fullword
-      $s5 = "while(list($kname, $columns) = @each($index)) {" fullword
-      $s6 = "$tabledump = \"DROP TABLE IF EXISTS $table;\\n\";" fullword
-      $s9 = "$tabledump .= \"   PRIMARY KEY ($colnames)\";" fullword
-      $fn = "filename: backup"
-   condition:
-      2 of ($s*) and not $fn
-}
-
 rule webshell_gfs_sh_r57shell_r57shell127_SnIpEr_SA_xxx {
    meta:
       description = "Web Shell"
@@ -6167,13 +6141,15 @@ rule WebShell_reader_asp_php {
       author = "Florian Roth (Nextron Systems)"
       hash = "70656f3495e2b3ad391a77d5208eec0fb9e2d931"
       id = "80ec18e1-6f41-5188-b2d5-f4228c975fa1"
+      date = "2014-04-06"
+      modified = "2026-12-18"
    strings:
       $s5 = "ster\" name=submit> </Font> &nbsp; &nbsp; &nbsp; <a href=mailto:mailbomb@hotmail"
       $s12 = " HACKING " fullword
       $s16 = "FONT-WEIGHT: bold; BACKGROUND: #ffffff url('images/cellpic1.gif'); TEXT-INDENT: "
       $s20 = "PADDING-RIGHT: 8px; PADDING-LEFT: 8px; FONT-WEIGHT: bold; FONT-SIZE: 11px; BACKG"
    condition:
-      3 of them
+      2 of them
 }
 
 rule WebShell_Safe_Mode_Bypass_PHP_4_4_2_and_PHP_5_1_2_3 {
@@ -6184,15 +6160,16 @@ rule WebShell_Safe_Mode_Bypass_PHP_4_4_2_and_PHP_5_1_2_3 {
       old_rule_name = "WebShell_Safe_Mode_Bypass_PHP_4_4_2_and_PHP_5_1_2"
       hash = "db076b7c80d2a5279cab2578aa19cb18aea92832"
       id = "349cf6ac-92b3-59f7-a6e4-c23e69b454c6"
+      date = "2014-04-06"
+      modified = "2026-12-18"
    strings:
       $s1 = "<option value=\"/etc/passwd\">Get /etc/passwd</option>" fullword
       $s6 = "by PHP Emperor<xb5@hotmail.com>" fullword
-      $s9 = "\".htmlspecialchars($file).\" has been already loaded. PHP Emperor <xb5@hotmail."
+      $s9 = "\".htmlspecialchars($file).\" has been already loaded. PHP Emperor"
       $s11 = "die(\"<FONT COLOR=\\\"RED\\\"><CENTER>Sorry... File" fullword
-      $s15 = "if(empty($_GET['file'])){" fullword
       $s16 = "echo \"<head><title>Safe Mode Shell</title></head>\"; " fullword
    condition:
-      3 of them
+      2 of them
 }
 
 rule WebShell_Liz0ziM_Private_Safe_Mode_Command_Execuriton_Bypass_Exploit_2 {
@@ -6296,15 +6273,15 @@ rule WebShell_php_webshells_matamu {
       author = "Florian Roth (Nextron Systems)"
       hash = "d477aae6bd2f288b578dbf05c1c46b3aaa474733"
       id = "2f127bf1-bae3-438d-a4d9-07021d23d5f4"
+      date = "2014-04-06"
+      modified = "2026-12-18"
    strings:
-      $s2 = "$command .= ' -F';" fullword
       $s3 = "/* We try and match a cd command. */" fullword
       $s4 = "directory... Trust me - it works :-) */" fullword
       $s5 = "$command .= \" 1> $tmpfile 2>&1; \" ." fullword
       $s10 = "$new_dir = $regs[1]; // 'cd /something/...'" fullword
-      $s16 = "/* The last / in work_dir were the first charecter." fullword
    condition:
-      2 of them
+      1 of them
 }
 
 rule WebShell_ru24_post_sh {
@@ -6344,12 +6321,13 @@ rule WebShell_c99_madnet {
       author = "Florian Roth (Nextron Systems)"
       hash = "17613df393d0a99fd5bea18b2d4707f566cff219"
       id = "f2b9c3d1-1c55-59cb-a9bf-8b4011f86a3b"
+      date = "2014-04-06"
+      modified = "2026-12-18"
    strings:
-      $s0 = "$md5_pass = \"\"; //If no pass then hash" fullword
+      $s0 = "$md5_pass = \""
       $s1 = "eval(gzinflate(base64_decode('"
       $s2 = "$pass = \"pass\";  //Pass" fullword
       $s3 = "$login = \"user\"; //Login" fullword
-      $s4 = "             //Authentication" fullword
    condition:
       all of them
 }
@@ -6603,15 +6581,16 @@ rule WebShell_NCC_Shell {
       author = "Florian Roth (Nextron Systems)"
       hash = "64d4495875a809b2730bd93bec2e33902ea80a53"
       id = "3a2dab3d-faf0-52a5-b114-db402885c618"
+      date = "2014-04-06"
+      modified = "2026-12-18"
    strings:
       $s0 = " if (isset($_FILES['probe']) and ! $_FILES['probe']['error']) {" fullword
       $s1 = "<b>--Coded by Silver" fullword
       $s2 = "<title>Upload - Shell/Datei</title>" fullword
       $s8 = "<a href=\"http://www.n-c-c.6x.to\" target=\"_blank\">-->NCC<--</a></center></b><"
       $s14 = "~|_Team .:National Cracker Crew:._|~<br>" fullword
-      $s18 = "printf(\"Sie ist %u Bytes gro" fullword
    condition:
-      3 of them
+      1 of them
 }
 
 rule WebShell_php_webshells_README {
@@ -6733,14 +6712,14 @@ rule WebShell_php_webshells_tryag {
       author = "Florian Roth (Nextron Systems)"
       hash = "42d837e9ab764e95ed11b8bd6c29699d13fe4c41"
       id = "2c7bf64b-8922-4fb4-9188-280362fbfdcb"
+      date = "2014-04-06"
+      modified = "2026-12-18"
    strings:
       $s1 = "<title>TrYaG Team - TrYaG.php - Edited By KingDefacer</title>" fullword
       $s3 = "$tabledump = \"DROP TABLE IF EXISTS $table;\\n\"; " fullword
-      $s6 = "$string = !empty($_POST['string']) ? $_POST['string'] : 0; " fullword
-      $s7 = "$tabledump .= \"CREATE TABLE $table (\\n\"; " fullword
       $s14 = "echo \"<center><div id=logostrip>Edit file: $editfile </div><form action='$REQUE"
    condition:
-      3 of them
+      1 of them
 }
 
 rule WebShell_dC3_Security_Crew_Shell_PRiV_2 {
@@ -6935,15 +6914,16 @@ rule WebShell_php_webshells_cw {
       author = "Florian Roth (Nextron Systems)"
       hash = "e65e0670ef6edf0a3581be6fe5ddeeffd22014bf"
       id = "f0f5448a-6364-450a-b46d-c3d60197b811"
+      date = "2014-04-06"
+      modified = "2026-12-18"
    strings:
       $s1 = "// Dump Database [pacucci.com]" fullword
       $s2 = "$dump = \"-- Database: \".$_POST['db'] .\" \\n\";" fullword
       $s7 = "$aids = passthru(\"perl cbs.pl \".$_POST['connhost'].\" \".$_POST['connport']);" fullword
       $s8 = "<b>IP:</b> <u>\" . $_SERVER['REMOTE_ADDR'] .\"</u> - Server IP:</b> <a href='htt"
       $s14 = "$dump .= \"-- Cyber-Warrior.Org\\n\";" fullword
-      $s20 = "if(isset($_POST['doedit']) && $_POST['editfile'] != $dir)" fullword
    condition:
-      3 of them
+      1 of them
 }
 
 rule WebShell_php_include_w_shell {
@@ -7683,15 +7663,15 @@ rule binder2_binder2 {
       author = "Florian Roth (Nextron Systems)"
       hash = "d594e90ad23ae0bc0b65b59189c12f11"
       id = "29269dc0-f2e4-56ec-ad64-0dff00e339b7"
+      date = "2015-03-22"
+      modified = "2026-12-18"
    strings:
-      $s0 = "IsCharAlphaNumericA"
-      $s2 = "WideCharToM"
-      $s4 = "g 5pur+virtu!"
-      $s5 = "\\syslog.en"
-      $s6 = "heap7'7oqk?not="
-      $s8 = "- Kablto in"
+      $s1 = "\\syslog.en" ascii
+      $s2 = "WideCharToM" ascii fullword
+      $s3 = "- Kablto in" ascii fullword
    condition:
-      all of them
+      uint16(0) == 0x5a4d
+      and all of them
 }
 
 rule thelast_orice2 {

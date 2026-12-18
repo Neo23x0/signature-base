@@ -394,11 +394,12 @@ rule StealthWasp_s_Basic_PortScanner_v1_2 {
       author = "yarGen Yara Rule Generator by Florian Roth"
       hash = "7c0f2cab134534cd35964fe4c6a1ff00"
       id = "7f706186-f2e2-5d4d-951a-2ec8fc757cec"
+      modified = "2026-12-18"
    strings:
       $s1 = "Basic PortScanner"
       $s6 = "Now scanning port:"
    condition:
-      all of them
+      uint16(0) == 0x5a4d and all of them
 }
 
 rule BluesPortScan {
@@ -898,6 +899,7 @@ rule iKAT_startbar {
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
       author = "Florian Roth (Nextron Systems)"
       date = "05.11.14"
+      modified = "2026-12-18"
       score = 50
       reference = "http://ikat.ha.cked.net/Windows/functions/ikatfiles.html"
       hash = "0cac59b80b5427a8780168e1b85c540efffaf74f"
@@ -911,7 +913,7 @@ rule iKAT_startbar {
       $s9 = "UTN-USERFirst-Object" fullword ascii
       $s10 = "New Zealand1" fullword ascii
    condition:
-      all of them
+      uint16(0) == 0x5a4d and all of them
 }
 
 rule iKAT_Tool_Generic {
@@ -1551,6 +1553,7 @@ rule ArtTrayHookDll {
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
       author = "Florian Roth (Nextron Systems)"
       date = "23.11.14"
+      modified = "2026-12-18"
       score = 60
       hash = "4867214a3d96095d14aa8575f0adbb81a9381e6c"
       id = "324561fc-024c-5583-aa25-6b13e9616898"
@@ -1558,7 +1561,7 @@ rule ArtTrayHookDll {
       $s0 = "ArtTrayHookDll.dll" fullword ascii
       $s7 = "?TerminateHook@@YAXXZ" fullword ascii
    condition:
-      all of them
+      uint16(0) == 0x5a4d and all of them
 }
 
 rule sig_238_eee {
@@ -1874,16 +1877,15 @@ rule splitjoin {
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
       author = "Florian Roth (Nextron Systems)"
       date = "23.11.14"
+      modified = "2026-12-18"
       score = 60
       hash = "e4a9ef5d417038c4c76b72b5a636769a98bd2f8c"
       id = "2f1a69cd-34b3-5af0-a054-fe19d9becb25"
    strings:
-      $s0 = "Not for distribution without the authors permission" fullword wide
-      $s2 = "Utility to split and rejoin files.0" fullword wide
-      $s5 = "Copyright (c) Angus Johnson 2001-2002" fullword wide
-      $s19 = "SplitJoin" fullword wide
+      $x1 = "Utility to split and rejoin files.0" wide fullword
    condition:
-      all of them
+      uint16(0) == 0x5a4d
+      and $x1
 }
 
 rule EditKeyLog {
@@ -2015,20 +2017,15 @@ rule QQ_zip_Folder_QQ {
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
       author = "Florian Roth (Nextron Systems)"
       date = "23.11.14"
+      modified = "2026-12-18"
       score = 60
       hash = "9f8e3f40f1ac8c1fa15a6621b49413d815f46cfb"
       id = "30da6292-f670-5b73-985a-3028e20607be"
    strings:
-      $s0 = "EMAIL:haoq@neusoft.com" fullword wide
-      $s1 = "EMAIL:haoq@neusoft.com" fullword wide
-      $s4 = "QQ2000b.exe" fullword wide
-      $s5 = "haoq@neusoft.com" fullword ascii
-      $s9 = "QQ2000b.exe" fullword ascii
-      $s10 = "\\qq2000b.exe" ascii
-      $s12 = "WINDSHELL STUDIO[WINDSHELL " fullword wide
-      $s17 = "SOFTWARE\\HAOQIANG\\" ascii
+      $s1 = "WINDSHELL STUDIO[WINDSHELL " wide fullword
    condition:
-      5 of them
+      uint16(0) == 0x5a4d
+      and 1 of them
 }
 
 rule UnPack_rar_Folder_TBack {
