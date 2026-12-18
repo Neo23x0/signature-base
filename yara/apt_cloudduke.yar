@@ -45,6 +45,7 @@ rule SFXRAR_Acrotray {
 		author = "Florian Roth (Nextron Systems)"
 		reference = "https://www.f-secure.com/weblog/archives/00002822.html"
 		date = "2015-07-22"
+      modified = "2026-12-03"
 		super_rule = 1
 		score = 70
 		hash1 = "51e713c7247f978f5836133dd0b8f9fb229e6594763adda59951556e1df5ee57"
@@ -57,5 +58,5 @@ rule SFXRAR_Acrotray {
 		$s3 = "acrotray.exe" fullword ascii
 		$s4 = "CryptUnprotectMemory failed" fullword wide /* PEStudio Blacklist: strings */
 	condition:
-		uint16(0) == 0x5a4d and filesize < 2449KB and all of them
+      uint16(0) == 0x5a4d and filesize < 2000KB and all of them
 }

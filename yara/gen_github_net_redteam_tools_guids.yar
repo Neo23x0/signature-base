@@ -451,12 +451,18 @@ rule HKTL_NET_GUID_DInvoke_PoC {
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
       author = "Arnim Rupp (https://github.com/ruppde)"
       date = "2020-12-13"
-      modified = "2025-08-15"
+      modified = "2026-12-18"
       id = "f3b0ef47-a92c-5c5d-a9e2-09579fcb438e"
    strings:
       $typelibguid0lo = "5a869ab2-291a-49e6-a1b7-0d0f051bef0e" ascii wide
+
+      $typelibguid0up = "5A869AB2-291A-49E6-A1B7-0D0F051BEF0E" ascii wide
    condition:
-      (uint16(0) == 0x5A4D and uint32(uint32(0x3C)) == 0x00004550) and any of them
+      (
+         uint16(0) == 0x5a4d
+         and uint32(uint32(0x3C)) == 0x00004550
+      )
+      and any of them
 }
 
 rule HKTL_NET_GUID_ReverseShell {
@@ -4612,8 +4618,14 @@ rule HKTL_NET_GUID_DInvoke {
       id = "cc260afb-20bc-4ec0-81fd-1b4b90b21a50"
    strings:
       $typelibguid0lo = "b77fdab5-207c-4cdb-b1aa-348505c54229" ascii wide
+
+      $typelibguid0up = "B77FDAB5-207C-4CDB-B1AA-348505C54229" ascii wide
    condition:
-      (uint16(0) == 0x5A4D and uint32(uint32(0x3C)) == 0x00004550) and any of them
+      (
+         uint16(0) == 0x5a4d
+         and uint32(uint32(0x3C)) == 0x00004550
+      )
+      and any of them
 }
 
 rule HKTL_NET_GUID_SharpChisel {

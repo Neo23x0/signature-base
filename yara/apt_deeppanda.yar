@@ -54,19 +54,25 @@ rule DeepPanda_htran_exe {
 		license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
 		author = "Florian Roth (Nextron Systems)"
 		date = "2015/02/08"
+    modified = "2026-12-18"
 		hash = "38e21f0b87b3052b536408fdf59185f8b3d210b9"
 		id = "2a551e82-aff1-5a77-bc5e-d06e49dca8bc"
 	strings:
-		$s0 = "%s -<listen|tran|slave> <option> [-log logfile]" fullword ascii
-		$s2 = "\\Release\\htran.pdb" ascii
-		$s3 = "[SERVER]connection to %s:%d error" fullword ascii
-		$s4 = "-tran  <ConnectPort> <TransmitHost> <TransmitPort>" fullword ascii
-		$s8 = "======================== htran V%s =======================" fullword ascii
-		$s11 = "-slave  <ConnectHost> <ConnectPort> <TransmitHost> <TransmitPort>" fullword ascii
-		$s15 = "[+] OK! I Closed The Two Socket." fullword ascii
-		$s20 = "-listen <ConnectPort> <TransmitPort>" fullword ascii
-	condition:
-		1 of them
+      $x1 = "%s -<listen|tran|slave> <option> [-log logfile]" ascii fullword
+      $x2 = "\\Release\\htran.pdb" ascii
+      $x3 = "[SERVER]connection to %s:%d error" ascii fullword
+      $x4 = "-tran  <ConnectPort> <TransmitHost> <TransmitPort>" ascii fullword
+      $x5 = "======================== htran V%s =======================" ascii fullword
+      $x6 = "-slave  <ConnectHost> <ConnectPort> <TransmitHost> <TransmitPort>" ascii fullword
+      $x7 = "[+] OK! I Closed The Two Socket." ascii fullword
+      $x8 = "-listen <ConnectPort> <TransmitPort>" ascii fullword
+
+      $fp_yara1 = "import \"pe\"" ascii
+      $fp_yara2 = "condition:" ascii
+   condition:
+      filesize < 3MB
+      and 1 of ($x*)
+      and not 1 of ($fp*)
 }
 
 rule DeepPanda_Trojan_Kakfum {

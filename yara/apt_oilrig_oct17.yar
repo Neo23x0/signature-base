@@ -88,6 +88,7 @@ rule OilRig_ISMAgent_Campaign_Samples3 {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://goo.gl/JQVfFP"
       date = "2017-10-18"
+      modified = "2026-12-03"
       hash1 = "a9f1375da973b229eb649dc3c07484ae7513032b79665efe78c0e55a6e716821"
       id = "e26510bd-d183-566a-a185-ebed7a81401c"
    strings:
@@ -102,7 +103,7 @@ rule OilRig_ISMAgent_Campaign_Samples3 {
       $s3 = "C:\\windows\\system32\\cmd.exe /c (" ascii
       $s4 = "Content-Disposition: form-data; name=\"file\"; filename=\"a.a\"" fullword ascii
       $s5 = "Agent configured successfully" fullword ascii
-      $s6 = "\\runlog*" ascii
+      $s6 = "\\runlog*" ascii fullword
       $s7 = "can not specify username!!" fullword ascii
       $s8 = "Agent can not be configured" fullword ascii
       $s9 = "%08lX%04hX%04hX%02hhX%02hhX%02hhX%02hhX%02hhX%02hhX%02hhX%02hhX" fullword ascii

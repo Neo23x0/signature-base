@@ -256,11 +256,12 @@ rule EQGRP_create_dns_injection {
 		author = "Florian Roth (Nextron Systems)"
 		reference = "Research"
 		date = "2016-08-16"
+    modified = "2026-12-18"
 		hash1 = "488f3cc21db0688d09e13eb85a197a1d37902612c3e302132c84e07bc42b1c32"
 		id = "ef358ca6-ebd8-5d08-944b-f1fcd112f1f3"
 	strings:
 		$s1 = "Name:   A hostname: 'host.network.com', a decimal numeric offset within" fullword ascii
-		$s2 = " www.badguy.net,CNAME,1800,host.badguy.net \\\\" ascii
+    $s2 = "-a www.badguy.net,CNAME,1800,host.badguy.net \\\\" ascii
 	condition:
 		1 of them
 }

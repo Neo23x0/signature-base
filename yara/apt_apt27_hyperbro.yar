@@ -23,15 +23,21 @@ rule APT_CN_APT27_Compromised_Certficate_Jan22_1 {
       description = "Detects compromised certifcates used by APT27 malware"
       author = "Florian Roth (Nextron Systems)"
       date = "2022-01-29"
+      modified = "2026-12-18"
       score = 80
       reference = "https://www.verfassungsschutz.de/SharedDocs/publikationen/DE/cyberabwehr/2022-01-bfv-cyber-brief.pdf"
       id = "f2f015af-219d-51ab-9529-01687a879ebb"
+   strings:
+      $s1 = "Symantec SHA256 TimeStamping CA" ascii  /* certificate issuer */
+      $op1 = { 08 68 70 51 50 F1 CF C1 FC C3 FC 91 A4 49 49 A6 }  /* certificate serial */
    condition:
-      for any i in (0 .. pe.number_of_signatures) : (
-         pe.signatures[i].issuer contains "DigiCert SHA2 Assured ID Code Signing CA" and
-         pe.signatures[i].serial == "08:68:70:51:50:f1:cf:c1:fc:c3:fc:91:a4:49:49:a6"
-   )
+      uint16(0) == 0x5a4d
+      and filesize < 700KB
+      and pe.number_of_signatures > 0
+      and $s1
+      and $op1 in (filesize - 50000..filesize)
 }
+
 rule HvS_APT27_HyperBro_Decrypted_Stage2 {
    meta:
       description = "HyperBro Stage 2 and compressed Stage 3 detection"

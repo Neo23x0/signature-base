@@ -394,11 +394,12 @@ rule StealthWasp_s_Basic_PortScanner_v1_2 {
       author = "yarGen Yara Rule Generator by Florian Roth"
       hash = "7c0f2cab134534cd35964fe4c6a1ff00"
       id = "7f706186-f2e2-5d4d-951a-2ec8fc757cec"
+      modified = "2026-12-18"
    strings:
       $s1 = "Basic PortScanner"
       $s6 = "Now scanning port:"
    condition:
-      all of them
+      uint16(0) == 0x5a4d and all of them
 }
 
 rule BluesPortScan {
@@ -460,11 +461,14 @@ rule crack_Loader {
       author = "yarGen Yara Rule Generator by Florian Roth"
       hash = "f4f79358a6c600c1f0ba1f7e4879a16d"
       id = "0c4c7b69-7739-5c1b-8c7c-4aaa724e4455"
+      date = "2014-07-01"
+
+      modified = "2026-12-03"
    strings:
       $s0 = "NeoWait.exe"
       $s1 = "RRRRRRRW"
    condition:
-      all of them
+      uint16(0) == 0x5a4d and all of them
 }
 
 rule CN_GUI_Scanner {
@@ -811,25 +815,18 @@ rule iKAT_priv_esc_tasksch {
       description = "Task Schedulder Local Exploit - Windows local priv-esc using Task Scheduler, published by webDevil. Supports Windows 7 and Vista."
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
       author = "Florian Roth (Nextron Systems)"
-      date = "05.11.14"
+      date = "2014-11-05"
+      modified = "2026-12-03"
       score = 75
       reference = "http://ikat.ha.cked.net/Windows/functions/ikatfiles.html"
       hash = "84ab94bff7abf10ffe4446ff280f071f9702cf8b"
       id = "0786b313-3154-536b-b7eb-c4d8444a309f"
    strings:
-      $s0 = "objShell.Run \"schtasks /change /TN wDw00t /disable\",,True" fullword ascii
-      $s3 = "objShell.Run \"schtasks /run /TN wDw00t\",,True" fullword ascii
-      $s4 = "'objShell.Run \"cmd /c copy C:\\windows\\system32\\tasks\\wDw00t .\",,True" fullword ascii
-      $s6 = "a.WriteLine (\"schtasks /delete /f /TN wDw00t\")" fullword ascii
-      $s7 = "a.WriteLine (\"net user /add ikat ikat\")" fullword ascii
-      $s8 = "a.WriteLine (\"cmd.exe\")" fullword ascii
-      $s9 = "strFileName=\"C:\\windows\\system32\\tasks\\wDw00t\"" fullword ascii
-      $s10 = "For n = 1 To (Len (hexXML) - 1) step 2" fullword ascii
-      $s13 = "output.writeline \" Should work on Vista/Win7/2008 x86/x64\"" fullword ascii
-      $s11 = "Set objExecObject = objShell.Exec(\"cmd /c schtasks /query /XML /TN wDw00t\")" fullword ascii
+      $s4 = "'objShell.Run \"cmd /c copy C:\\windows\\system32\\tasks\\wDw00t .\",,True" ascii fullword
+      $s6 = "a.WriteLine (\"schtasks /delete /f /TN wDw00t\")" ascii fullword
+      $s13 = "output.writeline \" Should work on Vista/Win7/2008 x86/x64\"" ascii fullword
+      $s11 = "Set objExecObject = objShell.Exec(\"cmd /c schtasks /query /XML /TN wDw00t\")" ascii fullword
       $s12 = "objShell.Run \"schtasks /create /TN wDw00t /sc monthly /tr \"\"\"+biatchFile+\"" ascii
-      $s14 = "a.WriteLine (\"net localgroup administrators /add v4l\")" fullword ascii
-      $s20 = "Set ts = fso.createtextfile (\"wDw00t.xml\")" fullword ascii
    condition:
       2 of them
 }
@@ -902,6 +899,7 @@ rule iKAT_startbar {
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
       author = "Florian Roth (Nextron Systems)"
       date = "05.11.14"
+      modified = "2026-12-18"
       score = 50
       reference = "http://ikat.ha.cked.net/Windows/functions/ikatfiles.html"
       hash = "0cac59b80b5427a8780168e1b85c540efffaf74f"
@@ -915,7 +913,7 @@ rule iKAT_startbar {
       $s9 = "UTN-USERFirst-Object" fullword ascii
       $s10 = "New Zealand1" fullword ascii
    condition:
-      all of them
+      uint16(0) == 0x5a4d and all of them
 }
 
 rule iKAT_Tool_Generic {
@@ -1024,6 +1022,7 @@ rule APT_Proxy_Malware_Packed_dev {
    meta:
       author = "FRoth"
       date = "2014-11-10"
+      modified = "2026-12-03"
       description = "APT Malware - Proxy"
       hash = "6b6a86ceeab64a6cb273debfa82aec58"
       score = 50
@@ -1033,7 +1032,8 @@ rule APT_Proxy_Malware_Packed_dev {
       $string1 = "[LordPE]"
       $string2 = "steam_ker.dll"
    condition:
-      all of them
+      uint16(0) == 0x5a4d
+      and all of them
 }
 
 rule Tzddos_DDoS_Tool_CN {
@@ -1553,6 +1553,7 @@ rule ArtTrayHookDll {
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
       author = "Florian Roth (Nextron Systems)"
       date = "23.11.14"
+      modified = "2026-12-18"
       score = 60
       hash = "4867214a3d96095d14aa8575f0adbb81a9381e6c"
       id = "324561fc-024c-5583-aa25-6b13e9616898"
@@ -1560,7 +1561,7 @@ rule ArtTrayHookDll {
       $s0 = "ArtTrayHookDll.dll" fullword ascii
       $s7 = "?TerminateHook@@YAXXZ" fullword ascii
    condition:
-      all of them
+      uint16(0) == 0x5a4d and all of them
 }
 
 rule sig_238_eee {
@@ -1876,16 +1877,15 @@ rule splitjoin {
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
       author = "Florian Roth (Nextron Systems)"
       date = "23.11.14"
+      modified = "2026-12-18"
       score = 60
       hash = "e4a9ef5d417038c4c76b72b5a636769a98bd2f8c"
       id = "2f1a69cd-34b3-5af0-a054-fe19d9becb25"
    strings:
-      $s0 = "Not for distribution without the authors permission" fullword wide
-      $s2 = "Utility to split and rejoin files.0" fullword wide
-      $s5 = "Copyright (c) Angus Johnson 2001-2002" fullword wide
-      $s19 = "SplitJoin" fullword wide
+      $x1 = "Utility to split and rejoin files.0" wide fullword
    condition:
-      all of them
+      uint16(0) == 0x5a4d
+      and $x1
 }
 
 rule EditKeyLog {
@@ -1893,7 +1893,8 @@ rule EditKeyLog {
       description = "Disclosed hacktool set (old stuff) - file EditKeyLog.exe"
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
       author = "Florian Roth (Nextron Systems)"
-      date = "23.11.14"
+      date = "2023-11-14"
+      modified = "2026-12-03"
       score = 60
       hash = "a450c31f13c23426b24624f53873e4fc3777dc6b"
       id = "26e12748-0838-4006-a381-e5c6a47b6f12"
@@ -1903,7 +1904,7 @@ rule EditKeyLog {
       $s3 = "Bon >0 & <65535L" fullword ascii
       $s4 = "--Choose " fullword ascii
    condition:
-      all of them
+      uint16(0) == 0x5a4d and all of them
 }
 
 rule PassSniffer {
@@ -2016,20 +2017,15 @@ rule QQ_zip_Folder_QQ {
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
       author = "Florian Roth (Nextron Systems)"
       date = "23.11.14"
+      modified = "2026-12-18"
       score = 60
       hash = "9f8e3f40f1ac8c1fa15a6621b49413d815f46cfb"
       id = "30da6292-f670-5b73-985a-3028e20607be"
    strings:
-      $s0 = "EMAIL:haoq@neusoft.com" fullword wide
-      $s1 = "EMAIL:haoq@neusoft.com" fullword wide
-      $s4 = "QQ2000b.exe" fullword wide
-      $s5 = "haoq@neusoft.com" fullword ascii
-      $s9 = "QQ2000b.exe" fullword ascii
-      $s10 = "\\qq2000b.exe" ascii
-      $s12 = "WINDSHELL STUDIO[WINDSHELL " fullword wide
-      $s17 = "SOFTWARE\\HAOQIANG\\" ascii
+      $s1 = "WINDSHELL STUDIO[WINDSHELL " wide fullword
    condition:
-      5 of them
+      uint16(0) == 0x5a4d
+      and 1 of them
 }
 
 rule UnPack_rar_Folder_TBack {
@@ -2037,29 +2033,19 @@ rule UnPack_rar_Folder_TBack {
       description = "Disclosed hacktool set (old stuff) - file TBack.DLL"
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
       author = "Florian Roth (Nextron Systems)"
-      date = "23.11.14"
+      date = "2014-11-23"
+      modified = "2026-12-03"
       score = 60
       hash = "30fc9b00c093cec54fcbd753f96d0ca9e1b2660f"
       id = "f672f987-0d43-53df-8338-084907b6da16"
    strings:
-      $s0 = "Redirect SPort RemoteHost RPort       -->Port Redirector" fullword ascii
-      $s1 = "http://IP/a.exe a.exe                 -->Download A File" fullword ascii
-      $s2 = "StopSniffer                           -->Stop Pass Sniffer" fullword ascii
-      $s3 = "TerminalPort Port                     -->Set New Terminal Port" fullword ascii
-      $s4 = "Example: Http://12.12.12.12/a.exe abc.exe" fullword ascii
-      $s6 = "Create Password Sniffering Thread Successfully. Status:Logging" fullword ascii
-      $s7 = "StartSniffer NIC                      -->Start Sniffer" fullword ascii
-      $s8 = "Shell                                 -->Get A Shell" fullword ascii
-      $s11 = "DeleteService ServiceName             -->Delete A Service" fullword ascii
-      $s12 = "Disconnect ThreadNumber|All           -->Disconnect Others" fullword ascii
-      $s13 = "Online                                -->List All Connected IP" fullword ascii
-      $s15 = "Getting The UserName(%c%s%c)-->ID(0x%s) Successfully" fullword ascii
-      $s16 = "Example: Set REG_SZ Test Trojan.exe" fullword ascii
-      $s18 = "Execute Program                       -->Execute A Program" fullword ascii
-      $s19 = "Reboot                                -->Reboot The System" fullword ascii
-      $s20 = "Password Sniffering Is Not Running" fullword ascii
+      $s1 = "http://IP/a.exe" ascii fullword
+      $s2 = "-->Stop Pass Sniffer" ascii fullword
+      $s3 = "Create Password Sniffering Thread Successfully. Status:Logging" ascii fullword
+      $s4 = "Password Sniffering Is Not Running" ascii fullword
    condition:
-      4 of them
+      uint16(0) == 0x5a4d
+      and 1 of them
 }
 
 rule sig_238_cmd_2 {
@@ -2086,18 +2072,18 @@ rule RangeScan {
       description = "Disclosed hacktool set (old stuff) - file RangeScan.exe"
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
       author = "Florian Roth (Nextron Systems)"
-      date = "23.11.14"
+      date = "2014-11-23"
+      modified = "2026-12-03"
       score = 60
       hash = "bace2c65ea67ac4725cb24aa9aee7c2bec6465d7"
       id = "143d9e1e-41e2-579a-beee-30da2cf068f7"
    strings:
-      $s0 = "RangeScan.EXE" fullword wide
-      $s4 = "<br><p align=\"center\"><b>RangeScan " fullword ascii
-      $s9 = "Produced by isn0" fullword ascii
-      $s10 = "RangeScan" fullword wide
-      $s20 = "%d-%d-%d %d:%d:%d" fullword ascii
+      $s0 = "RangeScan.EXE" wide fullword
+      $s4 = "<br><p align=\"center\"><b>RangeScan " ascii fullword
+      $s9 = "Produced by isn0" ascii fullword
    condition:
-      3 of them
+      uint16(0) == 0x5a4d
+      and 2 of them
 }
 
 rule XYZCmd_zip_Folder_Readme {
@@ -2138,20 +2124,20 @@ rule sig_238_sqlcmd {
       description = "Disclosed hacktool set (old stuff) - file sqlcmd.exe"
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
       author = "Florian Roth (Nextron Systems)"
-      date = "23.11.14"
+      date = "2014-11-23"
+      modified = "2026-12-03"
       score = 40
       hash = "b6e356ce6ca5b3c932fa6028d206b1085a2e1a9a"
       id = "0efdfac7-5a89-5251-b583-12b0a58c48ff"
    strings:
       $s0 = "Permission denial to EXEC command.:(" ascii
-      $s3 = "by Eyas<cooleyas@21cn.com>" fullword ascii
-      $s4 = "Connect to %s MSSQL server success.Enjoy the shell.^_^" fullword ascii
-      $s5 = "Usage: %s <host> <uid> <pwd>" fullword ascii
-      $s6 = "SqlCmd2.exe Inside Edition." fullword ascii
-      $s7 = "Http://www.patching.net  2000/12/14" fullword ascii
-      $s11 = "Example: %s 192.168.0.1 sa \"\"" fullword ascii
+      $s3 = "by Eyas<cooleyas@21cn.com>" ascii fullword
+      $s4 = "Connect to %s MSSQL server success.Enjoy the shell.^_^" ascii fullword
+      $s5 = "Usage: %s <host> <uid> <pwd>" ascii fullword
+      $s11 = "Example: %s 192.168.0.1 sa \"\"" ascii fullword
    condition:
-      4 of them
+      uint16(0) == 0x5a4d
+      and 4 of them
 }
 
 rule ASPack_ASPACK {
@@ -2216,22 +2202,22 @@ rule sig_238_TFTPD32 {
       description = "Disclosed hacktool set (old stuff) - file TFTPD32.EXE"
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
       author = "Florian Roth (Nextron Systems)"
-      date = "23.11.14"
+      date = "2014-11-23"
+      modified = "2026-12-03"
       score = 60
       hash = "5c5f8c1a2fa8c26f015e37db7505f7c9e0431fe8"
       id = "071fba15-affe-539a-bcc0-c14943fff51a"
    strings:
-      $s0 = " http://arm.533.net" fullword ascii
-      $s1 = "Tftpd32.hlp" fullword ascii
-      $s2 = "Timeouts and Ports should be numerical and can not be 0" fullword ascii
-      $s3 = "TFTPD32 -- " fullword wide
-      $s4 = "%d -- %s" fullword ascii
-      $s5 = "TIMEOUT while waiting for Ack block %d. file <%s>" fullword ascii
-      $s12 = "TftpPort" fullword ascii
-      $s13 = "Ttftpd32BackGround" fullword ascii
-      $s17 = "SOFTWARE\\TFTPD32" fullword ascii
+      $s0 = " http://arm.533.net" ascii fullword
+      $s2 = "Timeouts and Ports should be numerical and can not be 0" ascii fullword
+      $s3 = "TFTPD32 -- " wide fullword
+      $s5 = "TIMEOUT while waiting for Ack block %d. file <%s>" ascii fullword
+      $s12 = "TftpPort" ascii fullword
+      $s13 = "Ttftpd32BackGround" ascii fullword
+      $s17 = "SOFTWARE\\TFTPD32" ascii fullword
    condition:
-      all of them
+      uint16(0) == 0x5a4d
+      and all of them
 }
 
 rule sig_238_iecv {
@@ -2239,18 +2225,20 @@ rule sig_238_iecv {
       description = "Disclosed hacktool set (old stuff) - file iecv.exe"
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
       author = "Florian Roth (Nextron Systems)"
-      date = "23.11.14"
+      date = "2014-11-23"
+      modified = "2026-12-03"
       score = 60
       hash = "6e6e75350a33f799039e7a024722cde463328b6d"
       id = "08126db3-267b-5289-b562-40bc264f6e3e"
    strings:
-      $s1 = "Edit The Content Of Cookie " fullword wide
-      $s3 = "Accessories\\wordpad.exe" fullword ascii
-      $s4 = "gorillanation.com" fullword ascii
+      $s1 = "Edit The Content Of Cookie " wide fullword
+      $s3 = "Accessories\\wordpad.exe" ascii fullword
+      $s4 = "gorillanation.com" ascii fullword
       $s5 = "Before editing the content of a cookie, you should close all windows of Internet" ascii
-      $s12 = "http://nirsoft.cjb.net" fullword ascii
+      $s12 = "http://nirsoft.cjb.net" ascii fullword
    condition:
-      all of them
+      uint16(0) == 0x5a4d
+      and all of them
 }
 
 rule Antiy_Ports_1_21 {
@@ -2275,21 +2263,18 @@ rule perlcmd_zip_Folder_cmd {
       description = "Disclosed hacktool set (old stuff) - file cmd.cgi"
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
       author = "Florian Roth (Nextron Systems)"
-      date = "23.11.14"
+      date = "2014-11-23"
+      modified = "2026-12-03"
       score = 60
       hash = "21b5dc36e72be5aca5969e221abfbbdd54053dd8"
       id = "19e4eca0-bd56-57af-afd2-ee2fc5c7c0df"
    strings:
-      $s0 = "syswrite(STDOUT, \"Content-type: text/html\\r\\n\\r\\n\", 27);" fullword ascii
-      $s1 = "s/%20/ /ig;" fullword ascii
-      $s2 = "syswrite(STDOUT, \"\\r\\n</PRE></HTML>\\r\\n\", 17);" fullword ascii
-      $s4 = "open(STDERR, \">&STDOUT\") || die \"Can't redirect STDERR\";" fullword ascii
-      $s5 = "$_ = $ENV{QUERY_STRING};" fullword ascii
-      $s6 = "$execthis = $_;" fullword ascii
-      $s7 = "system($execthis);" fullword ascii
-      $s12 = "s/%2f/\\//ig;" fullword ascii
+      $s0 = "syswrite(STDOUT, \"Content-type: text/html\\r\\n\\r\\n\", 27);" ascii fullword
+      $s2 = "syswrite(STDOUT, \"\\r\\n</PRE></HTML>\\r\\n\", 17);" ascii fullword
+      $s4 = "open(STDERR, \">&STDOUT\") || die \"Can't redirect STDERR\";" ascii fullword
+      $s6 = "$execthis = $_;" ascii fullword
    condition:
-      6 of them
+      all of them
 }
 
 rule aspbackdoor_asp3 {
@@ -2319,19 +2304,19 @@ rule sig_238_FPipe {
       description = "Disclosed hacktool set (old stuff) - file FPipe.exe"
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
       author = "Florian Roth (Nextron Systems)"
-      date = "23.11.14"
+      date = "2014-11-23"
+      modified = "2026-12-03"
       score = 60
       hash = "41d57d356098ff55fe0e1f0bcaa9317df5a2a45c"
       id = "0b2f11d9-a919-5790-8724-d2f028e4fa3a"
    strings:
-      $s0 = "made to port 80 of the remote machine at 192.168.1.101 with the" fullword ascii
-      $s1 = "Unable to resolve hostname \"%s\"" fullword ascii
-      $s2 = "source port for that outbound connection being set to 53 also." fullword ascii
-      $s3 = " -s    - outbound source port number" fullword ascii
-      $s5 = "http://www.foundstone.com" fullword ascii
-      $s20 = "Attempting to connect to %s port %d" fullword ascii
+      $s0 = "made to port 80 of the remote machine at 192.168.1.101 with the" ascii fullword
+      $s2 = "source port for that outbound connection being set to 53 also." ascii fullword
+      $s3 = " -s    - outbound source port number" ascii fullword
+      $s20 = "Attempting to connect to %s port %d" ascii fullword
    condition:
-      all of them
+      uint16(0) == 0x5a4d
+      and all of them
 }
 
 rule sig_238_concon {
@@ -2624,7 +2609,8 @@ rule WinEggDropShellFinal_zip_Folder_InjectT {
       description = "Disclosed hacktool set (old stuff) - file InjectT.exe"
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
       author = "Florian Roth (Nextron Systems)"
-      date = "23.11.14"
+      date = "2014-11-23"
+      modified = "2026-12-03"
       score = 60
       hash = "516e80e4a25660954de8c12313e2d7642bdb79dd"
       id = "16f04551-050f-5a07-a35b-a3a7dbba6803"
@@ -2635,7 +2621,7 @@ rule WinEggDropShellFinal_zip_Folder_InjectT {
       $s3 = "Findrst6" fullword ascii
       $s4 = "Press Any Key To Continue......" fullword ascii
    condition:
-      all of them
+      uint16(0) == 0x5a4d and all of them
 }
 
 rule gina_zip_Folder_gina {
@@ -2688,22 +2674,19 @@ rule sig_238_xsniff {
       description = "Disclosed hacktool set (old stuff) - file xsniff.exe"
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
       author = "Florian Roth (Nextron Systems)"
-      date = "23.11.14"
+      date = "2014-11-23"
+      modified = "2026-11-30"
       score = 60
       hash = "d61d7329ac74f66245a92c4505a327c85875c577"
       id = "1e61a732-8691-5f84-beb0-c9f7e6d46538"
    strings:
-      $s2 = "xsiff.exe -pass -hide -log pass.log" fullword ascii
-      $s3 = "%s - simple sniffer for win2000" fullword ascii
-      $s4 = "xsiff.exe -tcp -udp -asc -addr 192.168.1.1" fullword ascii
-      $s5 = "HOST: %s USER: %s, PASS: %s" fullword ascii
-      $s7 = "http://www.xfocus.org" fullword ascii
-      $s9 = "  -pass        : Filter username/password" fullword ascii
-      $s18 = "  -udp         : Output udp packets" fullword ascii
-      $s19 = "Code by glacier <glacier@xfocus.org>" fullword ascii
-      $s20 = "  -tcp         : Output tcp packets" fullword ascii
+      $s2 = "xsiff.exe -pass -hide -log pass.log" ascii fullword
+      $s3 = "%s - simple sniffer for win2000" ascii fullword
+      $s4 = "xsiff.exe -tcp -udp -asc -addr 192.168.1.1" ascii fullword
+      $s5 = "HOST: %s USER: %s, PASS: %s" ascii fullword
    condition:
-      6 of them
+      uint16(0) == 0x5a4d
+      and 1 of them
 }
 
 rule sig_238_fscan {
@@ -2846,16 +2829,14 @@ rule LinuxHacktool_eyes_pscan2 {
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
       author = "Florian Roth (Nextron Systems)"
       reference = "not set"
-      date = "2015/01/19"
+      date = "2015-01-19"
+      modified = "2026-12-03"
       hash = "56b476cba702a4423a2d805a412cae8ef4330905"
       id = "02d96766-6696-5410-ad48-bd8cb642ac51"
    strings:
-      $s0 = "# pscan completed in %u seconds. (found %d ips)" fullword ascii
-      $s1 = "Usage: %s <b-block> <port> [c-block]" fullword ascii
-      $s3 = "%s.%d.* (total: %d) (%.1f%% done)" fullword ascii
-      $s8 = "Invalid IP." fullword ascii
-      $s9 = "# scanning: " fullword ascii
-      $s10 = "Unable to allocate socket." fullword ascii
+      $s0 = "# pscan completed in %u seconds. (found %d ips)" ascii fullword
+      $s1 = "Usage: %s <b-block> <port> [c-block]" ascii fullword
+      $s3 = "%s.%d.* (total: %d) (%.1f%% done)" ascii fullword
    condition:
       2 of them
 }
@@ -2924,13 +2905,21 @@ rule CN_Portscan: APT {
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
       author = "Florian Roth (Nextron Systems)"
       date = "2013-11-29"
+      modified = "2026-12-03"
       confidential = false
       score = 70
       id = "fb52a89a-2270-5170-9874-9278a0177454"
    strings:
-      $s2 = "TCP 12.12.12.12"
+      $s1 = "TCP Port Scanner"
+      $s2 = "WinEggDrop"
+      $s3 = "TCP 12.12.12.12"
    condition:
-      uint16(0) == 0x5A4D and $s2
+      (
+         uint16(0) == 0x5a4d
+         and 2 of them
+         and pe.number_of_signatures == 0
+      )
+      or all of them
 }
 
 rule WMI_vbs: APT {
@@ -2977,24 +2966,18 @@ rule CN_Toolset_NTscan_PipeCmd {
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
       author = "Florian Roth (Nextron Systems)"
       reference = "http://qiannao.com/ls/905300366/33834c0c/"
-      date = "2015/03/30"
+      date = "2015-03-30"
+      modified = "2026-12-03"
       score = 70
       hash = "a931d65de66e1468fe2362f7f2e0ee546f225c4e"
       id = "056ee42d-23f4-5b03-b240-392bc92b90b0"
    strings:
-      $s2 = "Please Use NTCmd.exe Run This Program." fullword ascii
-      $s3 = "PipeCmd.exe" fullword wide
-      $s4 = "\\\\.\\pipe\\%s%s%d" fullword ascii
-      $s5 = "%s\\pipe\\%s%s%d" fullword ascii
-      $s6 = "%s\\ADMIN$\\System32\\%s%s" fullword ascii
-      $s7 = "%s\\ADMIN$\\System32\\%s" fullword ascii
-      $s9 = "PipeCmdSrv.exe" fullword ascii
-      $s10 = "This is a service executable! Couldn't start directly." fullword ascii
-      $s13 = "\\\\.\\pipe\\PipeCmd_communicaton" fullword ascii
-      $s14 = "PIPECMDSRV" fullword wide
-      $s15 = "PipeCmd Service" fullword ascii
+      $s1 = "%s\\ADMIN$\\System32\\%s" ascii fullword
+      $s2 = "\\\\.\\pipe\\PipeCmd_communicaton" ascii fullword
+      $s3 = "PipeCmd Service" ascii fullword
    condition:
-      4 of them
+      uint16(0) == 0x5a4d
+      and all of them
 }
 
 rule CN_Toolset_LScanPortss_2 {
@@ -3003,20 +2986,22 @@ rule CN_Toolset_LScanPortss_2 {
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
       author = "Florian Roth (Nextron Systems)"
       reference = "http://qiannao.com/ls/905300366/33834c0c/"
-      date = "2015/03/30"
+      date = "2015-03-30"
+      modified = "2026-12-03"
       score = 70
       hash = "4631ec57756466072d83d49fbc14105e230631a0"
       id = "0a796585-5fc8-5b55-acfc-3fe87308b681"
    strings:
-      $s1 = "LScanPort.EXE" fullword wide
-      $s3 = "www.honker8.com" fullword wide
-      $s4 = "DefaultPort.lst" fullword ascii
-      $s5 = "Scan over.Used %dms!" fullword ascii
-      $s6 = "www.hf110.com" fullword wide
-      $s15 = "LScanPort Microsoft " fullword wide
-      $s18 = "L-ScanPort2.0 CooFly" fullword wide
+      $s1 = "LScanPort.EXE" wide fullword
+      $s2 = "www.honker8.com" wide fullword
+      $s3 = "Scan over.Used %dms!" ascii fullword
+      $s4 = "LScanPort Microsoft " wide fullword
    condition:
-      4 of them
+      (
+         uint16(0) == 0x5a4d
+         and 1 of them
+      )
+      or all of them
 }
 
 rule CN_Toolset_sig_1433_135_sqlr {

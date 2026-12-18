@@ -79,6 +79,7 @@ rule Rombertik_CarbonGrabber_Builder {
 		author = "Florian Roth (Nextron Systems)"
 		reference = "http://blogs.cisco.com/security/talos/rombertik"
 		date = "2015-05-05"
+    modified = "2026-12-18"
 		hash = "b50ecc0ba3d6ec19b53efe505d14276e9e71285f"
 		id = "3233c139-ac06-576c-9870-51306d5aa385"
 	strings:
@@ -86,7 +87,6 @@ rule Rombertik_CarbonGrabber_Builder {
 		$s1 = "Host(www.panel.com): " fullword ascii
 		$s2 = "Path(/form/index.php?a=insert): " fullword ascii
 		$s3 = "FileName: " fullword ascii
-		$s4 = "~Rich8" fullword ascii
 	condition:
 		uint16(0) == 0x5a4d and filesize < 35KB and all of them
 }

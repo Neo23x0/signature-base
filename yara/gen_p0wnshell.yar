@@ -35,28 +35,26 @@ rule Hacktool_Strings_p0wnedShell : FILE {
       author = "Florian Roth"
       reference = "https://github.com/Cn33liz/p0wnedShell"
       date = "2017-01-14"
-      modified = "2023-02-10"
+      modified = "2026-12-03"
       hash1 = "e1f35310192416cd79e60dba0521fc6eb107f3e65741c344832c46e9b4085e60"
       nodeepdive = 1
       id = "0846039d-1e00-5224-9560-55ab18034d54"
    strings:
-      $x1 = "Invoke-TokenManipulation" fullword ascii
-      $x2 = "windows/meterpreter" fullword ascii
-      $x3 = "lsadump::dcsync" fullword ascii
-      $x4 = "p0wnedShellx86" fullword ascii
-      $x5 = "p0wnedShellx64" fullword ascii
-      $x6 = "Invoke_PsExec()" fullword ascii
-      $x7 = "Invoke-Mimikatz" fullword ascii
-      $x8 = "Invoke_Shellcode()" fullword ascii
-      $x9 = "Invoke-ReflectivePEInjection" ascii
+      $x1 = "p0wnedShellx86" ascii fullword
+      $x2 = "p0wnedShellx64" ascii fullword
+      $x3 = "Invoke_PsExec()" ascii fullword
+      $x4 = "Invoke_Shellcode()" ascii fullword
 
       $fp1 = "Sentinel Labs, Inc." wide
       $fp2 = "Copyright Elasticsearch B.V." ascii wide
       $fp3 = "Attack Information: Invoke-Mimikatz" ascii /* Check Point help files */
       $fp4 = "a30226 || INDICATOR-SHELLCODE Metasploit windows/meterpreter stage transfer attempt" /* snort message ID */
       $fp5 = "use strict"
+      $fp6 = "-- This file is released under the Nmap license; see:" ascii
+      $fp7 = "<html" ascii
+      $fp8 = "<!DOCTYPE html" ascii
    condition:
-      filesize < 20MB
+      filesize < 30MB
       and 1 of ($x*)
       and not 1 of ($fp*)
 }
@@ -68,16 +66,23 @@ rule p0wnedPotato {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://github.com/Cn33liz/p0wnedShell"
       date = "2017-01-14"
+      modified = "2026-12-18"
       hash1 = "aff2b694a01b48ef96c82daf387b25845abbe01073b76316f1aab3142fdb235b"
       id = "2c2378e3-b948-5325-9afd-76424a7130b1"
    strings:
-      $x1 = "Invoke-Tater" fullword ascii
-      $x2 = "P0wnedListener.Execute(WPAD_Proxy);" fullword ascii
-      $x3 = " -SpooferIP " ascii
-      $x4 = "TaterCommand()" ascii
-      $x5 = "FileName = \"cmd.exe\"," fullword ascii
+      $x1 = "Invoke-Tater" ascii wide fullword
+      $x2 = "P0wnedListener.Execute(WPAD_Proxy);" ascii wide fullword
+      $x3 = " -SpooferIP " ascii wide
+      $x4 = "TaterCommand()" ascii wide
+
+      $fp1 = "Deep Instinct Agent" wide
    condition:
-      1 of them
+      (
+         filesize < 500KB
+         and 1 of them
+         or 2 of ($x*)
+      )
+      and not 1 of ($fp*)
 }
 
 rule p0wnedExploits {

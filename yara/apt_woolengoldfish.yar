@@ -34,6 +34,7 @@ rule WoolenGoldfish_Generic_1 {
 		author = "Florian Roth (Nextron Systems)"
 		reference = "http://goo.gl/NpJpVZ"
 		date = "2015/03/25"
+    modified = "2026-12-18"
 		score = 90
 		super_rule = 1
 		hash0 = "5d334e0cb4ff58859e91f9e7f1c451ffdc7544c3"
@@ -41,22 +42,25 @@ rule WoolenGoldfish_Generic_1 {
 		hash2 = "a42f1ad2360833baedd2d5f59354c4fc3820c475"
 		id = "351f5ee5-c0ec-51b6-9953-2b64e3e74b09"
 	strings:
-		$x0 = "Users\\Wool3n.H4t\\"
-		$x1 = "C-CPP\\CWoolger"
-		$x2 = "NTSuser.exe" fullword wide
+      $xs1 = "Users\\Wool3n.H4t\\"
+      $xs2 = "C-CPP\\CWoolger"
+      $xs3 = "NTSuser.exe" wide fullword
 
-		$s1 = "107.6.181.116" fullword wide
-		$s2 = "oShellLink.Hotkey = \"CTRL+SHIFT+F\"" fullword
-		$s3 = "set WshShell = WScript.CreateObject(\"WScript.Shell\")" fullword
-		$s4 = "oShellLink.IconLocation = \"notepad.exe, 0\"" fullword
-		$s5 = "set oShellLink = WshShell.CreateShortcut(strSTUP & \"\\WinDefender.lnk\")" fullword
-		$s6 = "wlg.dat" fullword
-		$s7 = "woolger" fullword wide
-		$s8 = "[Enter]" fullword
-		$s9 = "[Control]" fullword
-	condition:
-		( 1 of ($x*) and 2 of ($s*) ) or
-		( 6 of ($s*) )
+      $s1 = "107.6.181.116" wide fullword
+      $s2 = "oShellLink.Hotkey = \"CTRL+SHIFT+F\"" fullword
+      $s3 = "set WshShell = WScript.CreateObject(\"WScript.Shell\")" fullword
+      $s4 = "oShellLink.IconLocation = \"notepad.exe, 0\"" fullword
+      $s5 = "set oShellLink = WshShell.CreateShortcut(strSTUP & \"\\WinDefender.lnk\")" fullword
+      $s6 = "wlg.dat" fullword
+      $s7 = "woolger" wide fullword
+   condition:
+      (
+         1 of ($xs*)
+         and 2 of ($s*)
+      )
+      or (
+         6 of ($s*)
+      )
 }
 
 rule WoolenGoldfish_Generic_2 {
