@@ -90,7 +90,7 @@ rule Sliver_Implant_32bit
   condition:
     4 of ($s*) 
     and not 1 of ($fp*)
-    and not pe.number_of_signatures > 0
+    and not ( uint16(0) == 0x5a4d and pe.number_of_signatures > 0 )
 }
 
 /*
@@ -179,5 +179,5 @@ rule Sliver_Implant_64bit
   condition:
     5 of ($s*)     
     and not 1 of ($fp*)
-    and not pe.number_of_signatures > 0
+    and not ( uint16(0) == 0x5a4d and pe.number_of_signatures > 0 )
 }
