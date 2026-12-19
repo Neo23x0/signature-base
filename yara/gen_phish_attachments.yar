@@ -51,6 +51,7 @@ rule SUSP_Archive_Phishing_Attachment_Characteristics_Jun22_1 {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://twitter.com/0xtoxin/status/1540524891623014400?s=12&t=IQ0OgChk8tAIdTHaPxh0Vg"
       date = "2022-06-29"
+      modified = "2026-12-19"
       score = 65
       hash1 = "caaa5c5733fca95804fffe70af82ee505a8ca2991e4cc05bc97a022e5f5b331c"
       hash2 = "a746d8c41609a70ce10bc69d459f9abb42957cc9626f2e83810c1af412cb8729"
@@ -60,6 +61,15 @@ rule SUSP_Archive_Phishing_Attachment_Characteristics_Jun22_1 {
       $sa02 = "PAYMENT.exePK" ascii
       $sa03 = "REQUEST.exePK" ascii
       $sa04 = "ORDER.exePK" ascii
+
+      $sa01b = "Invoice.exePK" ascii
+
+      $sa02b = "Payment.exePK" ascii
+
+      $sa03b = "Request.exePK" ascii
+
+      $sa04b = "Order.exePK" ascii
+
       $sa05 = "invoice.exePK" ascii
       $sa06 = "payment.exePK" ascii
       $sa07 = "_request.exePK" ascii
@@ -142,5 +152,7 @@ rule SUSP_Archive_Phishing_Attachment_Characteristics_Jun22_1 {
       $sb62 = "50eHQuZXhlUE"
       $sb63 = "udHh0LmV4ZVBL"
    condition:
-      uint16(0) == 0x4b50 and 1 of ($sa*) or 1 of ($sb*)
+      uint16(0) == 0x4b50
+      and 1 of ($sa*)
+      or 1 of ($sb*)
 }

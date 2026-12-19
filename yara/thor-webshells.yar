@@ -6065,16 +6065,15 @@ rule WebShell_SimAttacker___Vrsion_1_0_0___priv8_4_My_friend {
       author = "Florian Roth (Nextron Systems)"
       hash = "6454cc5ab73143d72cf0025a81bd1fe710351b44"
       id = "3e0bae7d-77a1-5439-bbe7-177bec23cea0"
+      date = "2014-04-06"
+      modified = "2026-12-19"
    strings:
-      $s4 = "&nbsp;Iranian Hackers : WWW.SIMORGH-EV.COM <br>" fullword
-      $s5 = "//fake mail = Use victim server 4 DOS - fake mail " fullword
+      $s4 = "Iranian Hackers : WWW.SIMORGH-EV.COM <br>" fullword
       $s10 = "<a style=\"TEXT-DECORATION: none\" href=\"http://www.simorgh-ev.com\">" fullword
-      $s16 = "error_reporting(E_ERROR | E_WARNING | E_PARSE);" fullword
       $s17 = "echo \"<font size='1' color='#999999'>Dont in windows\";" fullword
-      $s19 = "$Comments=$_POST['Comments'];" fullword
       $s20 = "Victim Mail :<br><input type='text' name='to' ><br>" fullword
    condition:
-      3 of them
+      1 of them
 }
 
 rule WEBSHELL_H4ntu_Shell_Powered_Tsoi_2 {
@@ -6527,12 +6526,14 @@ rule WebShell_Moroccan_Spamers_Ma_EditioN_By_GhOsT {
       author = "Florian Roth (Nextron Systems)"
       hash = "31e5473920a2cc445d246bc5820037d8fe383201"
       id = "4fa9ce70-d300-55fe-bf98-636f026317ec"
+      date = "2014-04-06"
+      modified = "2026-12-19"
    strings:
       $s4 = "$content = chunk_split(base64_encode($content)); " fullword
       $s12 = "print \"Sending mail to $to....... \"; " fullword
       $s16 = "if (!$from && !$subject && !$message && !$emaillist){ " fullword
    condition:
-      all of them
+      2 of them
 }
 
 rule WebShell_C99madShell_v__2_0_madnet_edition {
@@ -7238,15 +7239,14 @@ rule WebShell_Generic_PHP_8 {
       hash1 = "9ad55629c4576e5a31dd845012d13a08f1c1f14e"
       hash2 = "c4aa2cf665c784553740c3702c3bfcb5d7af65a3"
       id = "40c6f69f-9963-5e4f-af44-041d47738519"
+      date = "2014-04-06"
+      modified = "2026-12-19"
    strings:
       $s1 = "elseif ( $cmd==\"file\" ) { /* <!-- View a file in text --> */" fullword
       $s2 = "elseif ( $cmd==\"upload\" ) { /* <!-- Upload File form --> */ " fullword
       $s3 = "/* I added this to ensure the script will run correctly..." fullword
-      $s14 = "<!--    </form>   -->" fullword
-      $s15 = "<form action=\\\"$SFileName?$urlAdd\\\" method=\\\"POST\\\">" fullword
-      $s20 = "elseif ( $cmd==\"downl\" ) { /*<!-- Save the edited file back to a file --> */" fullword
    condition:
-      3 of them
+      1 of them
 }
 
 rule WebShell__PH_Vayv_PHVayv_PH_Vayv_klasvayv_asp_php {
@@ -7361,6 +7361,8 @@ rule WebShell__CrystalShell_v_1_erne_stres {
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
       author = "Florian Roth (Nextron Systems)"
       super_rule = 1
+      date = "2014-04-06"
+      modified = "2026-12-19"
       hash0 = "335a0851304acedc3f117782b61479bbc0fd655a"
       hash1 = "6eb4ab630bd25bec577b39fb8a657350bf425687"
       hash2 = "03f88f494654f2ad0361fb63e805b6bbfc0c86de"
@@ -7369,13 +7371,10 @@ rule WebShell__CrystalShell_v_1_erne_stres {
       $s1 = "<input type='submit' value='  open (shill.txt) '>" fullword
       $s4 = "var_dump(curl_exec($ch));" fullword
       $s7 = "if(empty($_POST['Mohajer22'])){" fullword
-      $s10 = "$m=$_POST['curl'];" fullword
-      $s13 = "$u1p=$_POST['copy'];" fullword
       $s14 = "if(empty(\\$_POST['cmd'])){" fullword
-      $s15 = "$string = explode(\"|\",$string);" fullword
       $s16 = "$stream = imap_open(\"/etc/passwd\", \"\", \"\");" fullword
    condition:
-      5 of them
+      2 of them
 }
 
 rule WebShell_Generic_PHP_3 {
@@ -7493,6 +7492,8 @@ rule WebShell_Generic_PHP_11 {
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
       author = "Florian Roth (Nextron Systems)"
       super_rule = 1
+      date = "2014-04-06"
+      modified = "2026-12-19"
       hash0 = "31a82cbee8dffaf8eb7b73841f3f3e8e9b3e78cf"
       hash1 = "838c7191cb10d5bb0fc7460b4ad0c18c326764c6"
       hash2 = "8dfcd919d8ddc89335307a7b2d5d467b1fd67351"
@@ -7503,8 +7504,6 @@ rule WebShell_Generic_PHP_11 {
       $s6 = "while ($file = readdir($folder)) {" fullword
       $s7 = "if($file != \".\" && $file != \"..\")" fullword
       $s9 = "$backupstring = \"copy_of_\";" fullword
-      $s10 = "if( file_exists($file_name))" fullword
-      $s13 = "global $file_name, $filename;" fullword
       $s16 = "copy($file,\"$filename\");" fullword
       $s18 = "<td width=\"49%\" height=\"142\">" fullword
    condition:
@@ -7957,10 +7956,10 @@ rule FSO_s_remview {
       author = "Florian Roth (Nextron Systems)"
       hash = "b4a09911a5b23e00b55abe546ded691c"
       id = "5040ddbc-2e61-50ca-b738-a4ac8feec3f1"
+      date = "2014-04-06"
+      modified = "2026-12-19"
    strings:
       $s2 = "      echo \"<hr size=1 noshade>\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\""
-      $s3 = "         echo \"<script>str$i=\\\"\".str_replace(\"\\\"\",\"\\\\\\\"\",str_replace(\"\\\\\",\"\\\\\\\\\""
-      $s4 = "      echo \"<hr size=1 noshade>\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n<"
    condition:
       all of them
 }
@@ -8026,15 +8025,18 @@ rule BIN_Client {
       author = "Florian Roth (Nextron Systems)"
       hash = "9f0a74ec81bc2f26f16c5c172b80eca7"
       id = "515ab1b3-7923-55de-8c19-71ef5d9b4366"
+      date = "2014-04-06"
+      modified = "2026-12-19"
    strings:
-      $s0 = "=====Remote Shell Closed====="
+      $x1 = "=====Remote Shell Closed====="
+
       $s2 = "All Files(*.*)|*.*||"
       $s6 = "WSAStartup Error!"
-      $s7 = "SHGetFileInfoA"
       $s8 = "CreateThread False!"
       $s9 = "Port Number Error"
    condition:
-      4 of them
+      $x1
+      or 4 of them
 }
 
 rule shelltools_g0t_root_uptime {
@@ -8576,14 +8578,15 @@ rule Pack_InjectT {
       author = "Florian Roth (Nextron Systems)"
       hash = "983b74ccd57f6195a0584cdfb27d55e8"
       id = "3a640c22-0cd4-5ab1-9216-c68625d7d505"
+      date = "2015-03-22"
+      modified = "2026-12-19"
    strings:
-      $s3 = "ail To Open Registry"
-      $s4 = "32fDssignim"
-      $s5 = "vide Internet S"
-      $s6 = "d]Software\\M"
-      $s7 = "TInject.Dll"
+      $s0 = "TInject.Dll" ascii fullword
+      $s1 = "vide Internet S" ascii
+      $s2 = "ail To Open Registry" ascii
    condition:
-      all of them
+      uint16(0) == 0x5a4d
+      and all of them
 }
 
 rule FSO_s_RemExp_2 {

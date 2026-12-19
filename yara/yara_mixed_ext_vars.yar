@@ -395,6 +395,7 @@ rule SUSP_Blocked_Download_Proxy_Replacement_Jan23_1 {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://www.virustotal.com/gui/search/filename%253A*.exe%2520tag%253Ahtml%2520size%253A10kb-%2520size%253A2kb%252B/files"
       date = "2023-01-28"
+      modified = "2026-12-19"
       score = 60
       id = "58bc8288-6bdb-57d5-9de5-a54a39584838"
    strings:
@@ -428,7 +429,6 @@ rule SUSP_Blocked_Download_Proxy_Replacement_Jan23_1 {
 
       $g01 = "blocked access" fullword
       $g02 = "policy violation" fullword
-      $g03 = "violation of "
       $g04 = "blocked by" fullword
       $g05 = "Blocked by" fullword
       $g07 = "Suspected Phishing"
@@ -442,15 +442,20 @@ rule SUSP_Blocked_Download_Proxy_Replacement_Jan23_1 {
       $g15 = "potentially harmful"
       $g16 = "Page Blocked" fullword
       $g17 = "page blocked" fullword
+
+      $fp1 = "google.protobuf" ascii  /*8bc29edaa0d7b62e26e2319effeea26dc18e0c2c679e88ae7cbe64c53fbd3242*/
    condition:
-      extension == ".exe" and not uint16(0) == 0x5a4d and 1 of them
-      or (
-         extension == ".rar" or
-         extension == ".ps1" or
-         extension == ".vbs" or
-         extension == ".bat"
+      (
+         extension == ".exe" and not uint16(0) == 0x5a4d and 1 of them
+         or (
+            extension == ".rar" or
+            extension == ".ps1" or
+            extension == ".vbs" or
+            extension == ".bat"
+         )
+         and 1 of ($x*)
       )
-      and 1 of ($x*)
+      and not 1 of ($fp*)
 }
 
 /* too many FPs
@@ -591,4 +596,26 @@ rule SUSP_Renamed_Bitdefender_Submission_Wizard_Feb26 {
       uint16(0) == 0x5a4d
       and all of ($s*)
       and not filename == "BDSubWiz.exe"
+}
+
+rule ReactOS_cmd_valid {
+   meta:
+      description = "ReactOS cmd.exe with correct file name - maybe packed with software or part of hacker toolset"
+      license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
+      author = "Florian Roth (Nextron Systems)"
+      date = "05.11.14"
+      modified = "2026-12-19"
+      reference = "http://www.elifulkerson.com/articles/suzy-sells-cmd-shells.php"
+      score = 30
+      hash = "b88f050fa69d85af3ff99af90a157435296cbb6e"
+      id = "47df12b4-d202-5520-9c7f-9d0196bc2267"
+   strings:
+      $s1 = "ReactOS Command Processor" wide fullword
+      $s2 = "Copyright (C) 1994-1998 Tim Norman and others" wide fullword
+      $s3 = "Eric Kohl and others" wide fullword
+      $s4 = "ReactOS Operating System" wide fullword
+   condition:
+      uint16(0) == 0x5a4d
+      and all of ($s*)
+      and not filename contains "cmd.exe"
 }

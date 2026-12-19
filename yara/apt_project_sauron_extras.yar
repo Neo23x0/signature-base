@@ -5,6 +5,7 @@ rule APT_Project_Sauron_Scripts {
 		author = "Florian Roth (Nextron Systems)"
 		reference = "https://goo.gl/eFoP4A"
 		date = "2016-08-08"
+    modified = "2026-12-19"
 		id = "575a6f1b-5a4d-5f81-b44a-b7025dbec2a5"
 	strings:
 		$x1 = "local t = w.exec2str(\"regedit "
@@ -19,6 +20,7 @@ rule APT_Project_Sauron_Scripts {
 		$x10 = "cat VirtualEncryptedNetwork.ini|grep"
 		$x11 = "if string.lower(k) == \"securityproviders\" then"
 		$x12 = "exec2str(\"plist b | grep netsvcs\")"
+    $x13 = ".*account.*|.*acct.*|.*domain.*|.*login.*|.*member.*"
 		$x14 = "SAURON_KBLOG_KEY ="
 	condition:
 		1 of them

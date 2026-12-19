@@ -228,6 +228,7 @@ rule SUSP_ASPX_PossibleDropperArtifact_Aug21 {
       reference = "Internal Research"
       author = "Max Altgelt"
       date = "2021-08-23"
+      modified = "2026-12-19"
       score = 60
       id = "52016598-74a1-53d6-812a-40b078ba0bb9"
    strings:
@@ -236,21 +237,102 @@ rule SUSP_ASPX_PossibleDropperArtifact_Aug21 {
       $fp1 = "Page Language=\"java\"" ascii nocase
    condition:
       filesize < 500KB
-      and not uint16(0) == 0x4B50 and not uint16(0) == 0x6152 and not uint16(0) == 0x8b1f  // Exclude ZIP / RAR / GZIP files (can cause FPs when uncompressed)
-      and not uint16(0) == 0x5A4D  // PE
-      and not uint16(0) == 0xCFD0  // OLE
-      and not uint16(0) == 0xC3D4  // PCAP
-      and not uint16(0) == 0x534D  // CAB
-      and all of ($s*) and not 1 of ($fp*) and
-      (
-         ((uint8(0) < 0x20 or uint8(0) > 0x7E  /*non-ASCII*/ ) and uint8(0) != 0x9  /* tab */ and uint8(0) != 0x0D  /* carriage return */ and uint8(0) != 0x0A  /* new line */ and uint8(0) != 0xEF  /* BOM UTF-8 */ )
-         or ((uint8(1) < 0x20 or uint8(1) > 0x7E  /*non-ASCII*/ ) and uint8(1) != 0x9  /* tab */ and uint8(1) != 0x0D  /* carriage return */ and uint8(1) != 0x0A  /* new line */ and uint8(1) != 0xBB  /* BOM UTF-8 */ )
-         or ((uint8(2) < 0x20 or uint8(2) > 0x7E  /*non-ASCII*/ ) and uint8(2) != 0x9  /* tab */ and uint8(2) != 0x0D  /* carriage return */ and uint8(2) != 0x0A  /* new line */ and uint8(2) != 0xBF  /* BOM UTF-8 */ )
-         or ((uint8(3) < 0x20 or uint8(3) > 0x7E  /*non-ASCII*/ ) and uint8(3) != 0x9  /* tab */ and uint8(3) != 0x0D  /* carriage return */ and uint8(3) != 0x0A  /* new line */ )
-         or ((uint8(4) < 0x20 or uint8(4) > 0x7E  /*non-ASCII*/ ) and uint8(4) != 0x9  /* tab */ and uint8(4) != 0x0D  /* carriage return */ and uint8(4) != 0x0A  /* new line */ )
-         or ((uint8(5) < 0x20 or uint8(5) > 0x7E  /*non-ASCII*/ ) and uint8(5) != 0x9  /* tab */ and uint8(5) != 0x0D  /* carriage return */ and uint8(5) != 0x0A  /* new line */ )
-         or ((uint8(6) < 0x20 or uint8(6) > 0x7E  /*non-ASCII*/ ) and uint8(6) != 0x9  /* tab */ and uint8(6) != 0x0D  /* carriage return */ and uint8(6) != 0x0A  /* new line */ )
-         or ((uint8(7) < 0x20 or uint8(7) > 0x7E  /*non-ASCII*/ ) and uint8(7) != 0x9  /* tab */ and uint8(7) != 0x0D  /* carriage return */ and uint8(7) != 0x0A  /* new line */ )
+      and not uint16(0) == 0x4b50  // Exclude ZIP / RAR / GZIP files (can cause FPs when uncompressed)
+      and not uint16(0) == 0x6152  // Exclude ZIP / RAR / GZIP files (can cause FPs when uncompressed)
+      and not uint16(0) == 0x8b1f  // Exclude ZIP / RAR / GZIP files (can cause FPs when uncompressed)
+      and not uint16(0) == 0x5a4d  // PE
+      and not uint16(0) == 0xcfd0  // OLE
+      and not uint16(0) == 0xc3d4  // PCAP
+      and not uint16(0) == 0x534d  // CAB
+      and all of ($s*)
+      and not 1 of ($fp*)
+      and (
+         (
+            (
+               /*non-ASCII*/
+               uint8(0) < 0x20
+               or uint8(0) > 0x7e
+            )
+            and uint8(0) != 0x9  /* tab */
+            and uint8(0) != 0xd  /* carriage return */
+            and uint8(0) != 0xa  /* new line */
+            and uint8(0) != 0xef  /* BOM UTF-8 */
+         )
+         or (
+            (
+               /*non-ASCII*/
+               uint8(1) < 0x20
+               or uint8(1) > 0x7e
+            )
+            and uint8(1) != 0x9  /* tab */
+            and uint8(1) != 0xd  /* carriage return */
+            and uint8(1) != 0xa  /* new line */
+            and uint8(1) != 0xbb  /* BOM UTF-8 */
+         )
+         or (
+            (
+               /*non-ASCII*/
+               uint8(2) < 0x20
+               or uint8(2) > 0x7e
+            )
+            and uint8(2) != 0x9  /* tab */
+            and uint8(2) != 0xd  /* carriage return */
+            and uint8(2) != 0xa  /* new line */
+            and uint8(2) != 0xbf  /* BOM UTF-8 */
+         )
+         or (
+            (
+               /*non-ASCII*/
+               uint8(3) < 0x20
+               or uint8(3) > 0x7e
+            )
+            and uint8(3) != 0x9  /* tab */
+            and uint8(3) != 0xd  /* carriage return */
+            and uint8(3) != 0xa  /* new line */
+            and uint8(3) != 0xef  /* double BOM UTF-8 */
+         )
+         or (
+            (
+               /*non-ASCII*/
+               uint8(4) < 0x20
+               or uint8(4) > 0x7e
+            )
+            and uint8(4) != 0x9  /* tab */
+            and uint8(4) != 0xd  /* carriage return */
+            and uint8(4) != 0xa  /* new line */
+            and uint8(4) != 0xbb  /* double BOM UTF-8 */
+         )
+         or (
+            (
+               /*non-ASCII*/
+               uint8(5) < 0x20
+               or uint8(5) > 0x7e
+            )
+            and uint8(5) != 0x9  /* tab */
+            and uint8(5) != 0xd  /* carriage return */
+            and uint8(5) != 0xa  /* new line */
+            and uint8(5) != 0xbf  /* double BOM UTF-8 */
+         )
+         or (
+            (
+               /*non-ASCII*/
+               uint8(6) < 0x20
+               or uint8(6) > 0x7e
+            )
+            and uint8(6) != 0x9  /* tab */
+            and uint8(6) != 0xd  /* carriage return */
+            and uint8(6) != 0xa  /* new line */
+         )
+         or (
+            (
+               /*non-ASCII*/
+               uint8(7) < 0x20
+               or uint8(7) > 0x7e
+            )
+            and uint8(7) != 0x9  /* tab */
+            and uint8(7) != 0xd  /* carriage return */
+            and uint8(7) != 0xa  /* new line */
+         )
       )
 }
 

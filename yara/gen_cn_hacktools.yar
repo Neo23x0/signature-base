@@ -1455,12 +1455,13 @@ rule Tools_scan {
 		author = "Florian Roth (Nextron Systems)"
 		reference = "http://tools.zjqhr.com/"
 		date = "2015-06-13"
+    modified = "2026-12-19"
 		hash = "c580a0cc41997e840d2c0f83962e7f8b636a5a13"
 		id = "4601d4d0-2b7e-5937-87b6-df80ab373752"
 	strings:
 		$s2 = "Shanlu Studio" fullword wide
-		$s3 = "_AutoAttackMain" fullword ascii
-		$s4 = "_frmIpToAddr" fullword ascii
+		$s3 = "_AutoAttackMain" ascii
+		$s4 = "_frmIpToAddr" ascii
 	condition:
 		uint16(0) == 0x5a4d and filesize < 3000KB and all of them
 }

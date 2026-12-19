@@ -5,6 +5,7 @@ rule HKTL_EXPL_WIN_PS1_BadSuccessor_May25 {
       author = "Florian Roth"
       reference = "https://www.akamai.com/blog/security-research/abusing-dmsa-for-privilege-escalation-in-active-directory"
       date = "2025-05-22"
+      modified = "2026-12-19"
       score = 75
       id = "4f6ff5ff-831a-520c-8bc5-6fec5e65f9de"
    strings:

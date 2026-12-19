@@ -23,6 +23,7 @@ rule APT_MAL_Gopuram_Backdoor_Apr23 {
       reference = "https://securelist.com/gopuram-backdoor-deployed-through-3cx-supply-chain-attack/109344/"
       description = "Detects Gopuram backdoor"
       date = "2023-02-24"
+      modified = "2026-12-19"
       hash1 = "beb775af5196f30e0ee021790a4978ca7a7ac2a7cf970a5a620ffeb89cc60b2c"
       hash2 = "97b95b4a5461f950e712b82783930cb2a152ec0288c00a977983ca7788342df7"
       score = 80
@@ -35,7 +36,7 @@ rule APT_MAL_Gopuram_Backdoor_Apr23 {
       $opa2 = { 48 89 B4 24 ?? ?? ?? ?? 44 8D 43 ?? 33 D2 48 89 BC 24 ?? ?? ?? ?? 4C 89 B4 24 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 4C 24 ?? E8 ?? ?? ?? ?? 48 8B 4C 24 ?? 45 33 C0 33 D2 8B F8 E8 ?? ?? ?? ?? 8D 4F ?? E8 ?? ?? ?? ?? 4C 8B 4C 24 ?? 44 8D 43 ?? 48 8B C8 8B D7 48 8B F0 44 8B F7 E8 ?? ?? ?? ?? 48 8B 4C 24 ?? E8  } // read file content
    condition:
       ( uint16(0) == 0x5A4D and filesize < 2MB
-        and pe.characteristics & pe.DLL and 1 of ($x*)
+        and pe.characteristics & pe.DLL == 0x2000 and 1 of ($x*)
       )
       or all of ($opa*)
 }
