@@ -696,10 +696,11 @@ rule FreeVersion_debug {
 		author = "Florian Roth (Nextron Systems)"
 		reference = "http://tools.zjqhr.com/"
 		date = "2015-06-13"
+    modified = "2026-12-20"
 		hash = "d11e6c6f675b3be86e37e50184dadf0081506a89"
 		id = "2d69a39a-0da5-56ca-87a5-9116dea6c950"
 	strings:
-		$s0 = "c:\\Documents and Settings\\Administrator\\" ascii
+		$s0 = "\\Documents and Settings\\Administrator\\" ascii
 		$s1 = "Got WMI process Pid: %d" ascii
 		$s2 = "This exploit will execute" ascii
 		$s6 = "Found token %s " ascii

@@ -1,34 +1,54 @@
-rule OSX_backdoor_EvilOSX {
-    meta:
-        description = "EvilOSX MacOS/OSX backdoor"
-        author = "John Lambert @JohnLaTwC"
-        reference = "https://github.com/Marten4n6/EvilOSX, https://twitter.com/JohnLaTwC/status/966139336436498432"
-        date = "2018-02-23"
-        hash = "89e5b8208daf85f549d9b7df8e2a062e47f15a5b08462a4224f73c0a6223972a"
+rule OSX_backdoor_EvilOSX_1 {
+   meta:
+      description = "Detects strings used in EvilOSX MacOS/OSX backdoor"
+      author = "John Lambert @JohnLaTwC, modified by Tim Rauch"
+      reference = "https://github.com/Marten4n6/EvilOSX, https://twitter.com/JohnLaTwC/status/966139336436498432"
+      date = "2025-09-25"
+      modified = "2026-12-20"
+      score = 80
+      id = "348d0e76-9fd6-484b-945f-e88b3a0e5574"
+      hash = "a94b19bbc1ca667c866e63ca2381570f9df49ea51052e51a8555117760a5efa8"
+   strings:
+      $a1 = "import base64" ascii fullword
+      $a2 = "b64decode" ascii fullword
+      //strings present in decoded python script:
 
-        id = "6940e355-53d2-51e3-afd0-13303a311e9a"
-    strings:
-        $h1 = "#!/usr/bin/env"
-        $s0 = "import base64" fullword ascii
-        $s1 = "b64decode" fullword ascii
+      $x1 = "EvilOSX" ascii fullword
+      $x2 = "get_launch_agent_directory" ascii fullword
+   condition:
+      uint32(0) == 0x752f2123
+      and filesize < 30720
+      and 1 of ($a*)
+      and 1 of ($x*)
+}
 
-        //strings present in decoded python script:
-        $x0 = "EvilOSX" fullword ascii
-        $x1 = "get_launch_agent_directory" fullword ascii
+rule OSX_backdoor_EvilOSX_2 {
+   meta:
+      description = "Detects strings used in EvilOSX MacOS/OSX backdoor"
+      author = "John Lambert @JohnLaTwC, modified by Tim Rauch"
+      reference = "https://github.com/Marten4n6/EvilOSX, https://twitter.com/JohnLaTwC/status/966139336436498432"
+      date = "2025-09-25"
+      score = 80
+      id = "6940e355-53d2-51e3-afd0-13303a311e9a"
+      hash = "89e5b8208daf85f549d9b7df8e2a062e47f15a5b08462a4224f73c0a6223972a"
+   strings:
+      $sa1 = "AHYAaQBsAE8AUwBYA" ascii wide
+      $sa2 = "dmlsT1NY" ascii wide
+      $sa3 = "RQB2AGkAbABPAFMAWA" ascii wide
+      $sa4 = "RXZpbE9TW" ascii wide
+      $sa5 = "UAdgBpAGwATwBTAFgA" ascii wide
+      $sa6 = "V2aWxPU1" ascii wide
+      //get_launch_agent_directory
 
-        //Base64 encoded versions of these strings
-        //EvilOSX
-        $enc_x0 = /(AHYAaQBsAE8AUwBYA|dmlsT1NY|RQB2AGkAbABPAFMAWA|RXZpbE9TW|UAdgBpAGwATwBTAFgA|V2aWxPU1)/ ascii
-
-        //get_launch_agent_directory
-        $enc_x1 = /(AGUAdABfAGwAYQB1AG4AYwBoAF8AYQBnAGUAbgB0AF8AZABpAHIAZQBjAHQAbwByAHkA|cAZQB0AF8AbABhAHUAbgBjAGgAXwBhAGcAZQBuAHQAXwBkAGkAcgBlAGMAdABvAHIAeQ|dldF9sYXVuY2hfYWdlbnRfZGlyZWN0b3J5|Z2V0X2xhdW5jaF9hZ2VudF9kaXJlY3Rvcn|ZwBlAHQAXwBsAGEAdQBuAGMAaABfAGEAZwBlAG4AdABfAGQAaQByAGUAYwB0AG8AcgB5A|ZXRfbGF1bmNoX2FnZW50X2RpcmVjdG9ye)/ ascii
-
-    condition:
-        uint32(0) == 0x752f2123
-        and $h1 at 0
-        and filesize < 30KB
-        and all of ($s*)
-        and
-            1 of ($x*)
-            or 1 of ($enc_x*)
+      $sb1 = "AGUAdABfAGwAYQB1AG4AYwBoAF8AYQBnAGUAbgB0AF8AZABpAHIAZQBjAHQAbwByAHkA" ascii wide
+      $sb2 = "cAZQB0AF8AbABhAHUAbgBjAGgAXwBhAGcAZQBuAHQAXwBkAGkAcgBlAGMAdABvAHIAeQ" ascii wide
+      $sb3 = "dldF9sYXVuY2hfYWdlbnRfZGlyZWN0b3J5" ascii wide
+      $sb4 = "Z2V0X2xhdW5jaF9hZ2VudF9kaXJlY3Rvcn" ascii wide
+      $sb5 = "ZwBlAHQAXwBsAGEAdQBuAGMAaABfAGEAZwBlAG4AdABfAGQAaQByAGUAYwB0AG8AcgB5A" ascii wide
+      $sb6 = "ZXRfbGF1bmNoX2FnZW50X2RpcmVjdG9ye" ascii wide
+   condition:
+      uint32(0) == 0x752f2123
+      and filesize < 30720
+      and 1 of ($sa*)
+      and 1 of ($sb*)
 }

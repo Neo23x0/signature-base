@@ -4,6 +4,7 @@ rule EXPL_SignDrop_CLFS_LPE_Nov26 {
       description = "Detects SignDrop (SigDrop.exe), a Windows local privilege escalation exploit by Nightmare-Eclipse (MSNightmare) that abuses the CLFS authentication mitigation. It coerces Microsoft Defender via the signature update RPC into creating a CLFS authentication file (.cnpf) as SYSTEM, redirected to C:\\Program Files\\Common Files\\microsoft shared\\ink\\hid.dll, and then gets that DLL loaded on the UAC secure desktop."
       author = "Florian Roth"
       date = "2026-11-13"
+      modified = "2026-12-20"
       reference = "https://github.com/MSNightmare/SignDrop"
       score = 80
       id = "2d03e489-db2c-5688-8f41-87b03f9ae4ca"
@@ -21,7 +22,6 @@ rule EXPL_SignDrop_CLFS_LPE_Nov26 {
       $s5 = "MpEngine.dll" wide fullword
       $s6 = "Failed to create bait file, error : 0x%0.8X" ascii
       $s7 = "This machine is not vulnerable." ascii
-      $s8 = "\\Program Files\\Common Files\\microsoft shared\\ink" wide
    condition:
       uint16(0) == 0x5a4d
       and filesize < 10MB

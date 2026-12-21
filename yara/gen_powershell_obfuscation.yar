@@ -60,16 +60,18 @@ rule SUSP_OBFUSC_PowerShell_True_Jun20_1 {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://github.com/corneacristian/mimikatz-bypass/"
       date = "2020-06-27"
+      modified = "2026-12-21"
       score = 75
       id = "e9bb870b-ad72-57d3-beff-2f84a81490eb"
    strings:
-      $ = "${t`rue}" ascii nocase
-      $ = "${tr`ue}" ascii nocase
-      $ = "${tru`e}" ascii nocase
-      $ = "${t`ru`e}" ascii nocase
-      $ = "${tr`u`e}" ascii nocase
-      $ = "${t`r`ue}" ascii nocase
-      $ = "${t`r`u`e}" ascii nocase
+      $ = "${t`rue}" ascii wide nocase
+      $ = "${tr`ue}" ascii wide nocase
+      $ = "${tru`e}" ascii wide nocase
+      $ = "${t`ru`e}" ascii wide nocase
+      $ = "${tr`u`e}" ascii wide nocase
+      $ = "${t`r`ue}" ascii wide nocase
+      $ = "${t`r`u`e}" ascii wide nocase
    condition:
-      filesize < 6000KB and 1 of them
+      filesize < 6144000
+      and 1 of them
 }

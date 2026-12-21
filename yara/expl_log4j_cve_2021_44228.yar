@@ -219,5 +219,5 @@ rule SUSP_JDNIExploit_Error_Indicators_Dec21_1 {
    strings:
       $x1 = "FATAL log4j - Message: BadAttributeValueException: "
    condition:
-      1 of them
+      $x1
 }

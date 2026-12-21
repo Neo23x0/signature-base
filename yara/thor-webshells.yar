@@ -4591,16 +4591,18 @@ rule shells_PHP_wso {
 
 rule backdoor1_php {
    meta:
-      description = "Semi-Auto-generated  - file backdoor1.php.txt"
+      description = "Semi-Auto-generated - file backdoor1.php.txt"
       author = "Neo23x0 Yara BRG + customization by Stefan -dfate- Molls"
       hash = "e1adda1f866367f52de001257b4d6c98"
       id = "89f44a1c-8a42-58f6-9308-371f4e652bff"
+      date = "2014-03-29"
+      modified = "2026-12-21"
    strings:
       $s1 = "echo \"[DIR] <A HREF=\\\"\".$_SERVER['PHP_SELF'].\"?rep=\".realpath($rep.\".."
       $s2 = "class backdoor {"
       $s4 = "echo \"<a href=\\\"\".$_SERVER['PHP_SELF'].\"?copy=1\\\">Copier un fichier</a> <"
    condition:
-      1 of them
+      filesize < 1048576 and 1 of them
 }
 
 rule elmaliseker_asp {
@@ -4609,13 +4611,15 @@ rule elmaliseker_asp {
       author = "Neo23x0 Yara BRG + customization by Stefan -dfate- Molls"
       hash = "b32d1730d23a660fd6aa8e60c3dc549f"
       id = "7ecf3d5c-be91-579e-905b-5f2ad03a0e42"
+      date = "2014-04-29"
+      modified = "2026-12-21"
    strings:
       $s0 = "if Int((1-0+1)*Rnd+0)=0 then makeEmail=makeText(8) & \"@\" & makeText(8) & \".\""
       $s1 = "<form name=frmCMD method=post action=\"<%=gURL%>\">"
       $s2 = "dim zombie_array,special_array"
       $s3 = "http://vnhacker.org"
    condition:
-      1 of them
+      filesize < 1048576 and 1 of them
 }
 
 rule indexer_asp {
@@ -6197,11 +6201,12 @@ rule WebShell_PHP_Backdoor_2 {
       old_rule_name = "WebShell_php_backdoor"
       hash = "b190c03af4f3fb52adc20eb0f5d4d151020c74fe"
       id = "65e1305b-4fc7-5885-b3df-92846bb57fe3"
+      date = "2014-04-06"
+      modified = "2026-12-20"
    strings:
       $s5 = "http://<? echo $SERVER_NAME.$REQUEST_URI; ?>?d=/etc on *nix" fullword
-      $s6 = "// a simple php backdoor | coded by z0mbie [30.08.03] | http://freenet.am/~zombi"
+      $s6 = "// a simple php backdoor | coded by z0mbie"
       $s11 = "if(!isset($_REQUEST['dir'])) die('hey,specify directory!');" fullword
-      $s13 = "else echo \"<a href='$PHP_SELF?f=$d/$dir'><font color=black>\";" fullword
       $s15 = "<pre><form action=\"<? echo $PHP_SELF; ?>\" METHOD=GET >execute command: <input "
    condition:
       1 of them
@@ -6648,12 +6653,12 @@ rule WebShell_php_webshells_cpanel {
       author = "Florian Roth (Nextron Systems)"
       hash = "433dab17106b175c7cf73f4f094e835d453c0874"
       id = "ea48bfe9-3446-4e0e-80f8-ebef8d3d963a"
+      date = "2014-04-06"
+      modified = "2026-12-21"
    strings:
-      $s0 = "function ftp_check($host,$user,$pass,$timeout){" fullword
       $s3 = "curl_setopt($ch, CURLOPT_URL, \"http://$host:2082\");" fullword
       $s4 = "[ user@alturks.com ]# info<b><br><font face=tahoma><br>" fullword
-      $s12 = "curl_setopt($ch, CURLOPT_FTPLISTONLY, 1);" fullword
-      $s13 = "Powerful tool , ftp and cPanel brute forcer , php 5.2.9 safe_mode & open_basedir"
+      $s13 = "Powerful tool , ftp and cPanel brute forcer , php"
       $s20 = "<br><b>Please enter your USERNAME and PASSWORD to logon<br>" fullword
    condition:
       2 of them
@@ -6882,6 +6887,8 @@ rule WebShell_WinX_Shell_2 {
       old_rule_name = "WebShell_WinX_Shell"
       hash = "a94d65c168344ad9fa406d219bdf60150c02010e"
       id = "ebad4f2e-96c3-5cb7-b228-de3a6a39ae55"
+      date = "2014-04-06"
+      modified = "2026-12-21"
    strings:
       $s4 = "// It's simple shell for all Win OS." fullword
       $s5 = "//------- [netstat -an] and [ipconfig] and [tasklist] ------------" fullword
@@ -6889,7 +6896,7 @@ rule WebShell_WinX_Shell_2 {
       $s13 = "// Created by greenwood from n57" fullword
       $s20 = " if (is_uploaded_file($userfile)) {" fullword
    condition:
-      3 of them
+      1 of them
 }
 
 rule WebShell_PHANTASMA {
@@ -7043,12 +7050,13 @@ rule WebShell_go_shell {
       author = "Florian Roth (Nextron Systems)"
       hash = "3dd85981bec33de42c04c53d081c230b5fc0e94f"
       id = "63eaf530-050a-5db7-8885-d4a1e86d62de"
+      date = "2014-04-06"
+      modified = "2026-12-20"
    strings:
       $s0 = "#change this password; for power security - delete this file =)" fullword
       $s2 = "if (!defined$param{cmd}){$param{cmd}=\"ls -la\"};" fullword
       $s11 = "open(FILEHANDLE, \"cd $param{dir}&&$param{cmd}|\");" fullword
       $s12 = "print << \"[kalabanga]\";" fullword
-      $s13 = "<title>GO.cgi</title>" fullword
    condition:
       1 of them
 }
@@ -7078,9 +7086,11 @@ rule WebShell_webshells_zehir4 {
       hash = "788928ae87551f286d189e163e55410acbb90a64"
       score = 55
       id = "e618c0af-f048-4fc8-b4aa-e331eb3b0edf"
+      date = "2014-04-06"
+      modified = "2026-12-21"
    strings:
       $s0 = "frames.byZehir.document.execCommand(command, false, option);" fullword
-      $s8 = "response.Write \"<title>ZehirIV --> Powered By Zehir &lt;zehirhacker@hotmail.com"
+      $s8 = "response.Write \"<title>ZehirIV --> Powered By"
    condition:
       1 of them
 }
@@ -7092,12 +7102,14 @@ rule WebShell_zehir4_asp_php {
       author = "Florian Roth (Nextron Systems)"
       hash = "1d9b78b5b14b821139541cc0deb4cbbd994ce157"
       id = "7a849bc6-fff5-5bb6-aff7-660889fd077b"
+      date = "2014-04-06"
+      modified = "2026-12-21"
    strings:
-      $s4 = "response.Write \"<title>zehir3 --> powered by zehir &lt;zehirhacker@hotmail.com&"
+      $s4 = "response.Write \"<title>zehir3"
       $s11 = "frames.byZehir.document.execCommand("
       $s15 = "frames.byZehir.document.execCommand(co"
    condition:
-      2 of them
+      1 of them
 }
 
 rule WebShell_php_webshells_lostDC {
@@ -7105,16 +7117,17 @@ rule WebShell_php_webshells_lostDC {
       description = "PHP Webshells Github Archive - file lostDC.php"
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
       author = "Florian Roth (Nextron Systems)"
+      date = "2014-04-06"
+      modified = "2026-12-20"
       hash = "d54fe07ea53a8929620c50e3a3f8fb69fdeb1cde"
       id = "5cc80674-daf1-4384-b737-54a9cec814e0"
    strings:
       $s0 = "$info .= '[~]Server: ' .$_SERVER['HTTP_HOST'] .'<br />';" fullword
-      $s4 = "header ( \"Content-Description: Download manager\" );" fullword
       $s5 = "print \"<center>[ Generation time: \".round(getTime()-startTime,4).\" second"
       $s9 = "if (mkdir($_POST['dir'], 0777) == false) {" fullword
       $s12 = "$ret = shellexec($command);" fullword
    condition:
-      2 of them
+      1 of them
 }
 
 rule WebShell_CasuS_1_5 {
@@ -7452,14 +7465,13 @@ rule WebShell__CrystalShell_v_1_sosyete_stres {
       hash1 = "e32405e776e87e45735c187c577d3a4f98a64059"
       hash2 = "03f88f494654f2ad0361fb63e805b6bbfc0c86de"
       id = "774f7f4c-724a-5eb0-b5de-44b389fd593d"
+      date = "2014-04-06"
+      modified = "2026-12-21"
    strings:
       $s1 = "A:visited { COLOR:blue; TEXT-DECORATION: none}" fullword
-      $s4 = "A:active {COLOR:blue; TEXT-DECORATION: none}" fullword
       $s11 = "scrollbar-darkshadow-color: #101842;" fullword
       $s15 = "<a bookmark=\"minipanel\">" fullword
       $s16 = "background-color: #EBEAEA;" fullword
-      $s18 = "color: #D5ECF9;" fullword
-      $s19 = "<center><TABLE style=\"BORDER-COLLAPSE: collapse\" height=1 cellSpacing=0 border"
    condition:
       all of them
 }
@@ -7768,7 +7780,7 @@ rule hkshell_hkshell {
       $s2 = "Cur3ntV7sion"
       $s3 = "Explorer8"
    condition:
-      all of them
+      2 of them
 }
 
 rule iMHaPFtp {
@@ -8308,13 +8320,15 @@ rule byshell063_ntboot {
       author = "Florian Roth (Nextron Systems)"
       hash = "99b5f49db6d6d9a9faeffb29fd8e6d8c"
       id = "7d1f39f6-04f1-51ee-b125-c35af8ae4c0c"
+      date = "2014-04-07"
+      modified = "2026-12-21"
    strings:
       $s0 = "SYSTEM\\CurrentControlSet\\Services\\NtBoot"
       $s1 = "Failure ... Access is Denied !"
       $s2 = "Dumping Description to Registry..."
       $s3 = "Opening Service .... Failure !"
    condition:
-      all of them
+      3 of them
 }
 
 rule FSO_s_casus15_2 {
@@ -8896,11 +8910,13 @@ rule FSO_s_EFSO_2 {
       author = "Florian Roth (Nextron Systems)"
       hash = "a341270f9ebd01320a7490c12cb2e64c"
       id = "e88d324c-1dee-5b07-b528-cf760e3ee7a6"
+      date = "2014-04-07"
+      modified = "2026-12-21"
    strings:
       $s0 = ";!+/DRknD7+.\\mDrC(V+kcJznndm\\f|nzKuJb'r@!&0KUY@*Jb@#@&Xl\"dKVcJ\\CslU,),@!0KxD~mKV"
       $s4 = "\\co!VV2CDtSJ'E*#@#@&mKx/DP14lM/nY{JC81N+6LtbL3^hUWa;M/OE-AXX\"b~/fAs!u&9|J\\grKp\"j"
    condition:
-      all of them
+      1 of them
 }
 
 rule thelast_index3 {
@@ -9881,6 +9897,7 @@ rule Webshell_r57shell_2 {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://github.com/nikicat/web-malware-collection"
       date = "2016-01-11"
+      modified = "2026-12-21"
       score = 70
       hash1 = "e46777e5f1ac1652db3ce72dd0a2475ea515b37a737fffd743126772525a47e6"
       hash2 = "aa957ca4154b7816093d667873cf6bdaded03f820e84d8f1cd5ad75296dd5d4d"
@@ -9897,10 +9914,11 @@ rule Webshell_r57shell_2 {
       hash13 = "ef74644065925aa8d64913f5f124fe73d8d289d5f019a104bf5f56689f49ba92"
       id = "f2298430-1eff-5ed2-abee-3b26b36d16b7"
    strings:
-      $s1 = "$connection = @ftp_connect($ftp_server,$ftp_port,10);" fullword ascii
-      $s2 = "echo $lang[$language.'_text98'].$suc.\"\\r\\n\";" fullword ascii
+      $s1 = "$connection = @ftp_connect($ftp_server,$ftp_port,10);" ascii fullword
+      $s2 = "echo $lang[$language.'_text98'].$suc.\"\\r\\n\";" ascii fullword
    condition:
-      filesize < 900KB and all of them
+      filesize < 921600
+      and all of them
 }
 
 rule Webshell_27_9_acid_c99_locus7s {

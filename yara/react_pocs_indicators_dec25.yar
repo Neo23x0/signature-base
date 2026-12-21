@@ -128,12 +128,15 @@ rule EXPL_SUSP_JS_Exploitation_Payloads_Dec25 {
       author = "Florian Roth"
       reference = "https://www.greynoise.io/blog/cve-2025-55182-react2shell-opportunistic-exploitation-in-the-wild-what-the-greynoise-observation-grid-is-seeing-so-far"
       date = "2025-12-06"
+      modified = "2026-12-21"
       score = 70
       id = "91220a9b-bb97-5fdf-b14d-fac36d6bed3a"
    strings:
       $a1 = "process.mainModule.require('child_process')"
 
       $x1 = ".execSync('powershell -enc SQBFAFgAIAA"
+      $x2 = ").DownloadString(" ascii wide base64
+      $x3 = "IEX (New-Object " ascii wide base64
 
       $sa1 = ".execSync('powershell"
       $sa2 = ".execSync('curl "
@@ -149,9 +152,6 @@ rule EXPL_SUSP_JS_Exploitation_Payloads_Dec25 {
       $sb08 = " | sh"
       $sb09 = "|bash"
       $sb10 = "|sh"
-
-      $sc1 = ").DownloadString(" ascii wide base64
-      $sc2 = "IEX (New-Object " ascii wide base64
    condition:
       $a1
       and (
@@ -160,6 +160,5 @@ rule EXPL_SUSP_JS_Exploitation_Payloads_Dec25 {
             1 of ($sa*)
             and 1 of ($sb*)
          )
-         or 1 of ($sc*)
       )
 }

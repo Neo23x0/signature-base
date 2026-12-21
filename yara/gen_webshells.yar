@@ -924,7 +924,7 @@ rule WEBSHELL_PHP_Generic_Eval
         id = "79cfbd88-f6f7-5cba-a325-0a99962139ca"
     strings:
         // new: eval($GLOBALS['_POST'
-        $geval = /\b(exec|shell_exec|passthru|system|popen|proc_open|pcntl_exec|eval|assert)[\t ]{0,300}(\(base64_decode)?(\(stripslashes)?[\t ]{0,300}(\(trim)?[\t ]{0,300}\(\$(_POST|_GET|_REQUEST|_SERVER\s?\[['"]HTTP_|GLOBALS\[['"]_(POST|GET|REQUEST))/ wide ascii
+        $geval = /\b(exec|shell_exec|passthru|system|popen|proc_open|pcntl_exec|eval|assert)[\t ]{0,500}(\(base64_decode)?(\(stripslashes)?[\t ]{0,500}(\(trim)?[\t ]{0,500}\(\$(_POST|_GET|_REQUEST|_SERVER\s?\[['"]HTTP_|GLOBALS\[['"]_(POST|GET|REQUEST))/ wide ascii
 
         //strings from private rule php_false_positive
         // try to use only strings which would be flagged by themselves as suspicious by other rules, e.g. eval
@@ -944,11 +944,19 @@ rule WEBSHELL_PHP_Generic_Eval
         // Log files
         $gfp_3 = " GET /"
         $gfp_4 = " POST /"
+
+        $md = "\n```"  // markdown
     condition:
-        filesize < 300KB and not (
-            any of ( $gfp* )
-        )
-        and $geval
+      filesize < 300KB
+      and not (
+         any of ($gfp*)
+      )
+      and not (
+         $md  // exclude markdown
+         and uint16(0) != 0x3F3C  // markdown inside PHP
+         and uint16(0) != 0x2A2F  // markdown in JS comment
+      )
+      and $geval
 }
 
 rule WEBSHELL_PHP_Double_Eval_Tiny
@@ -5092,7 +5100,7 @@ rule WEBSHELL_ASP_Runtime_Compile : FILE {
         author = "Arnim Rupp (https://github.com/ruppde)"
         reference = "https://github.com/antonioCoco/SharPyShell"
         date = "2021/01/11"
-        modified = "2023-04-05"
+        modified = "2026-12-20"
         score = 75
         hash = "e826c4139282818d38dcccd35c7ae6857b1d1d01"
         hash = "e20e078d9fcbb209e3733a06ad21847c5c5f0e52"
@@ -5105,7 +5113,7 @@ rule WEBSHELL_ASP_Runtime_Compile : FILE {
         hash = "8ce4eaf111c66c2e6c08a271d849204832713f8b66aceb5dadc293b818ccca9e"
         id = "5da9318d-f542-5603-a111-5b240f566d47"
     strings:
-        $payload_reflection1 = "System" fullword nocase wide ascii
+        $payload_reflection1 = "System." nocase wide ascii
         $payload_reflection2 = "Reflection" fullword nocase wide ascii
         $payload_reflection3 = "Assembly" fullword nocase wide ascii
         $payload_load_reflection1 = /[."']Load\b/ nocase wide ascii
@@ -5185,187 +5193,182 @@ rule WEBSHELL_ASP_Runtime_Compile : FILE {
         )
 }
 
-rule WEBSHELL_ASP_SQL
-{
-    meta:
-        description = "ASP webshell giving SQL access. Might also be a dual use tool."
-        license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
-        author = "Arnim Rupp (https://github.com/ruppde)"
-        reference = "Internal Research"
-        score = 75
-        date = "2021/03/14"
-        modified = "2023-07-05"
-        hash = "216c1dd950e0718e35bc4834c5abdc2229de3612"
-        hash = "ffe44e9985d381261a6e80f55770833e4b78424bn"
-        hash = "3d7cd32d53abc7f39faed133e0a8f95a09932b64"
-        hash = "f19cc178f1cfad8601f5eea2352cdbd2d6f94e7e"
-        hash = "cafc4ede15270ab3f53f007c66e82627a39f4d0f"
+rule EXT_WEBSHELL_ASP_SQL {
+   meta:
+      description = "ASP webshell giving SQL access. Might also be a dual use tool."
+      license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
+      author = "Arnim Rupp (https://github.com/ruppde)"
+      reference = "Internal Research"
+      score = 75
+      date = "2021-03-14"
+      modified = "2026-12-21"
+      hash = "216c1dd950e0718e35bc4834c5abdc2229de3612"
+      hash = "ffe44e9985d381261a6e80f55770833e4b78424b"
+      hash = "3d7cd32d53abc7f39faed133e0a8f95a09932b64"
+      hash = "f19cc178f1cfad8601f5eea2352cdbd2d6f94e7e"
+      hash = "cafc4ede15270ab3f53f007c66e82627a39f4d0f"
+      id = "e534dcb9-40ab-544f-ae55-89fb21c422e9"
+   strings:
+      $sql1 = "SqlConnection" fullword wide ascii
+      $sql2 = "SQLConnection" fullword wide ascii
+      $sql3 = "System." wide ascii
+      $sql4 = ".Data." wide ascii
+      $sql5 = "SqlClient" fullword wide ascii
+      $sql6 = "SQLClient" fullword wide ascii
+      $sql7 = "Open" fullword wide ascii
+      $sql8 = "SqlCommand" fullword wide ascii
+      $sql9 = "SQLCommand" fullword wide ascii
 
-        id = "e534dcb9-40ab-544f-ae55-89fb21c422e9"
-    strings:
-        $sql1 = "SqlConnection" fullword wide ascii
-        $sql2 = "SQLConnection" fullword wide ascii
-        $sql3 = "System" fullword wide ascii
-        $sql4 = "Data" fullword wide ascii
-        $sql5 = "SqlClient" fullword wide ascii
-        $sql6 = "SQLClient" fullword wide ascii
-        $sql7 = "Open" fullword wide ascii
-        $sql8 = "SqlCommand" fullword wide ascii
-        $sql9 = "SQLCommand" fullword wide ascii
+      $o_sql1 = "SQLOLEDB" fullword wide ascii
+      $o_sql2 = "CreateObject" fullword wide ascii
+      $o_sql3 = "open" fullword wide ascii
 
-        $o_sql1 = "SQLOLEDB" fullword wide ascii
-        $o_sql2 = "CreateObject" fullword wide ascii
-        $o_sql3 = "open" fullword wide ascii
+      $a_sql1 = "ADODB.Connection" fullword wide ascii
+      $a_sql2 = "adodb.connection" fullword wide ascii
+      $a_sql3 = "CreateObject" fullword wide ascii
+      $a_sql4 = "createobject" fullword wide ascii
+      $a_sql5 = "open" fullword wide ascii
 
-        $a_sql1 = "ADODB.Connection" fullword wide ascii
-        $a_sql2 = "adodb.connection" fullword wide ascii
-        $a_sql3 = "CreateObject" fullword wide ascii
-        $a_sql4 = "createobject" fullword wide ascii
-        $a_sql5 = "open" fullword wide ascii
+      $c_sql1 = "System.Data.SqlClient" fullword wide ascii
+      $c_sql2 = "sqlConnection" fullword wide ascii
+      $c_sql3 = "open" fullword wide ascii
 
-        $c_sql1 = "System.Data.SqlClient" fullword wide ascii
-        $c_sql2 = "sqlConnection" fullword wide ascii
-        $c_sql3 = "open" fullword wide ascii
+      $sus1 = "shell" fullword nocase wide ascii
+      $sus2 = "xp_cmdshell" fullword nocase wide ascii
+      $sus3 = "aspxspy" fullword nocase wide ascii
+      $sus4 = "_KillMe" wide ascii
+      $sus5 = "cmd.exe" fullword wide ascii
+      $sus6 = "cmd /c" fullword wide ascii
+      $sus7 = "net user" fullword wide ascii
+      $sus8 = "\\x2D\\x3E\\x7C" wide ascii
+      $sus9 = "Hacker" fullword wide ascii
+      $sus10 = "hacker" fullword wide ascii
+      $sus11 = "HACKER" fullword wide ascii
+      $sus12 = "webshell" wide ascii
+      $sus13 = "equest[\"sql\"]" wide ascii
+      $sus14 = "equest(\"sql\")" wide ascii
+      $sus15 = { e5 bc 80 e5 a7 8b e5 af bc e5 }
+      $sus16 = "\"sqlCommand\"" wide ascii
+      $sus17 = "\"sqlcommand\"" wide ascii
 
-        $sus1 = "shell" fullword nocase wide ascii
-        $sus2 = "xp_cmdshell" fullword nocase wide ascii
-        $sus3 = "aspxspy" fullword nocase wide ascii
-        $sus4 = "_KillMe" wide ascii
-        $sus5 = "cmd.exe" fullword wide ascii
-        $sus6 = "cmd /c" fullword wide ascii
-        $sus7 = "net user" fullword wide ascii
-        $sus8 = "\\x2D\\x3E\\x7C" wide ascii
-        $sus9 = "Hacker" fullword wide ascii
-        $sus10 = "hacker" fullword wide ascii
-        $sus11 = "HACKER" fullword wide ascii
-        $sus12 = "webshell" wide ascii
-        $sus13 = "equest[\"sql\"]" wide ascii
-        $sus14 = "equest(\"sql\")" wide ascii
-        $sus15 = { e5 bc 80 e5 a7 8b e5 af bc e5 }
-        $sus16 = "\"sqlCommand\"" wide ascii
-        $sus17 = "\"sqlcommand\"" wide ascii
+      //$slightly_sus1 = "select * from " wide ascii
+      //$slightly_sus2 = "SELECT * FROM " wide ascii
+      $slightly_sus3 = "SHOW COLUMNS FROM " wide ascii
+      $slightly_sus4 = "show columns from " wide ascii
 
-        //$slightly_sus1 = "select * from " wide ascii
-        //$slightly_sus2 = "SELECT * FROM " wide ascii
-        $slightly_sus3 = "SHOW COLUMNS FROM " wide ascii
-        $slightly_sus4 = "show columns from " wide ascii
+      //strings from private rule capa_asp
+      $tagasp_short1 = /<%[^"]/ wide ascii
+      // also looking for %> to reduce fp (yeah, short atom but seldom since special chars)
+      $tagasp_short2 = "%>" wide ascii
 
+      // classids for scripting host etc
+      $tagasp_classid1 = "72C24DD5-D70A-438B-8A42-98424B88AFB8" nocase wide ascii
+      $tagasp_classid2 = "F935DC22-1CF0-11D0-ADB9-00C04FD58A0B" nocase wide ascii
+      $tagasp_classid3 = "093FF999-1EA0-4079-9525-9614C3504B74" nocase wide ascii
+      $tagasp_classid4 = "F935DC26-1CF0-11D0-ADB9-00C04FD58A0B" nocase wide ascii
+      $tagasp_classid5 = "0D43FE01-F093-11CF-8940-00A0C9054228" nocase wide ascii
+      $tagasp_long10 = "<%@ " wide ascii
+      // <% eval
+      $tagasp_long11 = /<% \w/ nocase wide ascii
+      $tagasp_long12 = "<%ex" nocase wide ascii
+      $tagasp_long13 = "<%ev" nocase wide ascii
 
-        //strings from private rule capa_asp
-        $tagasp_short1 = /<%[^"]/ wide ascii
-        // also looking for %> to reduce fp (yeah, short atom but seldom since special chars)
-        $tagasp_short2 = "%>" wide ascii
+      // <%@ LANGUAGE = VBScript.encode%>
+      // <%@ Language = "JScript" %>
 
-        // classids for scripting host etc
-        $tagasp_classid1 = "72C24DD5-D70A-438B-8A42-98424B88AFB8" nocase wide ascii
-        $tagasp_classid2 = "F935DC22-1CF0-11D0-ADB9-00C04FD58A0B" nocase wide ascii
-        $tagasp_classid3 = "093FF999-1EA0-4079-9525-9614C3504B74" nocase wide ascii
-        $tagasp_classid4 = "F935DC26-1CF0-11D0-ADB9-00C04FD58A0B" nocase wide ascii
-        $tagasp_classid5 = "0D43FE01-F093-11CF-8940-00A0C9054228" nocase wide ascii
-        $tagasp_long10 = "<%@ " wide ascii
-        // <% eval
-        $tagasp_long11 = /<% \w/ nocase wide ascii
-        $tagasp_long12 = "<%ex" nocase wide ascii
-        $tagasp_long13 = "<%ev" nocase wide ascii
+      // <%@ WebHandler Language="C#" class="Handler" %>
+      // <%@ WebService Language="C#" Class="Service" %>
 
-        // <%@ LANGUAGE = VBScript.encode%>
-        // <%@ Language = "JScript" %>
+      // <%@Page Language="Jscript"%>
+      // <%@ Page Language = Jscript %>
+      // <%@PAGE LANGUAGE=JSCRIPT%>
+      // <%@ Page Language="Jscript" validateRequest="false" %>
+      // <%@ Page Language = Jscript %>
+      // <%@ Page Language="C#" %>
+      // <%@ Page Language="VB" ContentType="text/html" validaterequest="false" AspCompat="true" Debug="true" %>
+      // <script runat="server" language="JScript">
+      // <SCRIPT RUNAT=SERVER LANGUAGE=JSCRIPT>
+      // <SCRIPT  RUNAT=SERVER  LANGUAGE=JSCRIPT>
+      // <msxsl:script language="JScript" ...
+      $tagasp_long20 = /<(%|script|msxsl:script).{0,60}language="?(vb|jscript|c#)/ nocase wide ascii
 
-        // <%@ WebHandler Language="C#" class="Handler" %>
-        // <%@ WebService Language="C#" Class="Service" %>
+      $tagasp_long32 = /<script\s{1,30}runat=/ wide ascii
+      $tagasp_long33 = /<SCRIPT\s{1,30}RUNAT=/ wide ascii
 
-        // <%@Page Language="Jscript"%>
-        // <%@ Page Language = Jscript %>
-        // <%@PAGE LANGUAGE=JSCRIPT%>
-        // <%@ Page Language="Jscript" validateRequest="false" %>
-        // <%@ Page Language = Jscript %>
-        // <%@ Page Language="C#" %>
-        // <%@ Page Language="VB" ContentType="text/html" validaterequest="false" AspCompat="true" Debug="true" %>
-        // <script runat="server" language="JScript">
-        // <SCRIPT RUNAT=SERVER LANGUAGE=JSCRIPT>
-        // <SCRIPT  RUNAT=SERVER  LANGUAGE=JSCRIPT>
-        // <msxsl:script language="JScript" ...
-        $tagasp_long20 = /<(%|script|msxsl:script).{0,60}language="?(vb|jscript|c#)/ nocase wide ascii
+      // avoid hitting php
+      $php1 = "<?php"
+      $php2 = "<?="
 
-        $tagasp_long32 = /<script\s{1,30}runat=/ wide ascii
-        $tagasp_long33 = /<SCRIPT\s{1,30}RUNAT=/ wide ascii
+      // avoid hitting jsp
+      $jsp1 = "=\"java." wide ascii
+      $jsp2 = "=\"javax." wide ascii
+      $jsp3 = "java.lang." wide ascii
+      $jsp4 = "public" fullword wide ascii
+      $jsp5 = "throws" fullword wide ascii
+      $jsp6 = "getValue" fullword wide ascii
+      $jsp7 = "getBytes" fullword wide ascii
 
-        // avoid hitting php
-        $php1 = "<?php"
-        $php2 = "<?="
+      $perl1 = "PerlScript" fullword
 
-        // avoid hitting jsp
-        $jsp1 = "=\"java." wide ascii
-        $jsp2 = "=\"javax." wide ascii
-        $jsp3 = "java.lang." wide ascii
-        $jsp4 = "public" fullword wide ascii
-        $jsp5 = "throws" fullword wide ascii
-        $jsp6 = "getValue" fullword wide ascii
-        $jsp7 = "getBytes" fullword wide ascii
-
-        $perl1 = "PerlScript" fullword
-
-
-        //strings from private rule capa_asp_input
-        // Request.BinaryRead
-        // Request.Form
-        $asp_input1 = "request" fullword nocase wide ascii
-        $asp_input2 = "Page_Load" fullword nocase wide ascii
-        // base64 of Request.Form(
-        $asp_input3 = "UmVxdWVzdC5Gb3JtK" fullword wide ascii
-        $asp_xml_http = "Microsoft.XMLHTTP" fullword nocase wide ascii
-        $asp_xml_method1 = "GET" fullword wide ascii
-        $asp_xml_method2 = "POST" fullword wide ascii
-        $asp_xml_method3 = "HEAD" fullword wide ascii
-        // dynamic form
-        $asp_form1 = "<form " wide ascii
-        $asp_form2 = "<Form " wide ascii
-        $asp_form3 = "<FORM " wide ascii
-        $asp_asp   = "<asp:" wide ascii
-        $asp_text1 = ".text" wide ascii
-        $asp_text2 = ".Text" wide ascii
-
-    condition:
-        (
-        (
-            any of ( $tagasp_long* ) or
+      //strings from private rule capa_asp_input
+      // Request.BinaryRead
+      // Request.Form
+      $asp_input1 = "request" fullword nocase wide ascii
+      $asp_input2 = "Page_Load" fullword nocase wide ascii
+      // base64 of Request.Form(
+      $asp_input3 = "UmVxdWVzdC5Gb3JtK" fullword wide ascii
+      $asp_xml_http = "Microsoft.XMLHTTP" fullword nocase wide ascii
+      $asp_xml_method1 = "GET" fullword wide ascii
+      $asp_xml_method2 = "POST" fullword wide ascii
+      $asp_xml_method3 = "HEAD" fullword wide ascii
+      // dynamic form
+      $asp_form1 = "<form " wide ascii
+      $asp_form2 = "<Form " wide ascii
+      $asp_form3 = "<FORM " wide ascii
+      $asp_asp = "<asp:" wide ascii
+      $asp_text1 = ".text" wide ascii
+      $asp_text2 = ".Text" wide ascii
+   condition:
+      (
+         (
+            any of ($tagasp_long*) or
             // TODO :  yara_push_private_rules.py doesn't do private rules in private rules yet
-            any of ( $tagasp_classid* ) or
+            any of ($tagasp_classid*) or
             (
-                $tagasp_short1 and
-                $tagasp_short2 in ( filesize-100..filesize )
+               $tagasp_short1 and
+               $tagasp_short2 in (filesize - 100..filesize)
             ) or (
-                $tagasp_short2 and (
-                    $tagasp_short1 in ( 0..1000 ) or
-                    $tagasp_short1 in ( filesize-1000..filesize )
-                )
+               $tagasp_short2 and (
+                  $tagasp_short1 in (0..1000) or
+                  $tagasp_short1 in (filesize - 1000..filesize)
+               )
             )
-        ) and not (
+         ) and not (
             (
-                any of ( $perl* ) or
-                $php1 at 0 or
-                $php2 at 0
+               any of ($perl*) or
+               $php1 at 0 or
+               $php2 at 0
             ) or (
-                ( #jsp1 + #jsp2 + #jsp3 ) > 0 and ( #jsp4 + #jsp5 + #jsp6 + #jsp7 ) > 0
-                )
-        )
-        )
-        and (
-            any of ( $asp_input* ) or
-        (
+               (#jsp1 + #jsp2 + #jsp3) > 0 and (#jsp4 + #jsp5 + #jsp6 + #jsp7) > 0
+            )
+         )
+      )
+      and (
+         any of ($asp_input*) or
+         (
             $asp_xml_http and
-            any of ( $asp_xml_method* )
-        ) or
-        (
-            any of ( $asp_form* ) and
-            any of ( $asp_text* ) and
+            any of ($asp_xml_method*)
+         ) or
+         (
+            any of ($asp_form*) and
+            any of ($asp_text*) and
             $asp_asp
-        )
-        )
-        and
-        ( 6 of ( $sql* ) or all of ( $o_sql* ) or 3 of ( $a_sql* ) or all of ( $c_sql* ) ) and
-        ( ( filesize < 150KB and any of ( $sus* ) ) or
-        ( filesize < 5KB and any of ( $slightly_sus* ) ) )
+         )
+      )
+      and
+      (6 of ($sql*) or all of ($o_sql*) or 3 of ($a_sql*) or all of ($c_sql*)) and
+      ((filesize < 150KB and any of ($sus*)) or
+         (filesize < 5KB and any of ($slightly_sus*)))
 }
 
 rule WEBSHELL_ASP_Scan_Writable
@@ -5800,7 +5803,7 @@ rule WEBSHELL_JSP_Generic
         reference = "Internal Research"
         score = 75
         date = "2021/01/07"
-        modified = "2025-08-18"
+        modified = "2026-12-20"
         hash = "4762f36ca01fb9cda2ab559623d2206f401fc0b1"
         hash = "bdaf9279b3d9e07e955d0ce706d9c42e4bdf9aa1"
         hash = "ee9408eb923f2d16f606a5aaac7e16b009797a07"
@@ -5855,6 +5858,7 @@ rule WEBSHELL_JSP_Generic
         $rt_payload1 = "Runtime" fullword ascii wide
         $rt_payload2 = "getRuntime" fullword ascii wide
         $rt_payload3 = "exec" fullword ascii wide
+        $md = "\n```"
 
     condition:
         filesize < 300KB and not (
@@ -5885,6 +5889,7 @@ rule WEBSHELL_JSP_Generic
         all of ( $rt_payload* )
         )
         and not any of ( $fp* ) and any of ( $susp* )
+        and not ( $md and uint16(0) != 0x253C )
 }
 
 rule WEBSHELL_JSP_Generic_Base64

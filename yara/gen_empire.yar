@@ -377,6 +377,7 @@ rule Empire_PowerShell_Framework_Gen1 {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://github.com/adaptivethreat/Empire"
       date = "2016-11-05"
+      modified = "2026-12-21"
       super_rule = 1
       hash1 = "1be3e3ec0e364db0c00fad2c59c7041e23af4dd59c4cc7dc9dcf46ca507cd6c8"
       hash2 = "a3428a7d4f9e677623fadff61b2a37d93461123535755ab0f296aa3b0396eb28"
@@ -388,7 +389,7 @@ rule Empire_PowerShell_Framework_Gen1 {
       $s1 = "Write-BytesToMemory -Bytes $Shellcode" ascii
       $s2 = "$GetCommandLineAAddrTemp = Add-SignedIntAsUnsigned $GetCommandLineAAddrTemp ($Shellcode1.Length)" fullword ascii
    condition:
-      ( uint16(0) == 0x7566 and filesize < 4000KB and 1 of them ) or all of them
+      ( uint16(0) == 0x7566 and filesize < 7168000 and 1 of them ) or all of them
 }
 
 rule Empire_PowerUp_Gen {
@@ -426,7 +427,7 @@ rule Empire_PowerShell_Framework_Gen2 {
       $x1 = "$DllMain = [System.Runtime.InteropServices.Marshal]::GetDelegateForFunctionPointer($DllMainPtr, $DllMainDelegate)" fullword ascii
       $s20 = "#Shellcode: CallDllMain.asm" fullword ascii
    condition:
-      ( uint16(0) == 0x7566 and filesize < 4000KB and 1 of them ) or all of them
+      ( uint16(0) == 0x7566 and filesize < 7168000 and 1 of them ) or all of them
 }
 
 rule Empire_Agent_Gen {

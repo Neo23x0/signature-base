@@ -110,6 +110,7 @@ rule Gen_Base64_EXE: HIGHVOL {
       author = "Florian Roth (Nextron Systems)"
       reference = "Internal Research"
       date = "2017-04-21"
+      modified = "2026-12-21"
       id = "ef919a63-9a29-5624-a084-b92e3578e3a6"
    strings:
       $s1 = "TVpTAQEAAAAEAAAA//8AALgAAAA" wide ascii // 14 samples
@@ -119,6 +120,8 @@ rule Gen_Base64_EXE: HIGHVOL {
       $s5 = "TVqQAAMAAAAEAAAA//8AALgAAAA" wide ascii // 28,529 samples
 
       $fp1 = "BAM Management class library"
+      $fp2 = "Mindbreeze GmbH" wide
+      $fp3 = "Dell Data Protection Encryption" wide
    condition:
       uint16(0) == 0x5a4d and filesize < 5000KB and 1 of ($s*)
       and not 1 of ($fp*)
