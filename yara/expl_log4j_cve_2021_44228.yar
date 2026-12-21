@@ -97,7 +97,7 @@ rule EXPL_Log4j_CVE_2021_44228_Dec21_OBFUSC {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://twitter.com/h113sdx/status/1469010902183661568?s=20"
       date = "2021-12-12"
-      modified = "2021-12-13"
+      modified = "2026-12-21"
       score = 60
       id = "d7c4092a-6ffc-5a89-b73a-f7f0ac984cbd"
    strings:
@@ -111,6 +111,8 @@ rule EXPL_Log4j_CVE_2021_44228_Dec21_OBFUSC {
       $x8 = "${base64:JHtqbmRp"
 
       $fp1 = "<html"
+      $fp2 = "/nessus}"
+      $fp3 = "nessus.org/nessus"
    condition:
       1 of ($x*) and not 1 of ($fp*)
 }

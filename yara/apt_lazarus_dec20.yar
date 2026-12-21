@@ -100,6 +100,7 @@ rule HvS_APT37_webshell_template_query_asp {
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
       author = "Moritz Oettle"
       date = "2020-12-15"
+      modified = "2026-12-21"
       reference = "https://www.hvs-consulting.de/media/downloads/ThreatReport-Lazarus.pdf"
       hash = "961a66d01c86fa5982e0538215b17fb9fae2991331dfea812b8c031e2ceb0d90"
       id = "dc006b46-4c51-59cd-8b7d-adbfec86cd2e"
@@ -116,7 +117,19 @@ rule HvS_APT37_webshell_template_query_asp {
 
       $s1 = "public  br,ygv,gbc,ydo,yka,wzd,sod,vmd" fullword ascii
    condition:
-      filesize > 70KB and filesize < 200KB and (( 1 of ($s*) ) or (2 of ($a*)) or (3 of ($g*)))
+      filesize > 70KB
+      and filesize < 200KB
+      and (
+         (
+            1 of ($s*)
+         )
+         or (
+            2 of ($a*)
+         )
+         or (
+            all of ($g*)
+         )
+      )
 }
 
 /* Possibly prone to FPs

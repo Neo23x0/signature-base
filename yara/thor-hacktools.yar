@@ -654,13 +654,14 @@ rule CN_Hacktool_S_EXE_Portscanner {
       author = "Florian Roth (Nextron Systems)"
       score = 70
       date = "12.10.2014"
+      modified = "2026-12-21"
       id = "d6b35d4f-7e25-50dd-bef2-08f7033312e8"
    strings:
       $s0 = "\\Result.txt" ascii
       $s1 = "By:ZT QQ:376789051" fullword ascii
       $s2 = "(http://www.eyuyan.com)" fullword wide
    condition:
-      all of them
+      uint16(0) == 0x5a4d and all of them
 }
 
 rule CN_Hacktool_MilkT_BAT {
@@ -1616,22 +1617,23 @@ rule EditServer {
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
       author = "Florian Roth (Nextron Systems)"
       date = "23.11.14"
+      modified = "2026-12-21"
       score = 60
       hash = "87b29c9121cac6ae780237f7e04ee3bc1a9777d3"
       id = "de6bf995-1c7c-561f-98df-e8748d5fb157"
    strings:
-      $s0 = "%s Server.exe" fullword ascii
-      $s1 = "Service Port: %s" fullword ascii
-      $s2 = "The Port Must Been >0 & <65535" fullword ascii
-      $s8 = "3--Set Server Port" fullword ascii
-      $s9 = "The Server Password Exceeds 32 Characters" fullword ascii
-      $s13 = "Service Name: %s" fullword ascii
-      $s14 = "Server Password: %s" fullword ascii
-      $s17 = "Inject Process Name: %s" fullword ascii
+      $s1 = "The Port Must Been >0 & <65535" ascii fullword
+      $s2 = "3--Set Server Port" ascii fullword
+      $s3 = "The Server Password Exceeds 32 Characters" ascii fullword
+      $s4 = "Inject Process Name: %s" ascii fullword
 
-      $x1 = "WinEggDrop Shell Congirator" fullword ascii
+      $x1 = "WinEggDrop Shell Congirato" ascii fullword
    condition:
-      5 of ($s*) or $x1
+      uint16(0) == 0x5a4d
+      and (
+         2 of them
+         or $x1
+      )
 }
 
 rule sig_238_letmein {
