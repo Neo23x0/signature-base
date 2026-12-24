@@ -35,26 +35,28 @@ rule Hacktool_Strings_p0wnedShell : FILE {
       author = "Florian Roth"
       reference = "https://github.com/Cn33liz/p0wnedShell"
       date = "2017-01-14"
-      modified = "2026-12-03"
+      modified = "2023-02-10"
       hash1 = "e1f35310192416cd79e60dba0521fc6eb107f3e65741c344832c46e9b4085e60"
       nodeepdive = 1
       id = "0846039d-1e00-5224-9560-55ab18034d54"
    strings:
-      $x1 = "p0wnedShellx86" ascii fullword
-      $x2 = "p0wnedShellx64" ascii fullword
-      $x3 = "Invoke_PsExec()" ascii fullword
-      $x4 = "Invoke_Shellcode()" ascii fullword
+      $x1 = "Invoke-TokenManipulation" fullword ascii
+      $x2 = "windows/meterpreter" fullword ascii
+      $x3 = "lsadump::dcsync" fullword ascii
+      $x4 = "p0wnedShellx86" fullword ascii
+      $x5 = "p0wnedShellx64" fullword ascii
+      $x6 = "Invoke_PsExec()" fullword ascii
+      $x7 = "Invoke-Mimikatz" fullword ascii
+      $x8 = "Invoke_Shellcode()" fullword ascii
+      $x9 = "Invoke-ReflectivePEInjection" ascii
 
       $fp1 = "Sentinel Labs, Inc." wide
       $fp2 = "Copyright Elasticsearch B.V." ascii wide
       $fp3 = "Attack Information: Invoke-Mimikatz" ascii /* Check Point help files */
       $fp4 = "a30226 || INDICATOR-SHELLCODE Metasploit windows/meterpreter stage transfer attempt" /* snort message ID */
       $fp5 = "use strict"
-      $fp6 = "-- This file is released under the Nmap license; see:" ascii
-      $fp7 = "<html" ascii
-      $fp8 = "<!DOCTYPE html" ascii
    condition:
-      filesize < 30MB
+      filesize < 20MB
       and 1 of ($x*)
       and not 1 of ($fp*)
 }
@@ -107,7 +109,7 @@ rule p0wnedShellx64 {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://github.com/Cn33liz/p0wnedShell"
       date = "2017-01-14"
-      modified = "2021-09-15"
+      modified = "2026-12-24"
       hash1 = "d8b4f5440627cf70fa0e0e19e0359b59e671885f8c1855517211ba331f48c449"
       id = "c9791804-4f08-5b7e-8d9d-37e2dfccec47"
    strings:
@@ -119,7 +121,7 @@ rule p0wnedShellx64 {
 
       $fp1 = "AVSignature" ascii wide 
    condition:
-      1 of ($x*) and not 1 of them
+      1 of ($x*) and not 1 of ($fp*)
 }
 
 rule p0wnedListenerConsole {

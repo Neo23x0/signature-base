@@ -395,7 +395,6 @@ rule SUSP_Blocked_Download_Proxy_Replacement_Jan23_1 {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://www.virustotal.com/gui/search/filename%253A*.exe%2520tag%253Ahtml%2520size%253A10kb-%2520size%253A2kb%252B/files"
       date = "2023-01-28"
-      modified = "2026-12-19"
       score = 60
       id = "58bc8288-6bdb-57d5-9de5-a54a39584838"
    strings:
@@ -429,6 +428,7 @@ rule SUSP_Blocked_Download_Proxy_Replacement_Jan23_1 {
 
       $g01 = "blocked access" fullword
       $g02 = "policy violation" fullword
+      $g03 = "violation of "
       $g04 = "blocked by" fullword
       $g05 = "Blocked by" fullword
       $g07 = "Suspected Phishing"
@@ -442,20 +442,15 @@ rule SUSP_Blocked_Download_Proxy_Replacement_Jan23_1 {
       $g15 = "potentially harmful"
       $g16 = "Page Blocked" fullword
       $g17 = "page blocked" fullword
-
-      $fp1 = "google.protobuf" ascii  /*8bc29edaa0d7b62e26e2319effeea26dc18e0c2c679e88ae7cbe64c53fbd3242*/
    condition:
-      (
-         extension == ".exe" and not uint16(0) == 0x5a4d and 1 of them
-         or (
-            extension == ".rar" or
-            extension == ".ps1" or
-            extension == ".vbs" or
-            extension == ".bat"
-         )
-         and 1 of ($x*)
+      extension == ".exe" and not uint16(0) == 0x5a4d and 1 of them
+      or (
+         extension == ".rar" or
+         extension == ".ps1" or
+         extension == ".vbs" or
+         extension == ".bat"
       )
-      and not 1 of ($fp*)
+      and 1 of ($x*)
 }
 
 /* too many FPs

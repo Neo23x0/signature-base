@@ -300,13 +300,17 @@ rule SUSP_Netsh_PortProxy_Command {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://docs.microsoft.com/en-us/windows-server/networking/technologies/netsh/netsh-interface-portproxy"
       date = "2019-04-20"
+      modified = "2026-12-24"
       score = 65
       hash1 = "9b33a03e336d0d02750a75efa1b9b6b2ab78b00174582a9b2cb09cd828baea09"
       id = "cbbd2042-572c-5283-bd45-e745b36733ad"
    strings:
       $x1 = "netsh interface portproxy add v4tov4 listenport=" ascii
+
+      $fp1 = "$WslIp"
+      $fp2 = "Library to access iDRAC via Host route" wide
    condition:
-      1 of them
+      1 of ($x*) and not 1 of ($fp*)
 }
 
 rule SUSP_DropperBackdoor_Keywords {
@@ -372,6 +376,7 @@ rule SUSP_PDB_Path_Keywords {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://twitter.com/stvemillertime/status/1179832666285326337?s=20"
       date = "2019-10-04"
+      modified = "2026-12-24"
       id = "cbd9b331-58bb-5b29-88a2-5c19f12893a9"
    strings:
       $ = "Debug\\Shellcode" ascii
@@ -390,6 +395,10 @@ rule SUSP_PDB_Path_Keywords {
       $ = "Release\\CVE_" ascii
       $ = "Debug\\cve_" ascii
       $ = "Release\\cve_" ascii
+      $ = "Debug\\CVE-20" ascii
+      $ = "Release\\CVE-20" ascii
+      $ = "Debug\\cve-20" ascii
+      $ = "Release\\cve-20" ascii
    condition:
       uint16(0) == 0x5a4d and 1 of them
 }

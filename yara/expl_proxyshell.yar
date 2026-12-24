@@ -206,19 +206,22 @@ rule SUSP_IIS_Config_VirtualDir {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://www.huntress.com/blog/rapid-response-microsoft-exchange-servers-still-vulnerable-to-proxyshell-exploit"
       date = "2021-08-25"
-      modified = "2022-09-17"
+      modified = "2026-12-24"
       score = 60
       id = "cfe5ca5e-a0cc-5f60-84d2-1b0538e999c7"
    strings:
       $a1 = "<site name=" ascii  /* marker used to select IIS configs */
       $a2 = "<sectionGroup name=\"system.webServer\">" ascii
+      $a3 = "IIS configuration sections" ascii
 
-      $s2 = " physicalPath=\"C:\\Users\\" ascii
+      $x1 = " physicalPath=\"C:\\Users\\" ascii
 
       $fp1 = "Microsoft.Web.Administration" wide
       $fp2 = "<virtualDirectory path=\"/\" physicalPath=\"C:\\Users\\admin\\"
    condition:
-      filesize < 500KB and all of ($a*) and 1 of ($s*)
+      filesize < 500KB
+      and all of ($a*)
+      and 1 of ($x*)
       and not 1 of ($fp*)
 }
 

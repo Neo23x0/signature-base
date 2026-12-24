@@ -86,15 +86,25 @@ rule APT_Malware_PutterPanda_WUAUCLT {
 		score = 70
 		reference = "VT Analysis"
 		date = "2015-06-03"
-    modified = "2026-12-20"
 		hash = "fd5ca5a2d444865fa8320337467313e4026b9f78"
 		id = "5c8e0629-b5f2-5933-8c74-c49b756aaf18"
 	strings:
-      $x0 = "WUAUCLT.EXE" wide fullword  /* score: '20.01' */
-      $x1 = "%s\\tmp%d.exe" ascii fullword  /* score: '14.01' */
-      $x2 = "Microsoft Corporation. All rights reserved." wide fullword  /* score: '8.04' */
-   condition:
-      all of ($x*)
+		$x0 = "WUAUCLT.EXE" fullword wide /* PEStudio Blacklist: strings */ /* score: '20.01' */
+		$x1 = "%s\\tmp%d.exe" fullword ascii /* score: '14.01' */
+		$x2 = "Microsoft Corporation. All rights reserved." fullword wide /* score: '8.04' */
+
+		$s1 = "Microsoft Windows Operating System" fullword wide /* PEStudio Blacklist: strings */ /* score: '5' */ /* Goodware String - occured 4 times */
+		$s2 = "InternetQueryOptionA" fullword ascii /* PEStudio Blacklist: strings */ /* score: '5' */ /* Goodware String - occured 166 times */
+		$s3 = "LookupPrivilegeValueA" fullword ascii /* PEStudio Blacklist: strings */ /* score: '5' */ /* Goodware String - occured 336 times */
+		$s4 = "WNetEnumResourceA" fullword ascii /* PEStudio Blacklist: strings */ /* score: '5' */ /* Goodware String - occured 29 times */
+		$s5 = "HttpSendRequestExA" fullword ascii /* PEStudio Blacklist: strings */ /* score: '5' */ /* Goodware String - occured 87 times */
+		$s6 = "PSAPI.DLL" fullword ascii /* PEStudio Blacklist: strings */ /* score: '5' */ /* Goodware String - occured 420 times */
+		$s7 = "Microsoft(R) Windows(R) Operating System" fullword wide /* PEStudio Blacklist: strings */ /* score: '5' */ /* Goodware String - occured 128 times */
+		$s8 = "CreatePipe" fullword ascii /* PEStudio Blacklist: strings */ /* score: '5' */ /* Goodware String - occured 222 times */
+		$s9 = "EnumProcessModules" fullword ascii /* PEStudio Blacklist: strings */ /* score: '5' */ /* Goodware String - occured 410 times */
+	condition:
+		all of ($x*) or
+		(1 of ($x*) and all of ($s*) )
 }
 
 rule APT_Malware_PutterPanda_Gen1 {
@@ -128,6 +138,7 @@ rule Malware_MsUpdater_String_in_EXE {
 		score = 50
 		reference = "VT Analysis"
 		date = "2015-06-03"
+    modified = "2026-12-24"
 		hash = "b1a2043b7658af4d4c9395fa77fde18ccaf549bb"
 		id = "c7da9e1e-3a8d-54b6-b102-0e1095d99cc4"
 	strings:
@@ -141,6 +152,7 @@ rule Malware_MsUpdater_String_in_EXE {
 		$fp1 = "_msupdate_" wide /* False Positive */
 		$fp2 = "_msupdate_" ascii /* False Positive */
 		$fp3 = "/kies" wide
+    $fp4 = "Agilent Technologies" wide
 	condition:
 		uint16(0) == 0x5a4d and filesize < 500KB and ( 1 of ($x*) ) and not ( 1 of ($fp*) )
 }

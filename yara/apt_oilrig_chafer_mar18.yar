@@ -48,26 +48,14 @@ rule Chafer_Portscanner {
       author = "Markus Neis"
       reference = "https://nyotron.com/wp-content/uploads/2018/03/Nyotron-OilRig-Malware-Report-March-2018b.pdf"
       date = "2018-03-22"
-      modified = "2026-12-21"
       hash1 = "88274a68a6e07bdc53171641e7349d6d0c71670bd347f11dcc83306fe06656e9"
       id = "8db934c3-fb0d-5c87-9096-1ee8fb16f9a5"
    strings:
-      $x1 = "C:\\Users\\RS01204N\\Documents\\Visual Studio 2012\\" ascii
-      $x2 = "/ip:google.com  /port:80 /t:500 /tout:2" ascii fullword
-
-      $s8 = "/ip:AnyFile.txt              /port:80,22,3389" ascii fullword
-      $s11 = "Set port or ports or range of port numbers.You" ascii fullword
-      $s16 = "cover all possible port numbers ( 0 to 65535)." ascii fullword
-      $s17 = "PortScanner [/ip] [/port] [/t] [/tout]" ascii fullword
+      $x1 = "C:\\Users\\RS01204N\\Documents\\" ascii
+      $x2 = "PortScanner /ip:google.com  /port:80 /t:500 /tout:2" fullword ascii
+      $x3 = "open ports of host/hosts" fullword ascii
    condition:
-      (
-         uint16(0) == 0x5a4d
-         and filesize < 1024000
-         and 1 of them
-      )
-      or (
-         3 of them
-      )
+      uint16(0) == 0x5a4d and filesize < 1000KB and 1 of them
 }
 
 rule Oilrig_Myrtille {

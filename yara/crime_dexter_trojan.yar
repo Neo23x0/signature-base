@@ -5,16 +5,13 @@ rule Dexter_Malware {
 		author = "Florian Roth (Nextron Systems)"
 		reference = "http://goo.gl/oBvy8b"
 		date = "2015/02/10"
-    modified = "2026-12-21"
 		score = 70
 		id = "8be328ec-ba29-50ba-8d35-e2c4dfcae45e"
 	strings:
-      $s1 = "%s\\%s\\%s.exe" wide fullword
-      $s2 = "Sun Java Security Plugin" wide fullword
-      $s3 = "\\Internet Explorer\\iexplore.exe" wide
-      $s4 = "/w19218317418621031041543/gateway.php" ascii fullword
-   condition:
-      uint16(0) == 0x5a4d
-      and filesize < 5MB
-      and all of them
+		$s0 = "Java Security Plugin" fullword wide
+		$s1 = "%s\\%s\\%s.exe" fullword wide
+		$s2 = "Sun Java Security Plugin" fullword wide
+		$s3 = "\\Internet Explorer\\iexplore.exe" wide
+	condition:
+		all of them
 }

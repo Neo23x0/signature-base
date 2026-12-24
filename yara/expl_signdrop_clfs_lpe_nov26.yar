@@ -89,21 +89,19 @@ rule SUSP_CLFS_Auth_File_Redirect_Exploit_Nov26 {
       score = 65
       id = "c6e236f7-a823-530e-a96c-847c2bbd8aa8"
    strings:
-      $clfs1 = "\\CLFS\\" ascii wide
-      $clfs2 = "\\CLFS%" ascii wide
+      $sa1 = "\\CLFS\\" ascii wide
+      $sa2 = "\\CLFS%" ascii wide
 
-      $cnpf = ".cnpf" ascii wide
+      $sb1 = ".cnpf" ascii wide
+      $sb2 = "NtCreateSymbolicLinkObject" ascii
 
-      $sym1 = "NtCreateSymbolicLinkObject" ascii
-
-      $ns1 = "\\BaseNamedObjects\\Restricted" ascii wide
-      $ns2 = "\\RPC Control\\" ascii wide
-      $ns3 = "\\GlobalRoot\\" ascii wide nocase
+      $sc1 = "\\BaseNamedObjects\\Restricted" ascii wide
+      $sc2 = "\\RPC Control\\" ascii wide
+      $sc3 = "\\GlobalRoot\\" ascii wide nocase
    condition:
       uint16(0) == 0x5a4d
       and filesize < 20MB
-      and 1 of ($clfs*)
-      and $cnpf
-      and $sym1
-      and 1 of ($ns*)
+      and 1 of ($sa*)
+      and all of ($sb*)
+      and 1 of ($sc*)
 }

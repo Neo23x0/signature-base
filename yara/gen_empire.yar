@@ -526,6 +526,7 @@ rule Empire_PowerShell_Framework_Gen4 {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://github.com/adaptivethreat/Empire"
       date = "2016-11-05"
+      modified = "2026-12-24"
       super_rule = 1
       hash1 = "743c51334f17751cfd881be84b56f648edbdaf31f8186de88d094892edc644a9"
       hash2 = "1be3e3ec0e364db0c00fad2c59c7041e23af4dd59c4cc7dc9dcf46ca507cd6c8"
@@ -544,7 +545,7 @@ rule Empire_PowerShell_Framework_Gen4 {
       $s3 = "$Kern32Handle = $GetModuleHandle.Invoke($null, @($Module))" fullword ascii
       $s4 = "$DynAssembly = New-Object System.Reflection.AssemblyName('ReflectedDelegate')" fullword ascii
    condition:
-      ( uint16(0) == 0x7566 and filesize < 4000KB and 1 of them ) or all of them
+      ( uint16(0) == 0x7566 and filesize < 7168000 and 1 of them ) or all of them
 }
 
 rule Empire_Invoke_CredentialInjection_Invoke_Mimikatz_Gen {

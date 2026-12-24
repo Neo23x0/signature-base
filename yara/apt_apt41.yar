@@ -238,44 +238,32 @@ rule APT_APT41_CN_ELF_Speculoos_Backdoor {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://unit42.paloaltonetworks.com/apt41-using-new-speculoos-backdoor-to-target-organizations-globally/"
       date = "2020-04-14"
-      modified = "2026-12-21"
       score = 90
       hash1 = "6943fbb194317d344ca9911b7abb11b684d3dca4c29adcbcff39291822902167"
       hash2 = "99c5dbeb545af3ef1f0f9643449015988c4e02bf8a7164b5d6c86f67e6dc2d28"
       id = "efe2b368-33af-5382-a5f0-0e7dd7f4dea4"
    strings:
-      $xs1 = { 2F 70 72 69 76 61 74 65 2F 76 61 72 00 68 77 2E 70 68 79 73 6D 65 6D 00 68 77 2E 75 73 65 72 6D 65 6D 00 4E 41 2D 4E 41 2D 4E 41 2D 4E 41 2D 4E 41 2D 4E 41 00 6C 6F 30 00 00 00 00 25 30 32 78 2D 25 30 32 78 2D 25 30 32 78 2D 25 30 32 78 2D 25 30 32 78 2D 25 30 32 78 0A 00 72 00 4E 41 00 75 6E 61 6D 65 20 2D 76 }
-      $xs2 = { 50 4F 53 54 20 68 74 74 70 3A 2F 2F 25 73 3A 25 64 2F 25 78 20 48 54 54 50 2F 31 2E 31 0D 0A 25 73 0D 0A 43 6F 6E 74 65 6E 74 2D 4C 65 6E 67 74 68 3A 20 32 0D 0A }  // suppress: text_as_hex
+      $xc1 = { 2F 70 72 69 76 61 74 65 2F 76 61 72 00 68 77 2E
+               70 68 79 73 6D 65 6D 00 68 77 2E 75 73 65 72 6D
+               65 6D 00 4E 41 2D 4E 41 2D 4E 41 2D 4E 41 2D 4E
+               41 2D 4E 41 00 6C 6F 30 00 00 00 00 25 30 32 78
+               2D 25 30 32 78 2D 25 30 32 78 2D 25 30 32 78 2D
+               25 30 32 78 2D 25 30 32 78 0A 00 72 00 4E 41 00
+               75 6E 61 6D 65 20 2D 76 }
+      
+      $s1 = "badshell" ascii fullword
+      $s2 = "hw.physmem" ascii fullword
+      $s3 = "uname -v" ascii fullword
+      $s4 = "uname -s" ascii fullword
+      $s5 = "machdep.tsc_freq" ascii fullword
+      $s6 = "/usr/sbin/config.bak" ascii fullword
+      $s7 = "enter MessageLoop..." ascii fullword
+      $s8 = "exit StartCBProcess..." ascii fullword
 
-      $xop1 = { 8B 45 ?? 48 98 48 89 C2 48 8B 45 ?? 48 8D 34 02 8B 45 ?? 48 98 48 89 C2 48 8B 45 ?? 48 8D 04 02 0F B6 00 89 C1 8B 55 ?? 89 D0 C1 E0 ?? 29 D0 31 C8 88 06 83 45 }
-      $xop2 = { 48 63 F1 29 CA 32 54 35 ?? 8D 48 ?? 41 39 CD 41 88 14 37 0F 8E ?? ?? ?? ?? 8D 14 CD ?? ?? ?? ?? 48 63 F1 29 CA 32 54 35 ?? 8D 48 ?? 41 39 CD 41 88 14 37 0F 8E ?? ?? ?? ?? 8D 14 CD ?? ?? ?? ?? 48 63 F1 29 CA 32 54 35 }
-
-      $sa1 = "badshell" ascii fullword
-      $sa2 = "hw.physmem" ascii fullword
-      $sa3 = "machdep.tsc_freq" ascii fullword
-      $sa4 = "/usr/sbin/config.bak" ascii fullword
-      $sa5 = "enter MessageLoop..." ascii fullword
-      $sa6 = "exit StartCBProcess..." ascii fullword
-      $sa7 = { 72 6D 20 2D 72 66 20 22 25 73 22 00 2F 70 72 6F 63 2F }
-
-      $sb1 = "FishDiskDownload" ascii
-      $sb2 = "FishDiskSimpleControl" ascii
-      $sb3 = "SingleSend" ascii
-      $sb4 = "CollectSystemInfo" ascii
-      $sb5 = "SendAllProcessInfo" ascii
-
-      $sc1 = "/tmp/kickass.pid" ascii
-      $sc2 = "KickAss.cpp" ascii
-      $sc3 = "cat /etc/redhat-release" ascii
-      $sc4 = "/proc/self/exe" ascii
-      $sc5 = "User-Agent: Mozilla/5.0 (Windows NT 6.1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/65.0.3325.146 Safari/537.36" ascii
+      $sc1 = { 72 6D 20 2D 72 66 20 22 25 73 22 00 2F 70 72 6F
+               63 2F }
    condition:
-      uint16(0) == 0x457f
-      and filesize < 2MB
-      and (
-         1 of ($x*)
-         or 4 of ($sa*)
-         or 4 of ($sb*)
-         or 3 of ($sc*)
-      )
+      uint16(0) == 0x457f and
+      filesize < 600KB and
+      1 of ($x*) or 4 of them
 }

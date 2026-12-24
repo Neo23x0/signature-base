@@ -567,12 +567,22 @@ rule HKTL_NET_NAME_RunasCs {
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
         author = "Arnim Rupp"
         date = "2021-01-22"
+        modified = "2026-12-24"
         id = "c5fc5b01-1d30-5af5-be99-e629cb23295b"
     strings:
-        $name = "RunasCs" ascii wide
-        $compile = "AssemblyTitle" ascii wide
-    condition:
-        (uint16(0) == 0x5A4D and uint32(uint32(0x3C)) == 0x00004550) and all of them
+      $name = "RunasCs" ascii wide fullword
+
+      $compile = "AssemblyTitle" ascii wide
+
+      $fp1 = "Atera.AgentPackages.CommonLib" ascii wide
+   condition:
+      (
+         uint16(0) == 0x5a4d
+         and uint32(uint32(0x3C)) == 0x00004550
+      )
+      and $name
+      and $compile
+      and not 1 of ($fp*)
 }
 
 rule HKTL_NET_NAME_NativePayload_IP6DNS {

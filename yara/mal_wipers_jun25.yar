@@ -5,20 +5,22 @@ rule MAL_WIPER_Unknown_Jun25 {
       author = "Florian Roth"
       reference = "https://x.com/cyb3rops/status/1935707307805134975"
       date = "2025-06-19"
+      modified = "2026-12-24"
       score = 75
       hash1 = "12c39f052f030a77c0cd531df86ad3477f46d1287b8b98b625d1dcf89385d721"
       id = "ceb2b80f-6bc3-555a-b1c8-003f380533e5"
    strings:
-      $x1 = "\\CWipeNew\\Release\\" ascii fullword
-
+      $x1 = "\\CWipeNew\\Release\\" ascii
       $s1 = "Failed to get disk geometry: " wide fullword
       $s2 = "--- Working on " wide fullword
+      $s3 = "Failed to generate random data for block" wide fullword
+      $s4 = "Failed to clear partitions:" wide fullword
    condition:
       uint16(0) == 0x5a4d
-      and filesize < 200KB
+      and filesize < 500KB
       and (
          1 of ($x*)
-         or all of ($s*)
+         or 3 of ($s*)
       )
 }
 rule SUSP_LNX_SH_Disk_Wiper_Script_Jun25 {

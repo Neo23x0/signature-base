@@ -6152,16 +6152,15 @@ rule WebShell_php_webshells_pws {
       author = "Florian Roth (Nextron Systems)"
       hash = "7a405f1c179a84ff8ac09a42177a2bcd8a1a481b"
       id = "f8eb999f-30c1-4682-bb7e-afab57591298"
-      date = "2014-04-06"
-      modified = "2026-12-03"
    strings:
       $s6 = "if ($_POST['cmd']){" fullword
       $s7 = "$cmd = $_POST['cmd'];" fullword
       $s10 = "echo \"FILE UPLOADED TO $dez\";" fullword
       $s11 = "if (file_exists($uploaded)) {" fullword
       $s12 = "copy($uploaded, $dez);" fullword
+      $s17 = "passthru($cmd);" fullword
    condition:
-      3 of them
+      4 of them
 }
 
 rule WebShell_reader_asp_php {
@@ -6304,15 +6303,15 @@ rule WebShell_php_webshells_matamu {
       author = "Florian Roth (Nextron Systems)"
       hash = "d477aae6bd2f288b578dbf05c1c46b3aaa474733"
       id = "2f127bf1-bae3-438d-a4d9-07021d23d5f4"
-      date = "2014-04-06"
-      modified = "2026-12-18"
    strings:
+      $s2 = "$command .= ' -F';" fullword
       $s3 = "/* We try and match a cd command. */" fullword
       $s4 = "directory... Trust me - it works :-) */" fullword
       $s5 = "$command .= \" 1> $tmpfile 2>&1; \" ." fullword
       $s10 = "$new_dir = $regs[1]; // 'cd /something/...'" fullword
+      $s16 = "/* The last / in work_dir were the first charecter." fullword
    condition:
-      1 of them
+      2 of them
 }
 
 rule WebShell_ru24_post_sh {
@@ -7164,8 +7163,10 @@ rule WebShell_CasuS_1_5 {
       author = "Florian Roth (Nextron Systems)"
       hash = "7eee8882ad9b940407acc0146db018c302696341"
       id = "cf89d8f8-d498-57fe-98eb-a98350db182f"
+      date = "2014-04-06"
+      modified = "2026-12-24"
    strings:
-      $s2 = "<font size='+1'color='#0000FF'><u>CasuS 1.5'in URL'si</u>: http://$HTTP_HO"
+      $s2 = "<font size='+1'color='#0000FF'><u>CasuS"
       $s8 = "$fonk_kap = get_cfg_var(\"fonksiyonlary_kapat\");" fullword
       $s18 = "if (file_exists(\"F:\\\\\")){" fullword
    condition:
@@ -7279,14 +7280,15 @@ rule WebShell_Generic_PHP_8 {
       hash1 = "9ad55629c4576e5a31dd845012d13a08f1c1f14e"
       hash2 = "c4aa2cf665c784553740c3702c3bfcb5d7af65a3"
       id = "40c6f69f-9963-5e4f-af44-041d47738519"
-      date = "2014-04-06"
-      modified = "2026-12-19"
    strings:
       $s1 = "elseif ( $cmd==\"file\" ) { /* <!-- View a file in text --> */" fullword
       $s2 = "elseif ( $cmd==\"upload\" ) { /* <!-- Upload File form --> */ " fullword
       $s3 = "/* I added this to ensure the script will run correctly..." fullword
+      $s14 = "<!--    </form>   -->" fullword
+      $s15 = "<form action=\\\"$SFileName?$urlAdd\\\" method=\\\"POST\\\">" fullword
+      $s20 = "elseif ( $cmd==\"downl\" ) { /*<!-- Save the edited file back to a file --> */" fullword
    condition:
-      1 of them
+      3 of them
 }
 
 rule WebShell__PH_Vayv_PHVayv_PH_Vayv_klasvayv_asp_php {
@@ -7385,6 +7387,8 @@ rule WebShell_Generic_PHP_2 {
       hash2 = "36d8782d749638fdcaeed540d183dd3c8edc6791"
       hash3 = "03f88f494654f2ad0361fb63e805b6bbfc0c86de"
       id = "be335331-34d7-5abc-b29b-eac7a5ec3915"
+      date = "2014-04-06"
+      modified = "2026-12-24"
    strings:
       $s3 = "if((isset($_POST['fileto']))||(isset($_POST['filefrom'])))" fullword
       $s4 = "\\$port = {$_POST['port']};"
@@ -7392,7 +7396,7 @@ rule WebShell_Generic_PHP_2 {
       $s14 = "if(isset($_POST['post']) and $_POST['post'] == \"yes\" and @$HTTP_POST_FILES[\"u"
       $s16 = "copy($HTTP_POST_FILES[\"userfile\"][\"tmp_name\"],$HTTP_POST_FILES[\"userfile\"]"
    condition:
-      4 of them
+      3 of them
 }
 
 rule WebShell__CrystalShell_v_1_erne_stres {
@@ -7474,12 +7478,14 @@ rule WebShell_GFS {
       hash1 = "34f6640985b07009dbd06cd70983451aa4fe9822"
       hash2 = "d25ef72bdae3b3cb0fc0fdd81cfa58b215812a50"
       id = "bde6cfd8-466f-528a-b1e3-f874aa778010"
+      date = "2014-04-06"
+      modified = "2026-12-24"
    strings:
       $s0 = "OKTsNCmNsb3NlKFNURE9VVCk7DQpjbG9zZShTVERFUlIpOw==\";" fullword
       $s1 = "lIENPTk47DQpleGl0IDA7DQp9DQp9\";" fullword
       $s2 = "Ow0KIGR1cDIoZmQsIDIpOw0KIGV4ZWNsKCIvYmluL3NoIiwic2ggLWkiLCBOVUxMKTsNCiBjbG9zZShm"
    condition:
-      all of them
+      2 of them
 }
 
 rule WebShell__CrystalShell_v_1_sosyete_stres {
@@ -7509,8 +7515,6 @@ rule WebShell_Generic_PHP_10 {
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
       author = "Florian Roth (Nextron Systems)"
       super_rule = 1
-      date = "2014-04-06"
-      modified = "2026-12-03"
       hash0 = "ef7f7c45d26614cea597f2f8e64a85d54630fe38"
       hash1 = "cabf47b96e3b2c46248f075bdbc46197db28a25f"
       hash2 = "9e165d4ed95e0501cd9a90155ac60546eb5b1076"
@@ -7519,10 +7523,12 @@ rule WebShell_Generic_PHP_10 {
    strings:
       $s2 = "$world[\"execute\"] = ($world['execute']=='x') ? 't' : 'T'; " fullword
       $s6 = "$owner[\"write\"] = ($mode & 00200) ? 'w' : '-'; " fullword
+      $s11 = "$world[\"execute\"] = ($mode & 00001) ? 'x' : '-'; " fullword
       $s12 = "else if( $mode & 0xA000 ) " fullword
       $s17 = "$s=sprintf(\"%1s\", $type); " fullword
+      $s20 = "font-size: 8pt;" fullword
    condition:
-      2 of them
+      all of them
 }
 
 rule WebShell_Generic_PHP_11 {
@@ -7976,16 +7982,18 @@ rule winshell {
       author = "Florian Roth (Nextron Systems)"
       hash = "3144410a37dd4c29d004a814a294ea26"
       id = "24edd03a-df71-5d84-9764-ba7903b68064"
-      date = "2014-04-06"
-      modified = "2026-12-03"
    strings:
       $s0 = "Software\\Microsoft\\Windows\\CurrentVersion\\RunServices"
       $s1 = "WinShell Service"
       $s2 = "__GLOBAL_HEAP_SELECTED"
       $s3 = "__MSVCRT_HEAP_SELECT"
-      $s8 = "WinShell v"
+      $s4 = "Provide Windows CmdShell Service"
+      $s5 = "URLDownloadToFileA"
+      $s6 = "RegisterServiceProcess"
+      $s7 = "GetModuleBaseNameA"
+      $s8 = "WinShell v5.0 (C)2002 janker.org"
    condition:
-      4 of them
+      all of them
 }
 
 rule FSO_s_remview {
@@ -8064,18 +8072,15 @@ rule BIN_Client {
       author = "Florian Roth (Nextron Systems)"
       hash = "9f0a74ec81bc2f26f16c5c172b80eca7"
       id = "515ab1b3-7923-55de-8c19-71ef5d9b4366"
-      date = "2014-04-06"
-      modified = "2026-12-19"
    strings:
-      $x1 = "=====Remote Shell Closed====="
-
+      $s0 = "=====Remote Shell Closed====="
       $s2 = "All Files(*.*)|*.*||"
       $s6 = "WSAStartup Error!"
+      $s7 = "SHGetFileInfoA"
       $s8 = "CreateThread False!"
       $s9 = "Port Number Error"
    condition:
-      $x1
-      or 4 of them
+      4 of them
 }
 
 rule shelltools_g0t_root_uptime {
@@ -8175,10 +8180,11 @@ rule WEBSHELL_PHP_1 {
       author = "Florian Roth (Nextron Systems)"
       hash = "1dccb1ea9f24ffbd085571c88585517b"
       id = "d0107af3-e484-54cf-a238-dd1e71efd3f6"
+      date = "2014-04-07"
+      modified = "2026-12-24"
    strings:
       $s1 = "echo \"<input size=\\\"100\\\" type=\\\"text\\\" name=\\\"newfile\\\" value=\\\"$inputfile\\\"><b"
       $s2 = "$img[$id] = \"<img height=\\\"16\\\" width=\\\"16\\\" border=\\\"0\\\" src=\\\"$REMOTE_IMAGE_UR"
-      $s3 = "$file = str_replace(\"\\\\\", \"/\", str_replace(\"//\", \"/\", str_replace(\"\\\\\\\\\", \"\\\\\", "
    condition:
       all of them
 }
@@ -9427,6 +9433,8 @@ rule bin_wuaus {
       author = "Florian Roth (Nextron Systems)"
       hash = "46a365992bec7377b48a2263c49e4e7d"
       id = "50b5323b-d8d1-5350-bf93-8dde3d11fd87"
+      date = "2014-04-07"
+      modified = "2026-12-24"
    strings:
       $s1 = "9(90989@9V9^9f9n9v9"
       $s2 = ":(:,:0:4:8:C:H:N:T:Y:_:e:o:y:"
@@ -9435,7 +9443,8 @@ rule bin_wuaus {
       $s5 = "1\"1;1X1^1e1m1w1~1"
       $s8 = "=$=)=/=<=Y=_=j=p=z="
    condition:
-      all of them
+      uint16(0) == 0x5a4d
+      and all of them
 }
 
 rule pwreveal {

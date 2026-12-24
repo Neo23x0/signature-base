@@ -16,6 +16,7 @@ rule Recon_Commands_Windows_Gen1 {
       author = "Florian Roth (Nextron Systems)"
       reference = "Internal Research"
       date = "2017-07-10"
+      modified = "2026-12-24"
       score = 60
       reference = "https://goo.gl/MSJCxP"
       id = "bc95265c-780d-5451-bd12-d14495877e46"
@@ -40,12 +41,26 @@ rule Recon_Commands_Windows_Gen1 {
       $s18 = "wevtutil cl " ascii
       $s19 = "sc query type= service" ascii
       $s20 = "arp -a " ascii
+      $s21 = "systeminfo | findstr /B /C:\"OS Name\" /C:\"OS Version\""
+      $s22 = "net user %username%"
+      $s23 = "gpreport"
+      $s24 = "route print"
+      $s25 = "arp -A "
+      $s26 = "netsh firewall show state "
+      $s27 = "netsh firewall show config "
+      $fp4 = "Symantec Endpoint Protection" ascii
+      $fp5 = "Collecting IDS Service Logs" ascii
+      $fp6 = "TCP/IP Implementation Details" ascii wide
+      $fp7 = "keyword.command.dosbatch" ascii
+      $fp8 = "# http://www.sublimetext.com/docs/" ascii
+      $fp9 = "Define ETW traces for Windows " ascii
+      $fp10 = "Collect ETW/WPP traces for Windows" ascii
 
       $fp1 = "avdapp.dll" fullword wide
       $fp2 = "keyword.command.batchfile" ascii
       $fp3 = ".sublime-settings" ascii
    condition:
-      filesize < 1000KB and 4 of them
+      filesize < 1048576 and 4 of them
       and not 1 of ($fp*)
 }
 

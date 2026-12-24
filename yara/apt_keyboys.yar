@@ -17,7 +17,6 @@ rule KeyBoys_malware_1 {
       author = "Florian Roth (Nextron Systems)"
       reference = "http://www.pwc.co.uk/issues/cyber-security-data-privacy/research/the-keyboys-are-back-in-town.html"
       date = "2017-11-02"
-      modified = "2026-12-19"
       hash1 = "1d716cee0f318ee14d7c3b946a4626a1afe6bb47f69668065e00e099be362e22"
       hash2 = "a6e9951583073ab2598680b17b8b99bab280d6dca86906243bafaf3febdf1565"
       hash3 = "34f740e5d845710ede1d942560f503e117600bcc7c5c17e03c09bfc66556196c"
@@ -38,6 +37,7 @@ rule KeyBoys_malware_1 {
       $s6 = "Ping 127.0.0.1 goto Repeat" fullword ascii
       $s7 = "Start MoveFile %s -> %s" fullword ascii
       $s8 = "move %s\\dllcache%s %s\\dllcache\\%s" fullword ascii
+      $s9 = "%s\\cmd.exe /c \"%s\"" fullword ascii
    condition:
       uint16(0) == 0x5a4d and filesize < 3000KB and (
          pe.imphash() == "68f7eced34c46808756db4b0c45fb589" or
