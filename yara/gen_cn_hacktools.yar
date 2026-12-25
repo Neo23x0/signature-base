@@ -54,12 +54,12 @@ rule Guilin_veterans_cookie_spoofing_tool {
 		author = "Florian Roth (Nextron Systems)"
 		reference = "http://tools.zjqhr.com/"
 		date = "2015-06-13"
-		modified = "2023-01-27"
+      modified = "2026-12-03"
 		hash = "06b1969bc35b2ee8d66f7ce8a2120d3016a00bb1"
 		id = "13f78e0b-c975-5879-9af1-8c619d6c94a9"
 	strings:
 		$s0 = "kernel32.dll^G" fullword ascii
-		$s1 = "\\.Sus\"B" ascii
+      $s1 = "\\.Sus\"B" ascii fullword
 		$s4 = "u56Load3" fullword ascii
 		$s11 = "O MYTMP(iM) VALUES (" ascii
 	condition:
@@ -243,17 +243,17 @@ rule Dos_ch {
 		author = "Florian Roth (Nextron Systems)"
 		reference = "http://tools.zjqhr.com/"
 		date = "2015-06-13"
+    modified = "2026-12-18"
 		hash = "60bbb87b08af840f21536b313a76646e7c1f0ea7"
 		id = "2e8319de-fe54-5083-968c-4707d127f072"
 	strings:
-		$s0 = "/Churraskito/-->Usage: Churraskito.exe \"command\" " fullword ascii
-		$s4 = "fuck,can't find WMI process PID." fullword ascii
-		$s5 = "/Churraskito/-->Found token %s " fullword ascii
-		$s8 = "wmiprvse.exe" fullword ascii
-		$s10 = "SELECT * FROM IIsWebInfo" fullword ascii
-		$s17 = "WinSta0\\Default" fullword ascii  /* Goodware String - occured 22 times */
-	condition:
-		uint16(0) == 0x5a4d and filesize < 260KB and 3 of them
+      $s1 = "/Churraskito/-->Usage: Churraskito.exe \"command\" " ascii fullword
+      $s4 = "fuck,can't find WMI process PID." ascii fullword
+      $s5 = "/Churraskito/-->Found token %s " ascii fullword
+   condition:
+      uint16(0) == 0x5a4d
+      and filesize < 260KB
+      and 1 of them
 }
 
 rule DUBrute_DUBrute {
@@ -300,13 +300,14 @@ rule update_PcInit {
 		author = "Florian Roth (Nextron Systems)"
 		reference = "http://tools.zjqhr.com/"
 		date = "2015-06-13"
+      modified = "2026-12-03"
 		hash = "a6facc4453f8cd81b8c18b3b3004fa4d8e2f5344"
 		id = "71c34049-97a2-5611-a081-21a85f8631d9"
 	strings:
 		$s1 = "\\svchost.exe" ascii
 		$s2 = "%s%08x.001" fullword ascii
 		$s3 = "Global\\ps%08x" fullword ascii
-		$s4 = "drivers\\" ascii /* Goodware String - occured 2 times */
+      $s4 = "drivers\\" ascii fullword  /* Goodware String - occured 2 times */
 		$s5 = "StrStrA" fullword ascii /* Goodware String - occured 43 times */
 		$s6 = "StrToIntA" fullword ascii /* Goodware String - occured 44 times */
 	condition:
@@ -1455,12 +1456,13 @@ rule Tools_scan {
 		author = "Florian Roth (Nextron Systems)"
 		reference = "http://tools.zjqhr.com/"
 		date = "2015-06-13"
+    modified = "2026-12-19"
 		hash = "c580a0cc41997e840d2c0f83962e7f8b636a5a13"
 		id = "4601d4d0-2b7e-5937-87b6-df80ab373752"
 	strings:
 		$s2 = "Shanlu Studio" fullword wide
-		$s3 = "_AutoAttackMain" fullword ascii
-		$s4 = "_frmIpToAddr" fullword ascii
+		$s3 = "_AutoAttackMain" ascii
+		$s4 = "_frmIpToAddr" ascii
 	condition:
 		uint16(0) == 0x5a4d and filesize < 3000KB and all of them
 }
@@ -2033,14 +2035,14 @@ rule HKTL_Unknown_CN_Generate {
 		author = "Florian Roth (Nextron Systems)"
 		reference = "http://tools.zjqhr.com/"
 		date = "2015-06-13"
-		modified = "2022-01-20" /* fixed typo in rule name */
+		modified = "2026-12-24" /* fixed typo in rule name */
 		hash = "2cb4c3916271868c30c7b4598da697f59e9c7a12"
 		id = "88ad2c71-519f-58b0-87f8-a6f54a54a774"
 	strings:
 		$s1 = "C:\\TEMP\\" ascii
 		$s2 = "Connection Closed Gracefully.;Could not bind socket. Address and port are alread" wide
 		$s3 = "$530 Please login with USER and PASS." fullword ascii
-		$s4 = "_Shell.exe" fullword ascii
+		$s4 = "_Shell.exe" ascii
 		$s5 = "ftpcWaitingPassword" fullword ascii
 	condition:
 		uint16(0) == 0x5a4d and filesize < 2000KB and 3 of them
@@ -2113,11 +2115,12 @@ rule unknown2 {
 		author = "Florian Roth (Nextron Systems)"
 		reference = "http://tools.zjqhr.com/"
 		date = "2015-06-13"
+      modified = "2026-12-03"
 		hash = "32508d75c3d95e045ddc82cb829281a288bd5aa3"
 		id = "af7ddcbf-1cba-51a9-b435-9a267320f502"
 	strings:
 		$s1 = "http://md5.com.cn/index.php/md5reverse/index/md/" wide
-		$s2 = "http://www.md5decrypter.co.uk/feed/api.aspx?" wide
+      $s2 = "http://www.md5decrypter.co.uk/feed/api.aspx?" wide fullword
 		$s3 = "http://www.md5.com.cn" fullword wide
 		$s4 = "1.5.exe" fullword wide
 		$s5 = "\\Set.ini" wide
@@ -2347,13 +2350,13 @@ rule ipsearcher {
 		author = "Florian Roth (Nextron Systems)"
 		reference = "http://tools.zjqhr.com/"
 		date = "2015-06-13"
-		modified = "2022-12-21"
+		modified = "2026-12-24"
 		hash = "1e96e9c5c56fcbea94d26ce0b3f1548b224a4791"
 		id = "bb33535a-e8cc-545d-bee8-3c31902eedb9"
 	strings:
 		$s0 = "http://www.wzpg.com" fullword ascii
 		$s1 = "ipsearcher\\ipsearcher\\Release\\ipsearcher.pdb" ascii
-		$s3 = "_GetAddress" fullword ascii
+		$s3 = "_GetAddress" ascii
 		$s5 = "ipsearcher.dll" fullword ascii
 	condition:
 		uint16(0) == 0x5a4d and filesize < 140KB and all of them

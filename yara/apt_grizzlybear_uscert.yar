@@ -15,14 +15,16 @@ rule IMPLANT_1_v1 {
       author = "US CERT"
       reference = "https://www.us-cert.gov/ncas/current-activity/2017/02/10/Enhanced-Analysis-GRIZZLY-STEPPE"
       date = "2017-02-10"
+      modified = "2026-12-21"
       score = 85
       id = "eb3fc39b-08ca-51df-a9b4-7b28b107b700"
    strings:
-      $STR1 = {6A ?? E8 ?? ?? FF FF 59 85 C0 74 0B 8B C8 E8 ?? ?? FF FF 8B F0
-         EB 02 33 F6 8B CE E8 ?? ?? FF FF 85 F6 74 0E 8B CE E8 ?? ?? FF FF 56
-         E8 ?? ?? FF FF 59}
+      $s1 = { 6A ?? E8 ?? ?? FF FF 59 85 C0 74 0B 8B C8 E8 ?? ?? FF FF 8B F0 }
+      $s2 = { EB 02 33 F6 8B CE E8 ?? ?? FF FF 85 F6 74 0E 8B CE E8 ?? ?? FF FF 56 }
+      $s3 = { E8 ?? ?? FF FF 59 }
    condition:
-      (uint16(0) == 0x5A4D) and all of them
+      uint16(0) == 0x5a4d
+      and all of them
 }
 
 rule IMPLANT_1_v2 {
@@ -827,14 +829,14 @@ rule IMPLANT_4_v5 {
       author = "US CERT"
       reference = "https://www.us-cert.gov/ncas/current-activity/2017/02/10/Enhanced-Analysis-GRIZZLY-STEPPE"
       date = "2017-02-10"
+      modified = "2026-12-24"
       score = 85
       id = "d203f3c6-4e86-5632-ad5d-61763ee59bbe"
    strings:
-      $GEN_HASH = {0F BE C9 C1 C0 07 33 C1}
+      $x1 = { 0F BE C9 C1 C0 07 33 C1 }
    condition:
-      (uint16(0) == 0x5A4D or uint16(0) == 0xCFD0 or
-      uint16(0) == 0xC3D4 or uint32(0) == 0x46445025 or
-      uint32(1) == 0x6674725C) and all of them
+      filesize < 5MB
+      and $x1
 }
 
 /* TOO MANY FALSE POSITIVES
@@ -1387,6 +1389,7 @@ rule IMPLANT_8_v1
       author = "US CERT"
       reference = "https://www.us-cert.gov/ncas/current-activity/2017/02/10/Enhanced-Analysis-GRIZZLY-STEPPE"
       date = "2017-02-10"
+      modified = "2026-12-21"
       score = 65
       id = "eeaa43c1-6004-5d64-bdc1-f84b3c68d741"
    strings:
@@ -1398,9 +1401,6 @@ rule IMPLANT_8_v1
       $REF_var_4 = "&cd=" wide
       $REF_var_5 = "&ved=" wide
       $REF_var_6 = "&url=" wide
-      $REF_var_7 = "&ei=" wide
-      $REF_var_8 = "&usg=" wide
-      $REF_var_9 = "&bvm=" wide
       /*
       $REF_value_1 = "QFj" wide
       $REF_value_2 = "bv.81" wide

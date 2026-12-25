@@ -121,6 +121,7 @@ rule HKTL_Empire_PowerUp {
       ( uint16(0) == 0x233c and filesize < 2000KB and 1 of them ) or all of them
 }
 
+
 rule Empire_Invoke_Mimikatz_Gen {
    meta:
       description = "Detects Empire component - file Invoke-Mimikatz.ps1"
@@ -128,13 +129,14 @@ rule Empire_Invoke_Mimikatz_Gen {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://github.com/adaptivethreat/Empire"
       date = "2016-11-05"
+      modified = "2026-12-18"
       hash1 = "4725a57a5f8b717ce316f104e9472e003964f8eae41a67fd8c16b4228e3d00b3"
       id = "1f771a17-2534-5811-80bd-bc1bab37d97c"
    strings:
       $s1 = "= \"TVqQAAMAAAAEAAAA//8AALgAAAAAAAAAQ" ascii
       $s2 = "Invoke-Command -ScriptBlock $RemoteScriptBlock -ArgumentList @($PEBytes64, $PEBytes32, \"Void\", 0, \"\", $ExeArgs)" fullword ascii
    condition:
-      ( uint16(0) == 0x7566 and filesize < 4000KB and 1 of them ) or all of them
+      ( uint16(0) == 0x7566 and filesize < 7000KB and 1 of them ) or all of them
 }
 
 rule Empire_Get_GPPPassword {
@@ -375,6 +377,7 @@ rule Empire_PowerShell_Framework_Gen1 {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://github.com/adaptivethreat/Empire"
       date = "2016-11-05"
+      modified = "2026-12-21"
       super_rule = 1
       hash1 = "1be3e3ec0e364db0c00fad2c59c7041e23af4dd59c4cc7dc9dcf46ca507cd6c8"
       hash2 = "a3428a7d4f9e677623fadff61b2a37d93461123535755ab0f296aa3b0396eb28"
@@ -386,7 +389,7 @@ rule Empire_PowerShell_Framework_Gen1 {
       $s1 = "Write-BytesToMemory -Bytes $Shellcode" ascii
       $s2 = "$GetCommandLineAAddrTemp = Add-SignedIntAsUnsigned $GetCommandLineAAddrTemp ($Shellcode1.Length)" fullword ascii
    condition:
-      ( uint16(0) == 0x7566 and filesize < 4000KB and 1 of them ) or all of them
+      ( uint16(0) == 0x7566 and filesize < 7168000 and 1 of them ) or all of them
 }
 
 rule Empire_PowerUp_Gen {
@@ -424,7 +427,7 @@ rule Empire_PowerShell_Framework_Gen2 {
       $x1 = "$DllMain = [System.Runtime.InteropServices.Marshal]::GetDelegateForFunctionPointer($DllMainPtr, $DllMainDelegate)" fullword ascii
       $s20 = "#Shellcode: CallDllMain.asm" fullword ascii
    condition:
-      ( uint16(0) == 0x7566 and filesize < 4000KB and 1 of them ) or all of them
+      ( uint16(0) == 0x7566 and filesize < 7168000 and 1 of them ) or all of them
 }
 
 rule Empire_Agent_Gen {
@@ -523,6 +526,7 @@ rule Empire_PowerShell_Framework_Gen4 {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://github.com/adaptivethreat/Empire"
       date = "2016-11-05"
+      modified = "2026-12-24"
       super_rule = 1
       hash1 = "743c51334f17751cfd881be84b56f648edbdaf31f8186de88d094892edc644a9"
       hash2 = "1be3e3ec0e364db0c00fad2c59c7041e23af4dd59c4cc7dc9dcf46ca507cd6c8"
@@ -541,7 +545,7 @@ rule Empire_PowerShell_Framework_Gen4 {
       $s3 = "$Kern32Handle = $GetModuleHandle.Invoke($null, @($Module))" fullword ascii
       $s4 = "$DynAssembly = New-Object System.Reflection.AssemblyName('ReflectedDelegate')" fullword ascii
    condition:
-      ( uint16(0) == 0x7566 and filesize < 4000KB and 1 of them ) or all of them
+      ( uint16(0) == 0x7566 and filesize < 7168000 and 1 of them ) or all of them
 }
 
 rule Empire_Invoke_CredentialInjection_Invoke_Mimikatz_Gen {
@@ -551,6 +555,7 @@ rule Empire_Invoke_CredentialInjection_Invoke_Mimikatz_Gen {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://github.com/adaptivethreat/Empire"
       date = "2016-11-05"
+      modified = "2026-12-21"
       super_rule = 1
       hash1 = "1be3e3ec0e364db0c00fad2c59c7041e23af4dd59c4cc7dc9dcf46ca507cd6c8"
       hash2 = "4725a57a5f8b717ce316f104e9472e003964f8eae41a67fd8c16b4228e3d00b3"
@@ -559,7 +564,7 @@ rule Empire_Invoke_CredentialInjection_Invoke_Mimikatz_Gen {
       $s1 = "$PELoadedInfo = Invoke-MemoryLoadLibrary -PEBytes $PEBytes -ExeArgs $ExeArgs -RemoteProcHandle $RemoteProcHandle" fullword ascii
       $s2 = "$PELoadedInfo = Invoke-MemoryLoadLibrary -PEBytes $PEBytes -ExeArgs $ExeArgs" fullword ascii
    condition:
-      ( uint16(0) == 0x7566 and filesize < 4000KB and 1 of them ) or all of them
+      ( uint16(0) == 0x7566 and filesize < 7168000 and 1 of them ) or all of them
 }
 
 rule Empire_Invoke_Gen {

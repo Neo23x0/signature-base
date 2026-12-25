@@ -58,20 +58,30 @@ rule HKTL_NET_AdCollector_Sep22_1 {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://github.com/dev-2null/ADCollector"
       date = "2022-09-15"
+      modified = "2026-12-19"
       score = 75
       hash1 = "241390219a0a773463601ca68b77af97453c20af00a66492a7a78c04d481d338"
       hash2 = "cc086eb7316e68661e3d547b414890d5029c5cc460134d8b628f4b0be7f27fb3"
       id = "48b376e4-752b-523e-b34e-65b6944c33fb"
    strings:
-      $x1 = "ADCollector.exe --SPNs --Term key --Acls 'CN=Domain Admins,CN=Users,DC=lab,DC=local'" wide fullword
+      $x1 = "\\ADCollector.pdb" ascii wide fullword
+      $x2 = "d1ae1acf-8aa2-4935-acdf-ec22bae2df76"
+      $x3 = "HelpTextVOnly enumerate Nested Group Membership and Applied Group Policies on the target objectE"
+      $x4 = "GetGPPPass"
+      $x5 = "Alternative Domain Controller (Hostname/IP) to connect to"
+
       $s1 = "ADCollector.exe" wide fullword
       $s2 = "ENCRYPTED_TEXT_PASSWORD_ALLOWED" ascii fullword
       $s3 = "\\Policies\\{31B2F340-016D-11D2-945F-00C04FB984F9}\\MACHINE\\Microsoft\\Windows NT\\SecEdit\\GptTmpl.inf" wide
       $s4 = "[-] Password Does Not Expire Accounts:" wide
       $s5 = "  * runAs:       {0}" wide fullword
    condition:
-      uint16(0) == 0x5a4d and
-      filesize < 300KB and ( 1 of ($x*) or 3 of them )
+      uint16(0) == 0x5a4d
+      and filesize < 921600
+      and (
+         1 of ($x*)
+         or 3 of them
+      )
 }
 
 rule HKTL_NET_NAME_MaliciousClickOnceGenerator {
@@ -156,9 +166,10 @@ rule HKTL_NET_NAME_SharPyShell {
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
         author = "Arnim Rupp"
         date = "2021-01-22"
+      modified = "2026-12-03"
         id = "3069c5eb-446e-5bfa-9df0-2e03f229d4d1"
     strings:
-        $name = "SharPyShell" ascii wide
+      $name = "SharPyShell" ascii wide fullword
         $compile = "AssemblyTitle" ascii wide
     condition:
         (uint16(0) == 0x5A4D and uint32(uint32(0x3C)) == 0x00004550) and all of them
@@ -171,9 +182,10 @@ rule HKTL_NET_NAME_GhostLoader {
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
         author = "Arnim Rupp"
         date = "2021-01-22"
+      modified = "2026-12-03"
         id = "d8d88f3f-f250-55ff-88a6-4623e12ef89d"
     strings:
-        $name = "GhostLoader" ascii wide
+      $name = "GhostLoader" ascii wide fullword
         $compile = "AssemblyTitle" ascii wide
     condition:
         (uint16(0) == 0x5A4D and uint32(uint32(0x3C)) == 0x00004550) and all of them
@@ -279,7 +291,7 @@ rule HKTL_NET_NAME_Recon_AD {
         date = "2021-01-22"
         id = "097de5cd-0cd4-59cc-a7b7-54cad8e6d230"
     strings:
-        $name = "Recon-AD" ascii wide
+      $name = "Recon-AD" ascii fullword wide
         $compile = "AssemblyTitle" ascii wide
     condition:
         (uint16(0) == 0x5A4D and uint32(uint32(0x3C)) == 0x00004550) and all of them
@@ -322,9 +334,10 @@ rule HKTL_NET_NAME_K8tools {
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
         author = "Arnim Rupp"
         date = "2021-01-22"
+      modified = "2026-12-03"
         id = "b30fc856-073d-542f-b222-a957322732c2"
     strings:
-        $name = "K8tools" ascii wide
+      $name = "K8tools" ascii wide fullword
         $compile = "AssemblyTitle" ascii wide
     condition:
         (uint16(0) == 0x5A4D and uint32(uint32(0x3C)) == 0x00004550) and all of them
@@ -367,9 +380,10 @@ rule HKTL_NET_NAME_metasploit_sharp {
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
         author = "Arnim Rupp"
         date = "2021-01-22"
+      modified = "2026-12-03"
         id = "b425f241-4887-5368-b42b-3fbbd3b769c6"
     strings:
-        $name = "metasploit-sharp" ascii wide
+      $name = "metasploit-sharp" ascii wide fullword
         $compile = "AssemblyTitle" ascii wide
     condition:
         (uint16(0) == 0x5A4D and uint32(uint32(0x3C)) == 0x00004550) and all of them
@@ -382,9 +396,10 @@ rule HKTL_NET_NAME_trevorc2 {
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
         author = "Arnim Rupp"
         date = "2021-01-22"
+      modified = "2026-12-03"
         id = "d1634a0d-6964-5886-b836-85c3ce6b8a17"
     strings:
-        $name = "trevorc2" ascii wide
+      $name = "trevorc2" ascii wide fullword
         $compile = "AssemblyTitle" ascii wide
     condition:
         (uint16(0) == 0x5A4D and uint32(uint32(0x3C)) == 0x00004550) and all of them
@@ -412,9 +427,10 @@ rule HKTL_NET_NAME_AggressiveProxy {
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
         author = "Arnim Rupp"
         date = "2021-01-22"
+      modified = "2026-12-03"
         id = "e2d3c4e2-404b-59f8-b3d0-a7cef4dfd0ff"
     strings:
-        $name = "AggressiveProxy" ascii wide
+      $name = "AggressiveProxy" ascii wide fullword
         $compile = "AssemblyTitle" ascii wide
     condition:
         (uint16(0) == 0x5A4D and uint32(uint32(0x3C)) == 0x00004550) and all of them
@@ -457,9 +473,10 @@ rule HKTL_NET_NAME_weevely3 {
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
         author = "Arnim Rupp"
         date = "2021-01-22"
+      modified = "2026-12-03"
         id = "6bf766b6-d065-5a84-8258-3be448b9cbb8"
     strings:
-        $name = "weevely3" ascii wide
+      $name = "weevely3" ascii wide fullword
         $compile = "AssemblyTitle" ascii wide
     condition:
         (uint16(0) == 0x5A4D and uint32(uint32(0x3C)) == 0x00004550) and all of them
@@ -472,9 +489,10 @@ rule HKTL_NET_NAME_FudgeC2 {
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
         author = "Arnim Rupp"
         date = "2021-01-22"
+      modified = "2026-12-03"
         id = "a8e70bce-76dd-53dc-9a19-1cc6795fdef3"
     strings:
-        $name = "FudgeC2" ascii wide
+      $name = "FudgeC2" ascii wide fullword
         $compile = "AssemblyTitle" ascii wide
     condition:
         (uint16(0) == 0x5A4D and uint32(uint32(0x3C)) == 0x00004550) and all of them
@@ -502,9 +520,10 @@ rule HKTL_NET_NAME_SharpHose {
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
         author = "Arnim Rupp"
         date = "2021-01-22"
+      modified = "2026-12-03"
         id = "89b00eb0-f1a2-5c77-a5b0-2329b08aadb7"
     strings:
-        $name = "SharpHose" ascii wide
+      $name = "SharpHose" ascii wide fullword
         $compile = "AssemblyTitle" ascii wide
     condition:
         (uint16(0) == 0x5A4D and uint32(uint32(0x3C)) == 0x00004550) and all of them
@@ -532,9 +551,10 @@ rule HKTL_NET_NAME_RdpThief {
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
         author = "Arnim Rupp"
         date = "2021-01-22"
+      modified = "2026-12-03"
         id = "5ad4feec-50db-5ebb-a609-9196e72a24aa"
     strings:
-        $name = "RdpThief" ascii wide
+      $name = "RdpThief" ascii wide fullword
         $compile = "AssemblyTitle" ascii wide
     condition:
         (uint16(0) == 0x5A4D and uint32(uint32(0x3C)) == 0x00004550) and all of them
@@ -547,12 +567,22 @@ rule HKTL_NET_NAME_RunasCs {
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
         author = "Arnim Rupp"
         date = "2021-01-22"
+        modified = "2026-12-24"
         id = "c5fc5b01-1d30-5af5-be99-e629cb23295b"
     strings:
-        $name = "RunasCs" ascii wide
-        $compile = "AssemblyTitle" ascii wide
-    condition:
-        (uint16(0) == 0x5A4D and uint32(uint32(0x3C)) == 0x00004550) and all of them
+      $name = "RunasCs" ascii wide fullword
+
+      $compile = "AssemblyTitle" ascii wide
+
+      $fp1 = "Atera.AgentPackages.CommonLib" ascii wide
+   condition:
+      (
+         uint16(0) == 0x5a4d
+         and uint32(uint32(0x3C)) == 0x00004550
+      )
+      and $name
+      and $compile
+      and not 1 of ($fp*)
 }
 
 rule HKTL_NET_NAME_NativePayload_IP6DNS {
@@ -592,9 +622,10 @@ rule HKTL_NET_NAME_C2Bridge {
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
         author = "Arnim Rupp"
         date = "2021-01-22"
+      modified = "2026-12-03"
         id = "357051aa-61ea-5454-a996-b4e3a45ac865"
     strings:
-        $name = "C2Bridge" ascii wide
+      $name = "C2Bridge" ascii wide fullword
         $compile = "AssemblyTitle" ascii wide
     condition:
         (uint16(0) == 0x5A4D and uint32(uint32(0x3C)) == 0x00004550) and all of them
@@ -727,9 +758,10 @@ rule HKTL_NET_NAME_tvasion {
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
         author = "Arnim Rupp"
         date = "2021-01-22"
+      modified = "2026-12-03"
         id = "324cddc6-36d9-5670-827e-24e80dcc66a9"
     strings:
-        $name = "tvasion" ascii wide
+      $name = "tvasion" ascii wide fullword
         $compile = "AssemblyTitle" ascii wide
     condition:
         (uint16(0) == 0x5A4D and uint32(uint32(0x3C)) == 0x00004550) and all of them
@@ -742,9 +774,10 @@ rule HKTL_NET_NAME_ibombshell {
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
         author = "Arnim Rupp"
         date = "2021-01-22"
+      modified = "2026-12-03"
         id = "02f3272f-8e75-5df4-9052-a315ae202050"
     strings:
-        $name = "ibombshell" ascii wide
+      $name = "ibombshell" ascii fullword wide
         $compile = "AssemblyTitle" ascii wide
     condition:
         (uint16(0) == 0x5A4D and uint32(uint32(0x3C)) == 0x00004550) and all of them
@@ -757,9 +790,10 @@ rule HKTL_NET_NAME_RemoteProcessInjection {
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
         author = "Arnim Rupp"
         date = "2021-01-22"
+      modified = "2026-12-03"
         id = "f1698cf2-211a-551a-8bc4-4faefcc6106f"
     strings:
-        $name = "RemoteProcessInjection" ascii wide
+      $name = "RemoteProcessInjection" ascii wide fullword
         $compile = "AssemblyTitle" ascii wide
     condition:
         (uint16(0) == 0x5A4D and uint32(uint32(0x3C)) == 0x00004550) and all of them
@@ -772,9 +806,10 @@ rule HKTL_NET_NAME_CACTUSTORCH {
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
         author = "Arnim Rupp"
         date = "2021-01-22"
+      modified = "2026-12-03"
         id = "7b1e3015-fada-592c-b120-20aa12247d32"
     strings:
-        $name = "CACTUSTORCH" ascii wide
+      $name = "CACTUSTORCH" ascii wide fullword
         $compile = "AssemblyTitle" ascii wide
     condition:
         (uint16(0) == 0x5A4D and uint32(uint32(0x3C)) == 0x00004550) and all of them
@@ -817,9 +852,10 @@ rule HKTL_NET_NAME_StageStrike {
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
         author = "Arnim Rupp"
         date = "2021-01-22"
+      modified = "2026-12-03"
         id = "e3f9de04-87f6-5b07-b5b0-a26167937fcc"
     strings:
-        $name = "StageStrike" ascii wide
+      $name = "StageStrike" ascii wide fullword
         $compile = "AssemblyTitle" ascii wide
     condition:
         (uint16(0) == 0x5A4D and uint32(uint32(0x3C)) == 0x00004550) and all of them

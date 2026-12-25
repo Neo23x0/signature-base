@@ -76,7 +76,7 @@ rule RUAG_APT_Malware_Gen2 {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://www.govcert.admin.ch/blog/22/technical-report-about-the-ruag-espionage-case"
       date = "2016-06-09"
-      modified = "2023-01-06"
+      modified = "2026-12-21"
       score = 90
       hash1 = "0e1bf347c37fb199886f1e675e372ba55ac4627e8be2f05a76c2c64f9b6ed0e4"
       hash2 = "7206075cd8f1004e8f1f759d46e98bfad4098b8642412811a214c0155a1f08b9"
@@ -103,8 +103,18 @@ rule RUAG_APT_Malware_Gen2 {
       $s6 = "\\\\.\\Global\\PIPE\\" ascii
       $s7 = "ieuser.exe" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 2000KB and ( 1 of ($x*) or 5 of ($s*) ) )
-      or ( 10 of them )
+      (
+         uint16(0) == 0x5a4d
+         and filesize < 2048000
+         and (
+            1 of ($x*)
+            or 5 of ($s*)
+         )
+         or (
+            10 of them
+         )
+      )
+      and not uint16(0) == 0x2
 }
 
 rule Turla_APT_Malware_Gen3 {
@@ -115,6 +125,7 @@ rule Turla_APT_Malware_Gen3 {
 		family = "Turla"
 		reference = "https://www.govcert.admin.ch/blog/22/technical-report-about-the-ruag-espionage-case"
 		date = "2016-06-09"
+    modified = "2026-12-21"
 		hash1 = "c49111af049dd9746c6b1980db6e150b2a79ca1569b23ed2cba81c85c00d82b4"
 		hash2 = "b62a643c96e2e41f639d2a8ce11d61e6b9d7fb3a9baf011120b7fec1b4ee3cf4"
 		hash3 = "edb12790b5cd959bc2e53a4b369a4fd747153e6c9d50f6a69ff047f7857a4348"
@@ -125,28 +136,38 @@ rule Turla_APT_Malware_Gen3 {
 		hash8 = "7206075cd8f1004e8f1f759d46e98bfad4098b8642412811a214c0155a1f08b9"
 		hash9 = "edb12790b5cd959bc2e53a4b369a4fd747153e6c9d50f6a69ff047f7857a4348"
 		id = "8cb7d873-e4f9-553e-84e8-dbc0d31f65ab"
-	strings:
-		$x1 = "\\\\.\\pipe\\sdlrpc" fullword ascii
-		$x2 = "WaitMutex Abandoned %p" fullword ascii
-		$x3 = "OPER|Wrong config: no port|" fullword ascii
-		$x4 = "OPER|Wrong config: no lastconnect|" fullword ascii
-		$x5 = "OPER|Wrong config: empty address|" fullword ascii
-		$x6 = "Trans task %d obj %s ACTIVE fail robj %s" fullword ascii
-		$x7 = "OPER|Wrong config: no auth|" fullword ascii
-		$x8 = "OPER|Sniffer '%s' running... ooopppsss...|" fullword ascii
+   strings:
+      $x1 = "Mozilla/4.0 (compatible; MSIE %d.0; " ascii fullword
+      $x2 = "\\\\.\\pipe\\sdlrpc" ascii fullword
+      $x3 = "WaitMutex Abandoned %p" ascii fullword
+      $x4 = "OPER|Wrong config: no port|" ascii fullword
+      $x5 = "OPER|Wrong config: no lastconnect|" ascii fullword
+      $x6 = "OPER|Wrong config: empty address|" ascii fullword
+      $x7 = "Trans task %d obj %s ACTIVE fail robj %s" ascii fullword
+      $x8 = "OPER|Wrong config: no auth|" ascii fullword
+      $x9 = "OPER|Sniffer '%s' running... ooopppsss...|" ascii fullword
 
-		$s1 = "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\5.0\\User Agent\\Post Platform" fullword ascii
-		$s2 = "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\5.0\\User Agent\\Pre Platform" fullword ascii
-		$s3 = "www.yahoo.com" fullword ascii
-		$s4 = "MSXIML.DLL" fullword wide
-		$s5 = "www.bing.com" fullword ascii
-		$s6 = "%s: http://%s%s" fullword ascii
-		$s7 = "/javascript/view.php" fullword ascii
-		$s8 = "Task %d failed %s,%d" fullword ascii
-		$s9 = "Mozilla/4.0 (compatible; MSIE %d.0; " fullword ascii
-	condition:
-		( uint16(0) == 0x5a4d and filesize < 2000KB and ( 1 of ($x*) or 6 of ($s*) ) )
-		or ( 10 of them )
+      $s1 = "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\5.0\\User Agent\\Post Platform" ascii fullword
+      $s2 = "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\5.0\\User Agent\\Pre Platform" ascii fullword
+      $s3 = "www.yahoo.com" ascii fullword
+      $s4 = "MSXIML.DLL" wide fullword
+      $s5 = "www.bing.com" ascii fullword
+      $s6 = "%s: http://%s%s" ascii fullword
+      $s7 = "/javascript/view.php" ascii fullword
+      $s8 = "Task %d failed %s,%d" ascii fullword
+   condition:
+      (
+         uint16(0) == 0x5a4d
+         and filesize < 2048000
+         and (
+            1 of ($x*)
+            or 6 of ($s*)
+         )
+         or (
+            10 of them
+         )
+      )
+      and not uint16(0) == 0x2
 }
 
 rule Turla_Mal_Script_Jan18_1 {

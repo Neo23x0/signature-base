@@ -85,27 +85,24 @@ rule WoolenGoldfish_Generic_3 {
 		author = "Florian Roth (Nextron Systems)"
 		reference = "http://goo.gl/NpJpVZ"
 		date = "2015/03/25"
+    modified = "2026-12-19"
 		score = 90
 		hash1 = "86222ef166474e53f1eb6d7e6701713834e6fee7"
 		hash2 = "e8dbcde49c7f760165ebb0cb3452e4f1c24981f5"
 		id = "5c227d24-624c-5fb5-a2ea-a971fda8bfba"
 	strings:
-		$x1 = "... get header FATAL ERROR !!!  %d bytes read > header_size" fullword ascii
-		$x2 = "index.php?c=%S&r=%x&u=1&t=%S" fullword wide
-		$x3 = "connect_back_tcp_channel#do_connect:: Error resolving connect back hostname" fullword ascii
+      $x1 = "... get header FATAL ERROR !!!  %d bytes read > header_size" ascii fullword
+      $x2 = "index.php?c=%S&r=%x&u=1&t=%S" wide fullword
+      $x3 = "connect_back_tcp_channel#do_connect:: Error resolving connect back hostname" ascii fullword
 
-		$s0 = "kernel32.dll GetProcAddressLoadLibraryAws2_32.dll" fullword ascii
-		$s1 = "Content-Type: multipart/form-data; boundary=%S" fullword wide
-		$s2 = "Attempting to unlock uninitialized lock!" fullword ascii
-		$s4 = "unable to load kernel32.dll" fullword ascii
-		$s5 = "index.php?c=%S&r=%x" fullword wide
-		$s6 = "%s len:%d " fullword ascii
-		$s7 = "Encountered error sending syscall response to client" fullword ascii
-		$s9 = "/info.dat" fullword ascii
-		$s10 = "Error entering thread lock" fullword ascii
-		$s11 = "Error exiting thread lock" fullword ascii
-		$s12 = "connect_back_tcp_channel_init:: socket() failed" fullword ascii
-	condition:
-		( 1 of ($x*) ) or
-		( 8 of ($s*) )
+      $s0 = "kernel32.dll GetProcAddressLoadLibraryAws2_32.dll" ascii fullword
+      $s1 = "Content-Type: multipart/form-data; boundary=%S" wide fullword
+      $s4 = "unable to load kernel32.dll" ascii fullword
+      $s5 = "index.php?c=%S&r=%x" wide fullword
+      $s6 = "%s len:%d " ascii fullword
+      $s7 = "Encountered error sending syscall response to client" ascii fullword
+      $s9 = "/info.dat" ascii fullword
+   condition:
+      1 of ($x*)
+      or 5 of them
 }

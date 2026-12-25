@@ -6,7 +6,7 @@ rule SUSP_XORed_Mozilla_Oct19 {
       author = "Florian Roth"
       reference = "https://gchq.github.io/CyberChef/#recipe=XOR_Brute_Force()"
       date = "2019-10-28"
-      modified = "2023-11-03"
+      modified = "2026-12-20"
       score = 60
       id = "71e5b399-c384-5330-ae52-4e0a806e7969"
    strings:
@@ -22,6 +22,9 @@ rule SUSP_XORed_Mozilla_Oct19 {
       and not $xof1 
       and not 1 of ($fpa*)
       and not $fpb1 at 0
+      and not uint32(0) == 0x434d5953  /* Norton Security */
+      and not uint32(0) == 0x344d444b  /* Kaspersky Lab */
+      and not uint32(0) == 0x42444c49  /* Kaspersky Lab */
 }
 
 rule SUSP_XORed_MSDOS_Stub_Message {

@@ -134,20 +134,27 @@ rule Codoso_Gh0st_3 {
 		author = "Florian Roth (Nextron Systems)"
 		reference = "https://www.proofpoint.com/us/exploring-bergard-old-malware-new-tricks"
 		date = "2016-01-30"
+    modified = "2026-12-19"
 		hash = "bf52ca4d4077ae7e840cf6cd11fdec0bb5be890ddd5687af5cfa581c8c015fcd"
 		id = "55fb17c5-ee11-55be-9af3-e9fe8d6160b5"
 	strings:
-		$x1 = "RunMeByDLL32" fullword ascii
+      $x1 = "RunMeByDLL32" ascii fullword
 
-		$s1 = "svchost.dll" fullword wide
-		$s2 = "server.dll" fullword ascii
-		$s3 = "Copyright ? 2008" fullword wide
-		$s4 = "testsupdate33" fullword ascii
-		$s5 = "Device Protect Application" fullword wide
-		$s6 = "MSVCP60.DLL" fullword ascii /* Goodware String - occured 1 times */
-		$s7 = "mail-news.eicp.net" fullword ascii
-	condition:
-		uint16(0) == 0x5a4d and filesize < 195KB and $x1 or 4 of them
+      $s1 = "svchost.dll" wide fullword
+      $s2 = "server.dll" ascii fullword
+      $s3 = "Copyright ? 2008" wide fullword
+      $s4 = "testsupdate33" ascii fullword
+      $s5 = "Device Protect Application" wide fullword
+      $s6 = "MSVCP60.DLL" ascii fullword  /* Goodware String - occured 1 times */
+      $s7 = "mail-news.eicp.net" ascii fullword
+   condition:
+      uint16(0) == 0x5a4d
+      and filesize < 199680
+      and (
+         1 of ($x*)
+         or 4 of them
+      )
+      or 6 of them
 }
 rule Codoso_Gh0st_2 {
 	meta:

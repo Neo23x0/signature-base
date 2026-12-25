@@ -138,6 +138,7 @@ rule Malware_MsUpdater_String_in_EXE {
 		score = 50
 		reference = "VT Analysis"
 		date = "2015-06-03"
+    modified = "2026-12-24"
 		hash = "b1a2043b7658af4d4c9395fa77fde18ccaf549bb"
 		id = "c7da9e1e-3a8d-54b6-b102-0e1095d99cc4"
 	strings:
@@ -151,6 +152,7 @@ rule Malware_MsUpdater_String_in_EXE {
 		$fp1 = "_msupdate_" wide /* False Positive */
 		$fp2 = "_msupdate_" ascii /* False Positive */
 		$fp3 = "/kies" wide
+    $fp4 = "Agilent Technologies" wide
 	condition:
 		uint16(0) == 0x5a4d and filesize < 500KB and ( 1 of ($x*) ) and not ( 1 of ($fp*) )
 }

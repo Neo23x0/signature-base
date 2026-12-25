@@ -16,6 +16,7 @@ rule Regin_APT_KernelDriver_Generic_A {
 		description = "Generic rule for Regin APT kernel driver Malware - Symantec http://t.co/qu53359Cb2"
 		author = "@Malwrsignatures - included in APT Scanner THOR"
 		date = "23.11.14"
+    modified = "2026-12-19"
 		hash1 = "187044596bc1328efa0ed636d8aa4a5c"
 		hash2 = "06665b96e293b23acc80451abb413e50"
 		hash3 = "d240f06e98c8d3e647cbf4d442d79475"
@@ -36,7 +37,8 @@ rule Regin_APT_KernelDriver_Generic_A {
 		$x1 = "LRich6" fullword ascii
 		$x2 = "KeServiceDescriptorTable" fullword ascii
 	condition:
-		uint16(0) == 0x5a4d and $m0 at 0 and $m1 and
+		uint16(0) == 0x5a4d and filesize < 20KB
+    and $m0 at 0 and $m1 and
 		all of ($s*) and 1 of ($x*)
 }
 

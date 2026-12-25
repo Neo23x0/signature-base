@@ -12,6 +12,7 @@ rule Kraken_Bot_Sample {
 		author = "Florian Roth (Nextron Systems)"
 		reference = "https://blog.gdatasoftware.com/blog/article/dissecting-the-kraken.html"
 		date = "2015-05-07"
+    modified = "2026-12-19"
 		hash = "798e9f43fc199269a3ec68980eb4d91eb195436d"
 		score = 90
 		id = "508bb581-9dad-5201-af3d-7da17d905dc9"
@@ -22,6 +23,6 @@ rule Kraken_Bot_Sample {
 		$s8 = "JVdJTkRJUi" fullword ascii /* base64 encoded string '%WINDIR' */
 		$s20 = "btcplug" fullword ascii
 	condition:
-		uint16(0) == 0x5a4d and all of them
+		uint16(0) == 0x5a4d and 4 of them
 }
 

@@ -33,6 +33,7 @@ rule HKTL_EXPL_WSUS_Exploitation_POC_Oct25 {
       author = "Florian Roth"
       reference = "https://github.com/jiansiting/CVE-2025-59287/"
       date = "2025-10-26"
+      modified = "2026-12-19"
       score = 75
       id = "3f566bda-c217-55c9-bc21-26dd26b271f5"
    strings:
@@ -43,7 +44,6 @@ rule HKTL_EXPL_WSUS_Exploitation_POC_Oct25 {
 
       $sb1 = "xsi:type=\"SOAP-ENC:base64\">"
    condition:
-      filesize < 20MB
-      and all of ($sa*)
+      all of ($sa*)
       and $sb1
 }

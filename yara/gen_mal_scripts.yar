@@ -8,10 +8,11 @@ rule PS_AMSI_Bypass : FILE {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://gist.github.com/mattifestation/46d6a2ebb4a1f4f0e7229503dc012ef1"
       date = "2017-07-19"
+      modified = "2026-12-18"
       score = 65
       id = "31ab8932-4c74-5251-a044-3fcc0aa159f4"
    strings:
-      $s1 = ".GetField('amsiContext',[Reflection.BindingFlags]'NonPublic,Static')." ascii nocase
+      $s1 = ".GetField('amsiContext',[Reflection.BindingFlags]'NonPublic,Static')." ascii
    condition:
       1 of them
 }

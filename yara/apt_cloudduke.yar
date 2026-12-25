@@ -14,6 +14,7 @@ rule CloudDuke_Malware {
 		author = "Florian Roth (Nextron Systems)"
 		reference = "https://www.f-secure.com/weblog/archives/00002822.html"
 		date = "2015-07-22"
+    modified = "2026-12-21"
 		score = 60
 		hash1 = "97d8725e39d263ed21856477ed09738755134b5c0d0b9ae86ebb1cdd4cdc18b7"
 		hash2 = "88a40d5b679bccf9641009514b3d18b09e68b609ffaf414574a6eca6536e8b8f"
@@ -24,17 +25,20 @@ rule CloudDuke_Malware {
 		hash7 = "56ac764b81eb216ebed5a5ad38e703805ba3e1ca7d63501ba60a1fb52c7ebb6e"
 		id = "902ef68b-7ed1-5622-b796-4e3bb2388124"
 	strings:
-		$s1 = "ProcDataWrap" fullword ascii
-		$s2 = "imagehlp.dll" fullword ascii
-		$s3 = "dnlibsh" fullword ascii
-		$s4 = "%ws_out%ws" fullword wide
-		$s5 = "Akernel32.dll" fullword wide
+      $s1 = "ProcDataWrap" ascii fullword
+      $s2 = "imagehlp.dll" ascii fullword
+      $s3 = "dnlibsh" ascii fullword
+      $s4 = "%ws_out%ws" ascii fullword
+      $s5 = "Akernel32.dll" wide fullword
 
-		$op0 = { 0f b6 80 68 0e 41 00 0b c8 c1 e1 08 0f b6 c2 8b } /* Opcode */
-		$op1 = { 8b ce e8 f8 01 00 00 85 c0 74 41 83 7d f8 00 0f } /* Opcode */
-		$op2 = { e8 2f a2 ff ff 83 20 00 83 c8 ff 5f 5e 5d c3 55 } /* Opcode */
-	condition:
-		uint16(0) == 0x5a4d and filesize < 720KB and 4 of ($s*) and 1 of ($op*)
+      $op0 = { 0F B6 80 68 0E 41 00 0B C8 C1 E1 08 0F B6 C2 8B }  /* Opcode */
+      $op1 = { 8B CE E8 F8 01 00 00 85 C0 74 41 83 7D F8 00 0F }  /* Opcode */
+      $op2 = { E8 2F A2 FF FF 83 20 00 83 C8 FF 5F 5E 5D C3 55 }  /* Opcode */
+   condition:
+      uint16(0) == 0x5a4d
+      and filesize < 500KB
+      and all of ($s*)
+      and all of ($op*)
 }
 
 /* Super Rules ------------------------------------------------------------- */
@@ -45,6 +49,7 @@ rule SFXRAR_Acrotray {
 		author = "Florian Roth (Nextron Systems)"
 		reference = "https://www.f-secure.com/weblog/archives/00002822.html"
 		date = "2015-07-22"
+      modified = "2026-12-03"
 		super_rule = 1
 		score = 70
 		hash1 = "51e713c7247f978f5836133dd0b8f9fb229e6594763adda59951556e1df5ee57"
@@ -57,5 +62,5 @@ rule SFXRAR_Acrotray {
 		$s3 = "acrotray.exe" fullword ascii
 		$s4 = "CryptUnprotectMemory failed" fullword wide /* PEStudio Blacklist: strings */
 	condition:
-		uint16(0) == 0x5a4d and filesize < 2449KB and all of them
+      uint16(0) == 0x5a4d and filesize < 2000KB and all of them
 }

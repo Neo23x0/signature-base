@@ -22,6 +22,7 @@ rule SUSP_LNK_SuspiciousCommands {
       description = "Detects LNK file with suspicious content"
       author = "Florian Roth (Nextron Systems)"
       date = "2018-09-18"
+      modified = "2026-12-21"
       score = 60
       id = "8bfb1322-8e33-50bc-a389-2d8bdfec9ca7"
    strings:
@@ -46,6 +47,12 @@ rule SUSP_LNK_SuspiciousCommands {
       $s19 = "&& echo "
       $s20 = "&&set "
       $s21 = "%&&@echo off "
+      $s22 = "\\mshta.exe0http://"
+      $s23 = "-Exec bypass" nocase wide
+      $s24 = "[Convert]::FromBase64String(" nocase wide
+      $s25 = "New-Object Net.WebClient" nocase wide
+      $s26 = "for /f \"delims==\"" wide
+      $s27 = "GetObject(chr(" wide
    condition:
       uint16(0) == 0x004c and 1 of them
 }

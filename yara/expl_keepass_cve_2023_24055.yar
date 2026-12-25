@@ -5,6 +5,7 @@ rule EXPL_Keepass_CVE_2023_24055_Jan23 {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://github.com/alt3kx/CVE-2023-24055_PoC"
       date = "2023-01-25"
+      modified = "2026-12-18"
       score = 75
       id = "2c031919-da19-5fd0-b21a-2e83679ad1e3"
    strings:
@@ -14,7 +15,6 @@ rule EXPL_Keepass_CVE_2023_24055_Jan23 {
       $x2 = "::ReadAllBytes("
       $x3 = " -Method "
       $x4 = " bypass "
-      $x5 = "powershell" nocase ascii wide fullword
    condition:
       filesize < 200KB and $a1 and 1 of ($x*)
 }

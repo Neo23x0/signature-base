@@ -50,16 +50,51 @@ rule Base64_encoded_Executable : FILE {
 		license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
 		author = "Florian Roth (Nextron Systems)"
 		date = "2015-05-28"
+      modified = "2026-12-03"
 		score = 40
 		id = "0bfc5916-3e63-5601-9f14-65f848c9322b"
 	strings:
-		$s1 = "TVpTAQEAAAAEAAAA//8AALgAAAA" // 14 samples in goodware archive
-		$s2 = "TVoAAAAAAAAAAAAAAAAAAAAAAAA" // 26 samples in goodware archive
-		$s3 = "TVqAAAEAAAAEABAAAAAAAAAAAAA" // 75 samples in goodware archive
-		$s4 = "TVpQAAIAAAAEAA8A//8AALgAAAA" // 168 samples in goodware archive
-		$s5 = "TVqQAAMAAAAEAAAA//8AALgAAAA" // 28,529 samples in goodware archive
+      /* Base64 Encoding */
+      $sa1 = "VGhpcyBwcm9ncmFtIGNhbm5vdCBiZSBydW4gaW4gRE9TIG1vZGU"  /* This program cannot be run in DOS mode */
+      $sa2 = "aGlzIHByb2dyYW0gY2Fubm90IGJlIHJ1biBpbiBET1MgbW9kZQ"  /* his program cannot be run in DOS mode */
+      $sa3 = "aXMgcHJvZ3JhbSBjYW5ub3QgYmUgcnVuIGluIERPUyBtb2Rl"  /* is program cannot be run in DOS mode */
+      $sa4 = "VGhpcyBwcm9ncmFtIG11c3QgYmUgcnVuIHVuZGVyIFdpbjMy"  /* This program must be run under Win32 */
+      $sa5 = "aGlzIHByb2dyYW0gbXVzdCBiZSBydW4gdW5kZXIgV2luMzI"  /* his program must be run under Win32 */
+      $sa6 = "aXMgcHJvZ3JhbSBtdXN0IGJlIHJ1biB1bmRlciBXaW4zMg"  /* is program must be run under Win32 */
+
+      $s1 = "TVpTAQEAAAAEAAAA//8AALgAAAA" ascii wide  // 14 samples in goodware archive
+      $s2 = "TVoAAAAAAAAAAAAAAAAAAAAAAAA" ascii wide  // 26 samples in goodware archive
+      $s3 = "TVqAAAEAAAAEABAAAAAAAAAAAAA" ascii wide  // 75 samples in goodware archive
+      $s4 = "TVpQAAIAAAAEAA8A//8AALgAAAA" ascii wide  // 168 samples in goodware archive
+      $s5 = "TVqQAAMAAAAEAAAA//8AALgAAAA" ascii wide  // 28,529 samples in goodware archive
+      /* Covered in different rule */
+
+      $z1 = "TVqQAAMAAAAEA" ascii wide  // 28,529 samples in goodware archive
+
+      $fp1 = "Autodesk" wide fullword
+      $fp2 = "<PackageDataPart xmlns:" ascii
+      $fp3 = "<?xml version" ascii wide
+      $fp4 = "DeviceGuardCheckLog.txt" ascii wide
+      $fp5 = "c2Vycy9yc2MvZ28vc3JjL2NtZC9pbnRlcm5hbC9idWlsZGlkL3Rlc3RkYXRhL3"  /* /Users/rsc/go/src/cmd/internal/buildid/testdata/p.go */
+      $fp6 = "0AaQBjAHIAbwBzAG8AZgB0ACAARQBuAGQAcABvAGkAbgB0ACAAQwBvAG4AZgBpAGcAdQByAGEAdABpAG8AbgAgAE0AYQBuAGEAZwBlAHIA"  /* Microsoft Endpoint Configuration Manager */
+      $fp7 = "# Copyright: (c) 2007 Cody Precord" ascii
+      $fp8 = "$seen_klez_signature"
+      $fp9 = "#  unchecked + lax"
+      $fp10 = "Subject: ClamAV"
+      $fp11 = "From test@example.com"
+      $fp12 = "CLAMAV" base64
 	condition:
-		1 of them
+      (
+         uint32be(0) != 0xffd8ffe0  //jpeg
+         and uint32be(0) != 0x89504e47  //png
+         and uint16(0) != 0x4d42
+      )
+      and 1 of ($s*)
+      and not (
+         $z1 at 0
+         or $z1 at 3
+      )
+      and not 1 of ($fp*)
 		and not filepath contains "Thunderbird"
       and not filepath contains "Internet Explorer"
       and not filepath contains "Chrome"
@@ -75,6 +110,7 @@ rule Gen_Base64_EXE: HIGHVOL {
       author = "Florian Roth (Nextron Systems)"
       reference = "Internal Research"
       date = "2017-04-21"
+      modified = "2026-12-21"
       id = "ef919a63-9a29-5624-a084-b92e3578e3a6"
    strings:
       $s1 = "TVpTAQEAAAAEAAAA//8AALgAAAA" wide ascii // 14 samples
@@ -84,6 +120,8 @@ rule Gen_Base64_EXE: HIGHVOL {
       $s5 = "TVqQAAMAAAAEAAAA//8AALgAAAA" wide ascii // 28,529 samples
 
       $fp1 = "BAM Management class library"
+      $fp2 = "Mindbreeze GmbH" wide
+      $fp3 = "Dell Data Protection Encryption" wide
    condition:
       uint16(0) == 0x5a4d and filesize < 5000KB and 1 of ($s*)
       and not 1 of ($fp*)

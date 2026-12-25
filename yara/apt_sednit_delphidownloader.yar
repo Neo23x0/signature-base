@@ -14,6 +14,7 @@ rule MAL_Sednit_DelphiDownloader_Apr18_2 {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://www.welivesecurity.com/2018/04/24/sednit-update-analysis-zebrocy/"
       date = "2018-04-24"
+      modified = "2026-12-20"
       hash1 = "53aef1e8b281a00dea41387a24664655986b58d61d39cfbde7e58d8c2ca3efda"
       hash2 = "657c83297cfcc5809e89098adf69c206df95aee77bfc1292898bbbe1c44c9dc4"
       hash3 = "5427ecf4fa37e05a4fbab8a31436f2e94283a832b4e60a3475182001b9739182"
@@ -33,8 +34,11 @@ rule MAL_Sednit_DelphiDownloader_Apr18_2 {
       $s0 = "2D444F574E4C4F41445F53544152542D" ascii /* hex encoded string '-DOWNLOAD_START-' */
 
       $fp1 = "<key name=\"profiles\">"
+      $fp2 = "KLRoot" ascii fullword
    condition:
-      filesize < 4000KB and 1 of ($s*) and not 1 of ($fp*)
+      filesize < 4000KB
+      and 1 of ($s*)
+      and not 1 of ($fp*)
 }
 
 rule MAL_Sednit_DelphiDownloader_Apr18_3 {

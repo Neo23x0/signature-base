@@ -5,6 +5,7 @@ rule APT_UA_Hermetic_Wiper_Feb22_1 {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://www.sentinelone.com/labs/hermetic-wiper-ukraine-under-attack/"
       date = "2022-02-24"
+      modified = "2026-12-20"
       score = 75
       hash1 = "0385eeab00e946a302b24a91dea4187c1210597b8e17cd9e2230450f5ece21da"
       hash2 = "3c557727953a8f6b4788984464fb77741b821991acbf5e746aebdd02615b1767"
@@ -21,6 +22,8 @@ rule APT_UA_Hermetic_Wiper_Feb22_1 {
                00 00 00 00 00 24 00 42 00 69 00 74 00 6D 00 61
                00 70 00 00 00 24 00 4C 00 6F 00 67 00 46 00 69
                00 6C 00 65 }
+      $xc2 = {006e0074007500730065007200000000002e0073007900730000000000410070007000440061007400610000}
+
       $sc1 = { 00 44 00 72 00 69 00 76 00 65 00 72 00 73 00 00
                00 64 00 72 00 76 00 00 00 53 00 79 00 73 00 74
                00 65 00 6D 00 33 00 32 }

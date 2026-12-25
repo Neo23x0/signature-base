@@ -14,20 +14,27 @@ rule bin_ndisk {
 		author = "Florian Roth (Nextron Systems)"
 		reference = "https://www.virustotal.com/en/file/a03a6ed90b89945a992a8c69f716ec3c743fa1d958426f4c50378cca5bef0a01/analysis/1436184181/"
 		date = "2015-07-07"
+    modified = "2026-12-18"
 		score = 100
 		hash = "cf5089752ba51ae827971272a5b761a4ab0acd84"
 		id = "f442315e-67c2-55a5-954e-8e7e48aa1243"
 	strings:
-		$s1 = "\\Registry\\Machine\\System\\ControlSet00%d\\services\\ndisk.sys" fullword wide 
-		$s2 = "\\Registry\\Machine\\System\\ControlSet00%d\\Enum\\Root\\LEGACY_NDISK.SYS" fullword wide 
-		$s3 = "\\Driver\\DeepFrz" wide
-		$s4 = "Microsoft Kernel Disk Manager" fullword wide 
-		$s5 = "ndisk.sys" fullword wide
-		$s6 = "\\Device\\MSH4DEV1" wide
-		$s7 = "\\DosDevices\\MSH4DEV1" wide
-		$s8 = "built by: WinDDK" fullword wide
-	condition:
-		uint16(0) == 0x5a4d and filesize < 30KB and 6 of them
+      $x1 = "\\Registry\\Machine\\System\\ControlSet00%d\\services\\ndisk.sys" wide
+      $x2 = "\\Registry\\Machine\\System\\ControlSet00%d\\Enum\\Root\\LEGACY_NDISK.SYS" wide
+      $x3 = "\\Device\\MSH4DEV1" wide
+      $x4 = "\\DosDevices\\MSH4DEV1" wide
+      $x5 = "\\Driver\\DeepFrz" wide
+
+      $s2 = "Microsoft Kernel Disk Manager" wide fullword
+      $s3 = "ndisk.sys" wide fullword
+      $s8 = "built by: WinDDK" wide fullword
+   condition:
+      uint16(0) == 0x5a4d
+      and filesize < 2048000
+      and (
+         1 of ($x*)
+         and 1 of ($s*)
+      )
 }
 
 rule Hackingteam_Elevator_DLL {
@@ -62,6 +69,7 @@ rule HackingTeam_Elevator_EXE {
 		author = "Florian Roth (Nextron Systems)"
 		reference = "Hacking Team Disclosure elevator.c"
 		date = "2015-07-07"
+		modified = "2026-12-24"
 		score = 70
 		hash1 = "40a10420b9d49f87527bc0396b19ec29e55e9109e80b52456891243791671c1c"
 		hash2 = "92aec56a859679917dffa44bd4ffeb5a8b2ee2894c689abbbcbe07842ec56b8d"
@@ -74,13 +82,13 @@ rule HackingTeam_Elevator_EXE {
 		$x4 = "C:\\\\Windows\\\\Sysnative\\\\ntoskrnl.exe" fullword ascii /* PEStudio Blacklist: strings */
 
 		$s1 = "[*] traversing processes" fullword ascii /* PEStudio Blacklist: strings */
-		$s2 = "_getkprocess" fullword ascii /* PEStudio Blacklist: strings */
+		$s2 = "_getkprocess" ascii /* PEStudio Blacklist: strings */
 		$s3 = "[*] LoaderConfig %p" fullword ascii /* PEStudio Blacklist: strings */
 		$s4 = "loader.obj" fullword ascii /* PEStudio Blacklist: strings */
 		$s5 = "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 6.1; WOW64; Trident/5.0; SLCC2; .NET CLR 2.0.50727; .NET CLR 3.5.30729; .NET CLR 3" ascii /* PEStudio Blacklist: strings */
 		$s6 = "[*] token restore" fullword ascii /* PEStudio Blacklist: strings */
 		$s7 = "elevator.obj" fullword ascii
-		$s8 = "_getexport" fullword ascii /* PEStudio Blacklist: strings */
+		$s8 = "_getexport" ascii /* PEStudio Blacklist: strings */
 	condition:
 		uint16(0) == 0x5a4d and filesize < 3000KB and all of ($x*) and 3 of ($s*)
 }

@@ -205,29 +205,31 @@ rule APT_APT41_RevokedCert_Aug19_1 {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://www.fireeye.com/blog/threat-research/2019/08/apt41-dual-espionage-and-cyber-crime-operation.html"
       date = "2019-08-07"
+      modified = "2026-12-18"
       score = 60
       id = "f107cc42-58ec-500d-b1c3-27e9e00826aa"
+   strings:
+      $xc1 = { 0B 72 79 06 8B EB 15 FF E8 06 0D 2C 56 15 3C 35 }  /* certificate serial */
+      $xc2 = { 63 66 A9 AC 97 DF 4D E1 73 66 94 3C 9B 29 1A AA }  /* certificate serial */
+      $xc3 = { 01 00 00 00 00 01 30 73 85 F7 02 }  /* certificate serial */
+      $xc4 = { 14 0D 2C 51 5E 8E E9 73 9B B5 F1 B2 63 7D C4 78 }  /* certificate serial */
+      $xc5 = { 7B D5 58 18 C5 97 1B 63 DC 45 CF 57 CB EB 95 0B }  /* certificate serial */
+      $xc6 = { 53 0C E1 4C 81 F3 62 10 A1 68 2A FF 17 9E 25 80 }  /* certificate serial */
+      $xc7 = { 54 C6 C1 40 6F B4 AC B5 D2 06 74 E9 93 92 C6 3E }  /* certificate serial */
+      $xc8 = { FD F2 83 7D AC 12 B7 BB 30 AD 05 8F 99 9E CF 00 }  /* certificate serial */
+      $xc9 = { 18 63 79 57 5A 31 46 E2 6B EF C9 0A 58 0D 1B D2 }  /* certificate serial */
+      $xc10 = { 5C 2F 97 A3 1A BC 32 B0 8C AC 01 00 59 8F 32 F6 }  /* certificate serial */
+      $xc11 = { 4C 0B 2E 9D 2E F9 09 D1 52 70 D4 DD 7F A5 A4 A5 }  /* certificate serial */
+      $xc12 = { 58 01 5A CD 50 1F C9 C3 44 26 4E AC E2 CE 57 30 }  /* certificate serial */
+      $xc13 = { 47 6B F2 4A 4B 1E 9F 4B C2 A6 1B 15 21 15 E1 FE }  /* certificate serial */
+      $xc14 = { 30 D3 C1 67 26 5B 52 0C B8 7F 25 84 4F 95 CB 04 }  /* certificate serial */
+      $xc15 = { 1E 52 BB F5 C9 0E C1 64 D0 5B E0 E4 16 61 52 5F }  /* certificate serial */
+      $xc16 = { 25 F8 78 22 DE 56 D3 98 21 59 28 73 EA 09 CA 37 }  /* certificate serial */
+      $xc17 = { 67 24 34 0D DB C7 25 2F 7F B7 14 B8 12 A5 C0 4D }  /* certificate serial */
    condition:
-      uint16(0) == 0x5a4d and
-      for any i in (0 .. pe.number_of_signatures) : (
-         pe.signatures[i].serial == "0b:72:79:06:8b:eb:15:ff:e8:06:0d:2c:56:15:3c:35" or
-         pe.signatures[i].serial == "63:66:a9:ac:97:df:4d:e1:73:66:94:3c:9b:29:1a:aa" or
-         pe.signatures[i].serial == "01:00:00:00:00:01:30:73:85:f7:02" or
-         pe.signatures[i].serial == "14:0d:2c:51:5e:8e:e9:73:9b:b5:f1:b2:63:7d:c4:78" or
-         pe.signatures[i].serial == "7b:d5:58:18:c5:97:1b:63:dc:45:cf:57:cb:eb:95:0b" or
-         pe.signatures[i].serial == "53:0c:e1:4c:81:f3:62:10:a1:68:2a:ff:17:9e:25:80" or
-         pe.signatures[i].serial == "54:c6:c1:40:6f:b4:ac:b5:d2:06:74:e9:93:92:c6:3e" or
-         pe.signatures[i].serial == "fd:f2:83:7d:ac:12:b7:bb:30:ad:05:8f:99:9e:cf:00" or
-         pe.signatures[i].serial == "18:63:79:57:5a:31:46:e2:6b:ef:c9:0a:58:0d:1b:d2" or
-         pe.signatures[i].serial == "5c:2f:97:a3:1a:bc:32:b0:8c:ac:01:00:59:8f:32:f6" or
-         pe.signatures[i].serial == "4c:0b:2e:9d:2e:f9:09:d1:52:70:d4:dd:7f:a5:a4:a5" or
-         pe.signatures[i].serial == "58:01:5a:cd:50:1f:c9:c3:44:26:4e:ac:e2:ce:57:30" or
-         pe.signatures[i].serial == "47:6b:f2:4a:4b:1e:9f:4b:c2:a6:1b:15:21:15:e1:fe" or
-         pe.signatures[i].serial == "30:d3:c1:67:26:5b:52:0c:b8:7f:25:84:4f:95:cb:04" or
-         pe.signatures[i].serial == "1e:52:bb:f5:c9:0e:c1:64:d0:5b:e0:e4:16:61:52:5f" or
-         pe.signatures[i].serial == "25:f8:78:22:de:56:d3:98:21:59:28:73:ea:09:ca:37" or
-         pe.signatures[i].serial == "67:24:34:0d:db:c7:25:2f:7f:b7:14:b8:12:a5:c0:4d"
-      )
+      uint16(0) == 0x5a4d
+      and pe.number_of_signatures > 0
+      and 1 of ($xc*) in (filesize - 50000..filesize)
 }
 
 rule APT_APT41_CN_ELF_Speculoos_Backdoor {

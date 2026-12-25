@@ -184,19 +184,21 @@ rule WEBSHELL_CVE_2021_27065_Webshells {
       description = "Detects web shells dropped by CVE-2021-27065. All actors, not specific to HAFNIUM. TLP:WHITE"
       author = "Joe Hannon, Microsoft Threat Intelligence Center (MSTIC)"
       date = "2021-03-05"
+      modified = "2026-12-18"
       reference = "https://www.microsoft.com/security/blog/2021/03/02/hafnium-targeting-exchange-servers/"
       id = "27677f35-24a3-59cc-a3ad-b83884128da7"
    strings:
-      $script1 = "script language" ascii wide nocase
-      $script2 = "page language" ascii wide nocase
-      $script3 = "runat=\"server\"" ascii wide nocase
-      $script4 = "/script" ascii wide nocase
-      $externalurl = "externalurl" ascii wide nocase
-      $internalurl = "internalurl" ascii wide nocase
-      $internalauthenticationmethods = "internalauthenticationmethods" ascii wide nocase
-      $extendedprotectiontokenchecking = "extendedprotectiontokenchecking" ascii wide nocase
+      $sx1 = "internalauthenticationmethods" ascii wide nocase
+      $sx2 = "extendedprotectiontokenchecking" ascii wide nocase
+
+      $sa1 = "script language" ascii wide nocase
+      $sa2 = "page language" ascii wide nocase
+      $sa3 = "runat=\"server\"" ascii wide nocase
+      $sa4 = "/script" ascii wide nocase
    condition:
-      filesize < 50KB and any of ($script*) and ($externalurl or $internalurl) and $internalauthenticationmethods and $extendedprotectiontokenchecking
+      filesize < 50KB
+      and all of ($sx*)
+      and 1 of ($sa*)
 }
 
 rule APT_MAL_ASPX_HAFNIUM_Chopper_Mar21_3 {

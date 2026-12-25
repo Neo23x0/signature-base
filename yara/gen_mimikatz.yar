@@ -125,6 +125,7 @@ rule Mimikatz_Strings {
       author = "Florian Roth (Nextron Systems)"
       reference = "not set"
       date = "2016-06-08"
+      modified = "2026-12-21"
       score = 65
       id = "d8f63b71-c66c-5c10-9268-2d8970f7c8a1"
    strings:
@@ -145,12 +146,19 @@ rule Mimikatz_Strings {
       $x15 = "** Session key is NULL! It means allowtgtsessionkey is not set to 1 **" fullword wide
       $x16 = "[masterkey] with DPAPI_SYSTEM (machine, then user): " fullword wide
    condition:
-      (
-         ( uint16(0) == 0x5a4d and 1 of ($x*) ) or
-         ( 3 of them )
+      filesize < 41943040
+      and (
+         (
+            uint16(0) == 0x5a4d
+            and 1 of ($x*)
+         )
+         or 3 of them
       )
       /* exclude false positives */
-      and not pe.imphash() == "77eaeca738dd89410a432c6bd6459907"
+      and not (
+         pe.is_pe
+         and pe.imphash() == "77eaeca738dd89410a432c6bd6459907"
+      )
 }
 
 rule AppInitHook {
