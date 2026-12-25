@@ -11,3 +11,4 @@ gen_mal_3cx_compromise_mar23.yar
 gen_susp_obfuscation.yar
 gen_vcruntime140_dll_sideloading.yar
 yara-rules_vuln_drivers_strict_renamed.yar
+susp_lnx_anacron_backdoor_payload_dec26.yar
