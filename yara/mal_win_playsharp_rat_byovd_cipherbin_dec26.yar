@@ -50,7 +50,7 @@ rule MAL_Win_PlaySharp_CheatCore_RAT_Wiper_Dec26 {
    condition:
       uint16(0) == 0x5a4d
       and filesize < 15MB
-      and 3 of ($s_*)
+      and 5 of ($s_*)
 }
 
 rule MAL_Win_PlaySharp_BYOVD_Miy0mi_Mi4ra_Dec26 {
@@ -131,8 +131,5 @@ rule MAL_Win_PlaySharp_DriverPlaySharp_Beta_Dec26 {
    condition:
       uint16(0) == 0x5a4d
       and filesize < 2MB
-      and $sec
-      and $flt_sys
-      and $wfp_sys
-      and all of ($flt1, $flt2, $wfp1, $wfp2, $wfp3, $nt1, $nt2)
+      and all of them
 }
