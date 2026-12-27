@@ -342,14 +342,14 @@ rule SUSP_ServU_SSH_Error_Pattern_Jul21_1 {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://www.solarwinds.com/trust-center/security-advisories/cve-2021-35211#FAQ"
       date = "2021-07-12"
+      modified = "2026-12-03"
       score = 60
       id = "1a89f0b0-445c-5867-94cd-f07ba1becad6"
    strings:
       $s1 = "EXCEPTION: C0000005;" ascii
       $s2 = "CSUSSHSocket::ProcessReceive();" ascii
    condition:
-      filename == "DebugSocketlog.txt"
-      and all of ($s*)
+      (filename == "DebugSocketlog.txt" or filename == "DebugSocketLog.txt") and all of ($s*)
 }
 
 rule SUSP_ServU_Known_Mal_IP_Jul21_1 {
@@ -358,6 +358,7 @@ rule SUSP_ServU_Known_Mal_IP_Jul21_1 {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://www.solarwinds.com/trust-center/security-advisories/cve-2021-35211#FAQ"
       date = "2021-07-12"
+      modified = "2026-12-03"
       score = 60
       id = "118272a7-7ec9-568b-99e0-8cfe97f3f64e"
    strings:
@@ -367,7 +368,10 @@ rule SUSP_ServU_Known_Mal_IP_Jul21_1 {
       $xip4 = "144.34.179.162" ascii fullword
       $xip5 = "97.77.97.58" ascii fullword
    condition:
+      (
       filename == "DebugSocketlog.txt"
+         or filename == "DebugSocketLog.txt"
+      )
       and 1 of them
 }
 
@@ -391,6 +395,7 @@ rule SUSP_Blocked_Download_Proxy_Replacement_Jan23_1 {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://www.virustotal.com/gui/search/filename%253A*.exe%2520tag%253Ahtml%2520size%253A10kb-%2520size%253A2kb%252B/files"
       date = "2023-01-28"
+      modified = "2026-12-27"
       score = 60
       id = "58bc8288-6bdb-57d5-9de5-a54a39584838"
    strings:
@@ -424,7 +429,6 @@ rule SUSP_Blocked_Download_Proxy_Replacement_Jan23_1 {
 
       $g01 = "blocked access" fullword
       $g02 = "policy violation" fullword
-      $g03 = "violation of "
       $g04 = "blocked by" fullword
       $g05 = "Blocked by" fullword
       $g07 = "Suspected Phishing"
@@ -438,6 +442,8 @@ rule SUSP_Blocked_Download_Proxy_Replacement_Jan23_1 {
       $g15 = "potentially harmful"
       $g16 = "Page Blocked" fullword
       $g17 = "page blocked" fullword
+
+      $fp1 = "google.protobuf" ascii
    condition:
       extension == ".exe" and not uint16(0) == 0x5a4d and 1 of them
       or (
@@ -447,6 +453,7 @@ rule SUSP_Blocked_Download_Proxy_Replacement_Jan23_1 {
          extension == ".bat"
       )
       and 1 of ($x*)
+      and not 1 of ($fp*)
 }
 
 /* too many FPs
@@ -587,4 +594,65 @@ rule SUSP_Renamed_Bitdefender_Submission_Wizard_Feb26 {
       uint16(0) == 0x5a4d
       and all of ($s*)
       and not filename == "BDSubWiz.exe"
+}
+
+rule Groups_cpassword {
+   meta:
+      description = "Groups XML contains cpassword value, which is decrypted password - key is in MSDN http://goo.gl/mHrC8P"
+      license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
+      author = "Florian Roth (Nextron Systems)"
+      reference = "http://www.grouppolicy.biz/2013/11/why-passwords-in-group-policy-preference-are-very-bad/"
+      date = "2015-09-08"
+      modified = "2026-12-27"
+      score = 50
+      id = "37036df9-871f-5ecd-acac-6a064d298115"
+   strings:
+      $s1 = /cpassword=\"[^\"]/ ascii
+   condition:
+      $s1
+      and filepath contains "SYSVOL"
+      and extension == ".xml"
+}
+
+rule ReactOS_cmd_valid {
+   meta:
+      description = "ReactOS cmd.exe with correct file name - maybe packed with software or part of hacker toolset"
+      license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
+      author = "Florian Roth (Nextron Systems)"
+      date = "05.11.14"
+      modified = "2026-12-24"
+      reference = "http://www.elifulkerson.com/articles/suzy-sells-cmd-shells.php"
+      score = 30
+      hash = "b88f050fa69d85af3ff99af90a157435296cbb6e"
+      id = "47df12b4-d202-5520-9c7f-9d0196bc2267"
+   strings:
+      $s1 = "ReactOS Command Processor" fullword wide
+      $s2 = "Copyright (C) 1994-1998 Tim Norman and others" fullword wide
+      $s3 = "Eric Kohl and others" fullword wide
+      $s4 = "ReactOS Operating System" fullword wide
+   condition:
+      uint16(0) == 0x5a4d
+      and all of ($s*)
+      and not filename contains "cmd.exe"
+}
+
+rule iKAT_cmd_as_dll {
+   meta:
+      description = "iKAT toolset file cmd.dll ReactOS file cloaked"
+      license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
+      author = "Florian Roth (Nextron Systems)"
+      date = "05.11.14"
+      modified = "2026-12-24"
+      score = 65
+      reference = "http://ikat.ha.cked.net/Windows/functions/ikatfiles.html"
+      hash = "b5d0ba941efbc3b5c97fe70f70c14b2050b8336a"
+      id = "8d15b4b6-25f3-556c-bfa8-eba503c9c649"
+   strings:
+      $s1 = "cmd.exe" fullword wide
+      $s2 = "ReactOS Development Team" fullword wide
+      $s3 = "ReactOS Command Processor" fullword wide
+   condition:
+      uint16(0) == 0x5a4d
+      and all of ($s*)
+      and extension == ".dll"
 }

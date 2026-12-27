@@ -48,6 +48,7 @@ rule Chafer_Portscanner {
       author = "Markus Neis"
       reference = "https://nyotron.com/wp-content/uploads/2018/03/Nyotron-OilRig-Malware-Report-March-2018b.pdf"
       date = "2018-03-22"
+      modified = "2026-12-27"
       hash1 = "88274a68a6e07bdc53171641e7349d6d0c71670bd347f11dcc83306fe06656e9"
       id = "8db934c3-fb0d-5c87-9096-1ee8fb16f9a5"
    strings:

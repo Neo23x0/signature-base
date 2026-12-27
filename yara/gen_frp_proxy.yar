@@ -27,18 +27,28 @@ rule HKTL_FRP_INI_Apr20_1 {
       author = "Florian Roth (Nextron Systems)"
       reference = "Chinese Hacktools OpenDir"
       date = "2020-04-07"
+      modified = "2026-12-19"
       score = 60
       hash1 = "1dabef3c170e4e559c50d603d47fb7f66f6e3da75a65c3435b18175d6e9785bb"
       id = "5c652c9c-715d-5ba5-821a-3e533b1e78c6"
    strings:
-      $h1 = "[common]" ascii
-      $s1 = "server_addr =" ascii fullword
-      $s2 = "remote_port =" ascii fullword
-      $s3 = "[RemoteDesktop]" ascii fullword
-      $s4 = "local_ip = " ascii
-      $s5 = "type = tcp" ascii fullword
+      $sa1 = "[common]" ascii
+      $sa2 = "[[proxies]]" ascii
+
+      $sb1 = "server_addr" ascii
+      $sb2 = "remote_port" ascii
+      $sb3 = "local_ip" ascii
+      $sb4 = "type = tcp" ascii
+      $sb5 = "type=tcp" ascii
+      $sb7 = "use_encryption" ascii
+      $sb8 = "login_fail_exit" ascii
+
+      $sc1 = "serverAddr" ascii
+      $sc2 = "type = \"tcp\"" ascii
+      $sc3 = "type=\"tcp\"" ascii
+      $sc4 = "remotePort" ascii
    condition:
-      uint16(0) == 0x635b and
-      filesize < 1KB and
-      $h1 at 0 and all of them
+      filesize < 20KB
+      and 1 of ($sa*)
+      and (3 of ($sb*) or all of ($sc*))
 }

@@ -3,6 +3,7 @@ rule MAL_NPM_SupplyChain_Attack_Mar26 {
       description = "Detects package.json which include the malicious plain-crypto-js package as dependency"
       author = "Marius Benthin"
       date = "2026-03-31"
+      modified = "2026-12-27"
       reference = "https://www.stepsecurity.io/blog/axios-compromised-on-npm-malicious-versions-drop-remote-access-trojan"
       hash = "5e3e89c7351f385e36bb70286866a62957cc1aaab195539edb8c7bb62968a137"
       score = 80
@@ -12,7 +13,7 @@ rule MAL_NPM_SupplyChain_Attack_Mar26 {
       // This is the specific malicious package that was added to the npm registry, which is a typo-squatting of the popular crypto-js package
       $s2 = { 22 70 6C 61 69 6E 2D 63 72 79 70 74 6F 2D 6A 73 22 3A [0-3] 22 [0-2] 34 2E 32 2E }  // "plain-crypto-js": "^4.2."
    condition:
-      filesize < 10KB
+      uint8(0) == 0x7B
       and all of them
 }
 

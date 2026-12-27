@@ -7,7 +7,7 @@ rule Casper_Backdoor_x86 {
       author = "Florian Roth (Nextron Systems)"
       reference = "http://goo.gl/VRJNLo"
       date = "2015-03-05"
-      modified = "2023-01-27"
+      modified = "2026-12-27"
       hash = "f4c39eddef1c7d99283c7303c1835e99d8e498b0"
       score = 80
       id = "9e54f00c-74a7-56cc-87e5-8dec1233cbb5"
@@ -30,8 +30,15 @@ rule Casper_Backdoor_x86 {
       $z2 = "Mozilla/5.0 (compatible; MSIE 9.0; Windows NT 6.1; WOW64; Trident/5.0; MALC)" fullword ascii
       $z3 = "Operating System\"" fullword wide
    condition:
-      ( filesize < 250KB and all of ($s*) ) or
-      ( 3 of ($x*) and 2 of ($y*) and 2 of ($z*) )
+      filesize < 256000
+      and (
+         5 of them
+         or (
+            3 of ($x*)
+            and 2 of ($y*)
+            and 2 of ($z*)
+         )
+      )
 }
 
 rule Casper_EXE_Dropper {

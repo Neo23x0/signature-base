@@ -111,6 +111,7 @@ rule SUSP_OneNote_Embedded_FileDataStoreObject_Type_Jan23_2 {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://blog.didierstevens.com/"
       date = "2023-01-27"
+      modified = "2026-12-03"
       score = 65
       id = "0664d202-ab4c-57b6-91ee-ea21ac08909e"
    strings:
@@ -118,6 +119,7 @@ rule SUSP_OneNote_Embedded_FileDataStoreObject_Type_Jan23_2 {
       $a1 = { 00 e7 16 e3 bd 65 26 11 45 a4 c4 8d 4d 0b 7a 9e ac }
 
       $s1 = "<HTA:APPLICATION "
+      $s2 = "<hta:application "
    condition:
       filesize < 5MB
       and $a1 

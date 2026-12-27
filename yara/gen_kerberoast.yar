@@ -12,12 +12,13 @@ rule GetUserSPNs_VBS {
 		author = "Florian Roth (Nextron Systems)"
 		reference = "https://github.com/skelsec/PyKerberoast"
 		date = "2016-05-21"
+    modified = "2026-12-19"
 		hash1 = "8dcb568d475fd8a0557e70ca88a262b7c06d0f42835c855b52e059c0f5ce9237"
 		id = "5576c1b9-4670-52c5-b23c-64adcc8709de"
 	strings:
 		$s1 = "Wscript.Echo \"User Logon: \" & oRecordset.Fields(\"samAccountName\")" fullword ascii
 		$s2 = "Wscript.Echo \" USAGE:        \" & WScript.ScriptName & \" SpnToFind [GC Servername or Forestname]\"" fullword ascii
-		$s3 = "strADOQuery = \"<\" + strGCPath + \">;(&(!objectClass=computer)(servicePrincipalName=*));\" & _" fullword ascii
+		$s3 = "strADOQuery = \"<\" + strGCPath + \">;(&(!objectClass=computer)(servicePrincipalName=*));\" & _" ascii
 	condition:
 		2 of them
 }

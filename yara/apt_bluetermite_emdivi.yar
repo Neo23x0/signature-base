@@ -35,6 +35,7 @@ rule Emdivi_Gen1 {
 		author = "Florian Roth (Nextron Systems) @Cyber0ps"
 		reference = "https://securelist.com/blog/research/71876/new-activity-of-the-blue-termite-apt/"
 		date = "2015-08-20"
+    modified = "2026-12-27"
 		score = 80
 		super_rule = 1
 		hash1 = "17e646ca2558a65ffe7aa185ba75d5c3a573c041b897355c2721e9a8ca5fee24"
@@ -48,15 +49,11 @@ rule Emdivi_Gen1 {
 		$x3 = "userControl-v80.exe" fullword ascii
 
 		$s1 = "Mozilla/4.0 (compatible; MSIE 8.0; Windows NT 5.1; SV1; .NET CLR 2.0.50727.42)" fullword wide
-		$s2 = "http://www.msftncsi.com" fullword wide
 		$s3 = "net use | find /i \"c$\"" fullword wide
-		$s4 = " /del /y & " fullword wide
 		$s5 = "\\auto.cfg" wide
 		$s6 = "/ncsi.txt" fullword wide
-		$s7 = "Dcmd /c" fullword wide
-		$s8 = "/PROXY" fullword wide
 	condition:
-		uint16(0) == 0x5a4d and filesize < 800KB and all of them
+		uint16(0) == 0x5a4d and filesize < 800KB and 3 of them
 }
 
 rule Emdivi_Gen2 {
@@ -65,7 +62,7 @@ rule Emdivi_Gen2 {
 		author = "Florian Roth (Nextron Systems) @Cyber0ps"
 		reference = "https://securelist.com/blog/research/71876/new-activity-of-the-blue-termite-apt/"
 		date = "2015-08-20"
-		modified = "2023-01-27"
+    modified = "2026-12-03"
 		super_rule = 1
 		score = 80
 		hash1 = "9a351885bf5f6fec466f30021088504d96e9db10309622ed198184294717add1"
@@ -75,13 +72,13 @@ rule Emdivi_Gen2 {
 	strings:
 		$s1 = "%TEMP%\\IELogs\\" ascii
 		$s2 = "MSPUB.EXE" fullword ascii
-		$s3 = "%temp%\\" ascii
+    $s3 = "%temp%\\" ascii fullword
 		$s4 = "\\NOTEPAD.EXE" ascii
 		$s5 = "%4d-%02d-%02d %02d:%02d:%02d " fullword ascii
 		$s6 = "INTERNET_OPEN_TYPE_PRECONFIG" fullword ascii
 		$s7 = "%4d%02d%02d%02d%02d%02d" fullword ascii
 	condition:
-		uint16(0) == 0x5a4d and filesize < 1300KB and 6 of them
+		uint16(0) == 0x5a4d and filesize < 1300KB and 4 of them
 }
 
 rule MAL_Emdivi_Gen3 {

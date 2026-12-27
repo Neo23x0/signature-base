@@ -4,6 +4,7 @@ rule WEBSHELL_ASPX_Sharepoint_Drop_CVE_2025_53770_Jul25 {
       author = "Florian Roth"
       reference = "https://research.eye.security/sharepoint-under-siege/"
       date = "2025-07-20"
+      modified = "2026-12-18"
       score = 80
       hash = "27c45b8ed7b8a7e5fff473b50c24028bd028a9fe8e25e5cea2bf5e676e531014"
       hash = "92bb4ddb98eeaf11fc15bb32e71d0a63256a0ed826a03ba293ce3a8bf057a514"
@@ -13,11 +14,11 @@ rule WEBSHELL_ASPX_Sharepoint_Drop_CVE_2025_53770_Jul25 {
       $x1 = "var sy = System.Reflection.Assembly.Load(" ascii
       $x2 = "Response.Write(cg.ValidationKey+" ascii
 
-      $s1 = "<script runat=\"server\" language=\"c#\" CODEPAGE=\"65001\">" ascii fullword
+      $fp1 = "author = \"" ascii
    condition:
       filesize < 4KB
       and 1 of ($x*)
-      or all of them
+      and not 1 of ($fp*)
 }
 
 rule WEBSHELL_ASPX_Compiled_Sharepoint_Drop_CVE_2025_53770_Jul25_2 {

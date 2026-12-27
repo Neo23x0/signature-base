@@ -23,6 +23,5 @@ rule MAL_WIN_Akira_Apr25 {
 
     condition:
         uint16(0) == 0x5a4d and
-        all of ($code_*) and
-        all of ($akira_str_*)
+        all of them
 }

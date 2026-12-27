@@ -6,6 +6,7 @@ rule LNK_Malicious_Nov1 {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://www.virustotal.com/en/file/ee069edc46a18698fa99b6d2204895e6a516af1a306ea986a798b178f289ecd6/analysis/"
       date = "2017-11-06"
+      modified = "2026-11-30"
       score = 60
       id = "1d08ac78-6ff0-5e3f-acc2-91bd63267d4c"
    strings:
@@ -20,7 +21,10 @@ rule LNK_Malicious_Nov1 {
       $s3 = "%comspec%" ascii wide nocase fullword
 
       $fp1 = "Microsoft Visual" ascii wide
+      $fp2 = { 00 3A 00 5C 00 44 00 1A 00 2F 00 6B }
+      $fp3 = "EnvisionWare" ascii wide
+      $fp4 = "Syslog (Raw Split) help" ascii wide
    condition:
-      ( uint32(0) == 0x0000004c and filesize < 4KB and $c1 and 1 of ($s*) )
+      (uint16(0) == 0x004c and uint32(4) == 0x00021401 and filesize < 4KB and $c1 and 1 of ($s*))
       and not 1 of ($fp*)
 }

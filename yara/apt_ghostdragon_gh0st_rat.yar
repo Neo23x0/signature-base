@@ -12,6 +12,7 @@ rule GhostDragon_Gh0stRAT {
 		author = "Florian Roth (Nextron Systems)"
 		reference = "https://blog.cylance.com/the-ghost-dragon"
 		date = "2016-04-23"
+    modified = "2026-12-26"
 		hash1 = "f9a669d22866cd041e2d520c5eb093188962bea8864fdfd0c0abb2b254e9f197"
 		hash2 = "99ee5b764a5db1cb6b8a4f62605b5536487d9c35a28a23de8f9174659f65bcb2"
 		hash3 = "6c7f8ba75889e0021c4616fcbee86ac06cd7f5e1e355e0cbfbbb5110c08bb6df"
@@ -27,6 +28,7 @@ rule GhostDragon_Gh0stRAT {
 		$x7 = "%-23s %-16s  0x%x(%02d)" fullword ascii
 		$x8 = "RegSetValueEx(start)" fullword ascii
 		$x9 = "%s\\%s64.dl_" ascii
+    $x10 = "WebCat was successfully started" wide
 
 		$s1 = "viewsc.dll" fullword ascii
 		$s2 = "Proxy-Connection:   Keep-Alive" fullword ascii

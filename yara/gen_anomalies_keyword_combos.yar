@@ -1,3 +1,4 @@
+import "pe"
 
 rule SUSP_NullSoftInst_Combo_Oct20_1 {
    meta:
@@ -5,6 +6,7 @@ rule SUSP_NullSoftInst_Combo_Oct20_1 {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://twitter.com/malwrhunterteam/status/1313023627177193472"
       date = "2020-10-06"
+      modified = "2026-12-20"
       score = 65
       hash1 = "686b5240e5e503528cc5ac8d764883413a260716dd290f114a60af873ee6a65f"
       hash2 = "93951379e57e4f159bb62fd7dd563d1ac2f3f23c80ba89f2da2e395b8a647dcf"
@@ -30,4 +32,5 @@ rule SUSP_NullSoftInst_Combo_Oct20_1 {
       filesize < 2000KB and
       $a1 and 1 of ($b*) and 
       not 1 of ($fp*)
+      and pe.number_of_signatures < 1
 }

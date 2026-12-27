@@ -65,6 +65,7 @@ rule SUSP_Reversed_Base64_Encoded_EXE : FILE {
       description = "Detects an base64 encoded executable with reversed characters"
       author = "Florian Roth (Nextron Systems)"
       date = "2020-04-06"
+      modified = "2026-12-19"
       reference = "Internal Research"
       score = 80
       hash1 = "7e6d9a5d3b26fd1af7d58be68f524c4c55285b78304a65ec43073b139c9407a8"
@@ -79,8 +80,12 @@ rule SUSP_Reversed_Base64_Encoded_EXE : FILE {
       $sh1 = "SZk9WbgM1TEBibpBib1JHIlJGI09mbuF2Yg0WYyd2byBHIzlGaU" ascii
       $sh2 = "LlR2btByUPREIulGIuVncgUmYgQ3bu5WYjBSbhJ3ZvJHcgMXaoR" ascii
       $sh3 = "uUGZv1GIT9ERg4Wag4WdyBSZiBCdv5mbhNGItFmcn9mcwBycphGV" ascii
+
+      $fp1 = "Florian Roth"
    condition:
-      filesize < 10000KB and 1 of them
+      filesize < 10240000
+      and 1 of ($s*)
+      and not 1 of ($fp*)
 }
 
 rule SUSP_Script_Base64_Blocks_Jun20_1 {

@@ -20,7 +20,7 @@ rule SUSP_VHD_Suspicious_Small_Size {
       $hc2b = "connectix"
    condition:
       not uint16(0) == 0x5a4d
-      and filesize > 1KB and filesize <= 4000KB 
+      and filesize > 1KB and filesize <= 4MB 
       and (
          $hc1 at 0 
          or all of ($hc2*)

@@ -40,7 +40,7 @@ rule Nanocore_RAT_Gen_2 {
       $x2 = "IClientNetworkHost" fullword ascii
       $x3 = "#=qjgz7ljmpp0J7FvL9dmi8ctJILdgtcbw8JYUc6GC8MeJ9B11Crfg2Djxcf0p8PZGe" fullword ascii
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 1000KB and 1 of them ) or ( all of them )
+      ( uint16(0) == 0x5a4d and filesize < 1MB and 1 of them ) or ( all of them )
 }
 
 rule Nanocore_RAT_Sample_1 {

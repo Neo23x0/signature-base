@@ -44,21 +44,27 @@ rule Silence_malware_2 {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://securelist.com/the-silence/83009/"
       date = "2017-11-01"
+      modified = "2026-12-21"
       hash1 = "75b8f534b2f56f183465ba2b63cfc80b7d7d1d155697af141447ec7144c2ba27"
       id = "e4c7d753-fd04-5e11-9960-1ad238039c11"
    strings:
       $x1 = "\\ScreenMonitorService\\Release\\smmsrv.pdb" ascii
-      $x2 = "\\\\.\\pipe\\{73F7975A-A4A2-4AB6-9121-AECAE68AABBB}" fullword ascii
+      $x2 = "\\\\.\\pipe\\{73F7975A-A4A2-4AB6-9121-AECAE68AABBB}" ascii fullword
 
-      $s1 = "My Sample Service: ServiceMain: SetServiceStatus returned error" fullword ascii
+      $s1 = "My Sample Service: ServiceMain: SetServiceStatus returned error" ascii fullword
       $s2 = "\\mss.exe" ascii
       $s3 = "\\out.dat" ascii
       $s4 = "\\mss.txt" ascii
-      $s5 = "Default monitor" fullword ascii
+      $s5 = "Default monitor" ascii fullword
+
+      $fp1 = "Florian Roth" ascii fullword
    condition:
-      ( uint16(0) == 0x5a4d and filesize < 600KB and (
-            pe.imphash() == "69f3ec173efb6fd3ab5f79e0f8051335" or
-            ( 1 of ($x*) or 3 of them )
-         )
-      ) or ( 5 of them )
+      uint16(0) == 0x5a4d
+      and filesize < 614400
+      and (
+         pe.imphash() == "69f3ec173efb6fd3ab5f79e0f8051335"
+         or 1 of ($x*)
+         or 3 of them
+      )
+      and not $fp1
 }

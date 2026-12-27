@@ -166,19 +166,22 @@ rule APT_APT29_NOBELIUM_BoomBox_PDF_Masq_May21_1 {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://www.microsoft.com/security/blog/2021/05/27/new-sophisticated-email-based-attack-from-nobelium/"
       date = "2021-05-27"
+      modified = "2026-12-24"
       score = 70
       id = "bdfb9600-edda-5c8c-ab23-14fb71c8e647"
    strings:
       $ah1 = { 25 50 44 46 2d 31 2e 33 0a 25 } /* PDF Header */
       $af1 = { 0a 25 25 45 4f 46 0a } /* EOF */
 
-      $fp1 = "endobj" ascii
-      $fp2 = "endstream" ascii
-      $fp3 = { 20 6F 62 6A 0A } /*  obj\x0a */
+      $fp1 = ">>\nendobj"
+      $fp2 = "endstream\n"
+      $fp3 = " obj\n<< "
    condition:
-      $ah1 at 0 and $af1 at (filesize-7) and filesize < 100KB
+      filesize < 100KB
+      and $ah1 at 0
+      and $af1 at (filesize - 7)
+      and math.entropy(16, filesize) > 7
       and not 1 of ($fp*)
-      and math.entropy(16,filesize) > 7
 }
 
 rule APT_APT29_NOBELIUM_NativeZone_Loader_May21_1 {
@@ -257,22 +260,27 @@ rule APT_APT29_NOBELIUM_Stageless_Loader_May21_2 {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://www.microsoft.com/security/blog/2021/05/28/breaking-down-nobeliums-latest-early-stage-toolset/"
       date = "2021-05-29"
+      modified = "2026-12-21"
       hash1 = "a4f1f09a2b9bc87de90891da6c0fca28e2f88fd67034648060cef9862af9a3bf"
       hash2 = "c4ff632696ec6e406388e1d42421b3cd3b5f79dcb2df67e2022d961d5f5a9e78"
       id = "7b83d327-52fc-5401-ae35-00f6b825678a"
    strings:
       $x1 = "DLL_stageless.dll" ascii fullword
-      
-      $s1 = "c:\\users\\devuser\\documents" ascii fullword nocase
+
+      $s1 = "c:\\users\\devuser\\documents" ascii nocase fullword
       $s2 = "VisualServiceComponent" ascii fullword
       $s3 = "CheckUpdteFrameJavaCurrentVersion" ascii fullword
 
-      $op1 = { a3 d? 6? 04 10 ff d6 33 05 00 ?0 0? 10 68 d8 d4 00 10 57 a3 d? 6? 04 10 ff d6 33 05 00 ?0 0? 10 }
-      $op2 = { ff d6 33 05 00 ?0 0? 10 68 d8 d4 00 10 57 a3 d? 6? 04 10 ff d6 33 05 00 ?0 0? 10 68 e8 d4 00 10 }
+      $op1 = { A3 D? 6? 04 10 FF D6 33 05 00 ?0 0? 10 68 D8 D4 00 10 57 A3 D? 6? 04 10 FF D6 33 05 00 ?0 0? 10 }
+      $op2 = { FF D6 33 05 00 ?0 0? 10 68 D8 D4 00 10 57 A3 D? 6? 04 10 FF D6 33 05 00 ?0 0? 10 68 E8 D4 00 10 }
    condition:
-      uint16(0) == 0x5a4d and
-      filesize < 900KB and
-      2 of them or 3 of them
+      uint16(0) == 0x5a4d
+      and filesize < 921600
+      and (
+         1 of ($x*)
+         or 2 of them
+      )
+      or 3 of them
 }
 
 rule APT_APT29_NOBELIUM_Malware_May21_3 {

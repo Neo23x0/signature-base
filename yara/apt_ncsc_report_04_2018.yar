@@ -112,15 +112,19 @@ rule Batch_Powershell_Invoke_Inveigh {
       description = "Detects malicious batch file from NCSC report"
       reference = "https://www.ncsc.gov.uk/alerts/hostile-state-actors-compromising-uk-organisations-focus-engineering-and-industrial-control"
       date = "2018/04/06"
+      modified = "2026-12-24"
       hash = "0a6b1b29496d4514f6485e78680ec4cd0296ef4d21862d8bf363900a4f8e3fd2"
       id = "c5dab029-6515-5d58-9ccd-bf438ba692d5"
    strings:
-      $ = "Inveigh.ps1" ascii
-      $ = "Invoke-Inveigh" ascii
-      $ = "-LLMNR N -HTTP N -FileOutput Y" ascii
-      $ = "powershell.exe" ascii
+      $s1 = "Inveigh.ps1" ascii
+      $s2 = "Invoke-Inveigh" ascii
+      $s3 = "-LLMNR N -HTTP N -FileOutput Y" ascii
+      $s4 = "powershell.exe" ascii
+      $s5 = "-executionpolicy bypass" ascii
    condition:
-      all of them
+      uint16(0) == 0x5a4d
+      and filesize < 1048576
+      and 4 of them
 }
 
 rule lnk_detect {

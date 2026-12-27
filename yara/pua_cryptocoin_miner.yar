@@ -57,32 +57,38 @@ rule PUA_Crypto_Mining_CommandLine_Indicators_Oct21 : SCRIPT {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://www.poolwatch.io/coin/monero"
       date = "2021-10-24"
+      modified = "2026-12-26"
       score = 65
       id = "afe5a63a-08c3-5cb7-b4b1-b996068124b7"
    strings:
-      $s01 = " --cpu-priority="
-      $s02 = "--donate-level=0"
-      $s03 = " -o pool."
-      $s04 = " -o stratum+tcp://"
-      $s05 = " --nicehash"
-      $s06 = " --algo=rx/0 "
-
+      $s01 = " --cpu-priority=" ascii wide
+      $s02 = "--donate-level=0" ascii wide
+      $s03 = " -o pool." ascii wide
+      $s04 = " -o stratum+tcp://" ascii wide
+      $s05 = " -o stratum+ssl://" ascii wide
+      $s06 = " --nicehash" ascii wide
+      $s07 = " --algo=rx/0 " ascii wide
       /* base64 encoded: --donate-level= */
-      $se1 = "LS1kb25hdGUtbGV2ZWw9"
-      $se2 = "0tZG9uYXRlLWxldmVsP"
-      $se3 = "tLWRvbmF0ZS1sZXZlbD"
 
+      $se1 = "LS1kb25hdGUtbGV2ZWw9" ascii wide
+      $se2 = "0tZG9uYXRlLWxldmVsP" ascii wide
+      $se3 = "tLWRvbmF0ZS1sZXZlbD" ascii wide
       /* 
          base64 encoded:
          stratum+tcp:// 
          stratum+udp:// 
       */
-      $se4 = "c3RyYXR1bSt0Y3A6Ly"
-      $se5 = "N0cmF0dW0rdGNwOi8v"
-      $se6 = "zdHJhdHVtK3RjcDovL"
-      $se7 = "c3RyYXR1bSt1ZHA6Ly"
-      $se8 = "N0cmF0dW0rdWRwOi8v"
-      $se9 = "zdHJhdHVtK3VkcDovL"
+      $se4 = "c3RyYXR1bSt0Y3A6Ly" ascii wide
+      $se5 = "N0cmF0dW0rdGNwOi8v" ascii wide
+      $se6 = "zdHJhdHVtK3RjcDovL" ascii wide
+      $se7 = "c3RyYXR1bSt1ZHA6Ly" ascii wide
+      $se8 = "N0cmF0dW0rdWRwOi8v" ascii wide
+      $se9 = "zdHJhdHVtK3VkcDovL" ascii wide
+
+      $fp1 = "frame-pointer -finline-functions" ascii
+      $fp2 = "Setting buildroot" ascii
    condition:
-      filesize < 5000KB and 1 of them
+      filesize < 5120000
+      and 1 of ($s*)
+      and not 1 of ($fp*)
 }

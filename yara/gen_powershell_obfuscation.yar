@@ -46,12 +46,15 @@ rule SUSP_PowerShell_Caret_Obfuscation_2 {
       author = "Florian Roth (Nextron Systems)"
       reference = "Internal Research"
       date = "2019-07-20"
+      modified = "2026-12-27"
       id = "976e261a-029c-5703-835f-a235c5657471"
    strings:
       $r1 = /p[\^]?o[\^]?w[\^]?e[\^]?r[\^]?s[\^]?h[\^]?e[\^]?l\^l/ ascii wide nocase fullword
       $r2 = /p\^o[\^]?w[\^]?e[\^]?r[\^]?s[\^]?h[\^]?e[\^]?l[\^]?l/ ascii wide nocase fullword
+
+      $fp1 = "Webroot SecureAnywhere" fullword wide
    condition:
-      1 of them
+      1 of ($r*) and not 1 of ($fp*)
 }
 
 rule SUSP_OBFUSC_PowerShell_True_Jun20_1 {
@@ -60,16 +63,18 @@ rule SUSP_OBFUSC_PowerShell_True_Jun20_1 {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://github.com/corneacristian/mimikatz-bypass/"
       date = "2020-06-27"
+      modified = "2026-12-21"
       score = 75
       id = "e9bb870b-ad72-57d3-beff-2f84a81490eb"
    strings:
-      $ = "${t`rue}" ascii nocase
-      $ = "${tr`ue}" ascii nocase
-      $ = "${tru`e}" ascii nocase
-      $ = "${t`ru`e}" ascii nocase
-      $ = "${tr`u`e}" ascii nocase
-      $ = "${t`r`ue}" ascii nocase
-      $ = "${t`r`u`e}" ascii nocase
+      $ = "${t`rue}" ascii wide nocase
+      $ = "${tr`ue}" ascii wide nocase
+      $ = "${tru`e}" ascii wide nocase
+      $ = "${t`ru`e}" ascii wide nocase
+      $ = "${tr`u`e}" ascii wide nocase
+      $ = "${t`r`ue}" ascii wide nocase
+      $ = "${t`r`u`e}" ascii wide nocase
    condition:
-      filesize < 6000KB and 1 of them
+      filesize < 6144000
+      and 1 of them
 }

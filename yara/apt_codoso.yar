@@ -134,20 +134,27 @@ rule Codoso_Gh0st_3 {
 		author = "Florian Roth (Nextron Systems)"
 		reference = "https://www.proofpoint.com/us/exploring-bergard-old-malware-new-tricks"
 		date = "2016-01-30"
+    modified = "2026-12-19"
 		hash = "bf52ca4d4077ae7e840cf6cd11fdec0bb5be890ddd5687af5cfa581c8c015fcd"
 		id = "55fb17c5-ee11-55be-9af3-e9fe8d6160b5"
 	strings:
-		$x1 = "RunMeByDLL32" fullword ascii
+      $x1 = "RunMeByDLL32" ascii fullword
 
-		$s1 = "svchost.dll" fullword wide
-		$s2 = "server.dll" fullword ascii
-		$s3 = "Copyright ? 2008" fullword wide
-		$s4 = "testsupdate33" fullword ascii
-		$s5 = "Device Protect Application" fullword wide
-		$s6 = "MSVCP60.DLL" fullword ascii /* Goodware String - occured 1 times */
-		$s7 = "mail-news.eicp.net" fullword ascii
-	condition:
-		uint16(0) == 0x5a4d and filesize < 195KB and $x1 or 4 of them
+      $s1 = "svchost.dll" wide fullword
+      $s2 = "server.dll" ascii fullword
+      $s3 = "Copyright ? 2008" wide fullword
+      $s4 = "testsupdate33" ascii fullword
+      $s5 = "Device Protect Application" wide fullword
+      $s6 = "MSVCP60.DLL" ascii fullword  /* Goodware String - occured 1 times */
+      $s7 = "mail-news.eicp.net" ascii fullword
+   condition:
+      uint16(0) == 0x5a4d
+      and filesize < 199680
+      and (
+         1 of ($x*)
+         or 4 of them
+      )
+      or 6 of them
 }
 rule Codoso_Gh0st_2 {
 	meta:
@@ -342,6 +349,7 @@ rule Codoso_PGV_PVID_1 {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://www.proofpoint.com/us/exploring-bergard-old-malware-new-tricks"
       date = "2016-01-30"
+      modified = "2026-12-27"
       super_rule = 1
       hash1 = "41a936b0d1fd90dffb2f6d0bcaf4ad0536f93ca7591f7b75b0cd1af8804d0824"
       hash2 = "58334eb7fed37e3104d8235d918aa5b7856f33ea52a74cf90a5ef5542a404ac3"
@@ -350,18 +358,24 @@ rule Codoso_PGV_PVID_1 {
       hash5 = "e770a298ae819bba1c70d0c9a2e02e4680d3cdba22d558d21caaa74e3970adf1"
       id = "9487773a-01d9-558e-8866-b8a8650996ba"
    strings:
-      $x1 = "DRIVERS\\ipinip.sys" fullword wide
+      $x1 = "Cookie: pgv_pvid=" ascii
+      $x2 = "DRIVERS\\ipinip.sys" wide fullword
 
-      $s1 = "TsWorkSpaces.dll" fullword ascii
-      $s2 = "%SystemRoot%\\System32\\wiaservc.dll" fullword wide
-      $s3 = "/selfservice/microsites/search.php?%016I64d" fullword ascii
-      $s4 = "/solutions/company-size/smb/index.htm?%016I64d" fullword ascii
-      $s5 = "Microsoft Chart ActiveX Control" fullword wide
-      $s6 = "MSChartCtrl.ocx" fullword wide
-      $s7 = "{%08X-%04X-%04x-%02X%02X-%02X%02X%02X%02X%02X%02X}" fullword ascii
-      $s8 = "WUServiceMain" fullword ascii /* Goodware String - occured 2 times */
-      $s9 = "Cookie: pgv_pvid=" ascii
+      $s1 = "TsWorkSpaces.dll" ascii fullword
+      $s2 = "%SystemRoot%\\System32\\wiaservc.dll" wide fullword
+      $s3 = "/selfservice/microsites/search.php?%016I64d" ascii fullword
+      $s4 = "/solutions/company-size/smb/index.htm?%016I64d" ascii fullword
+      $s5 = "Microsoft Chart ActiveX Control" wide fullword
+      $s6 = "MSChartCtrl.ocx" wide fullword
+      $s7 = "{%08X-%04X-%04x-%02X%02X-%02X%02X%02X%02X%02X%02X}" ascii fullword
+      $s8 = "WUServiceMain" ascii fullword  /* Goodware String - occured 2 times */
    condition:
-      ( uint16(0) == 0x5a4d and ( 1 of ($x*) or 3 of them ) ) or
-      5 of them
+      (
+         uint16(0) == 0x5a4d
+         and (
+            1 of ($x*)
+            or 3 of them
+         )
+      )
+      or 5 of them
 }

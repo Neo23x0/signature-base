@@ -5,7 +5,7 @@ rule APT_UTA028_ForensicArtefacts_PaloAlto_CVE_2024_3400_Apr24_1 : SCRIPT {
       author = "Florian Roth"
       reference = "https://www.volexity.com/blog/2024/04/12/zero-day-exploitation-of-unauthenticated-remote-code-execution-vulnerability-in-globalprotect-cve-2024-3400/"
       date = "2024-04-15"
-      modified = "2024-04-18"
+      modified = "2026-12-18"
       score = 70
       id = "32cf18ff-784d-5849-87f8-14ede7315188"
    strings:
@@ -20,6 +20,8 @@ rule APT_UTA028_ForensicArtefacts_PaloAlto_CVE_2024_3400_Apr24_1 : SCRIPT {
 
       $x6 = "rm -rf /opt/panlogs/tmp/device_telemetry/minute/*" base64
       $x7 = "$(uname -a) > /var/" base64
+
+      $x8 = "}|{base64,-d}|bash|" ascii  /*/var/log/pan/device_telemetry_send.log*/
    condition:
       1 of them
 }

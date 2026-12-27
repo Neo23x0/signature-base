@@ -16,6 +16,7 @@ rule Regin_APT_KernelDriver_Generic_A {
 		description = "Generic rule for Regin APT kernel driver Malware - Symantec http://t.co/qu53359Cb2"
 		author = "@Malwrsignatures - included in APT Scanner THOR"
 		date = "23.11.14"
+    modified = "2026-12-19"
 		hash1 = "187044596bc1328efa0ed636d8aa4a5c"
 		hash2 = "06665b96e293b23acc80451abb413e50"
 		hash3 = "d240f06e98c8d3e647cbf4d442d79475"
@@ -36,7 +37,8 @@ rule Regin_APT_KernelDriver_Generic_A {
 		$x1 = "LRich6" fullword ascii
 		$x2 = "KeServiceDescriptorTable" fullword ascii
 	condition:
-		uint16(0) == 0x5a4d and $m0 at 0 and $m1 and
+		uint16(0) == 0x5a4d and filesize < 20KB
+    and $m0 at 0 and $m1 and
 		all of ($s*) and 1 of ($x*)
 }
 
@@ -268,13 +270,11 @@ rule Regin_Sample_Set_1 {
 		description = "Detects Regin Backdoor sample"
 		author = "@MalwrSignatures"
 		date = "27.11.14"
-		modified = "2023-01-06"
+		modified = "2026-12-26"
 		hash1 = "4139149552b0322f2c5c993abccc0f0d1b38db4476189a9f9901ac0d57a656be"
 		hash2 = "e420d0cf7a7983f78f5a15e6cb460e93c7603683ae6c41b27bf7f2fa34b2d935"
 		id = "b0f24a0b-10e7-5549-a300-516df8644cb0"
 	strings:
-		$hd = { fe ba dc fe }
-
 		$s0 = "d%ls%ls" fullword wide
 		$s1 = "\\\\?\\UNC" fullword wide
 		$s2 = "Software\\Microsoft\\Windows\\CurrentVersion" fullword wide
@@ -292,7 +292,10 @@ rule Regin_Sample_Set_1 {
 		$s14 = "imagehlp.dll" fullword ascii
 		$s15 = "%hd %d" fullword ascii
 	condition:
-		( $hd at 0 ) and all of ($s*) and filesize < 450KB and filesize > 360KB
+      uint32(0) == 0xfedcbafe
+      and filesize < 450KB
+      and filesize > 360KB
+      and all of ($s*)
 }
 
 rule apt_regin_legspin {
@@ -349,6 +352,7 @@ rule Regin_Related_Malware {
 		score = 70
 		reference = "VT Analysis"
 		date = "2015-06-03"
+    modified = "2026-12-27"
 		hash = "76c355bfeb859a347e38da89e3d30a6ff1f94229"
 		id = "9377dd52-244f-5289-a2a3-88b6377b2dd2"
 	strings:
@@ -363,5 +367,5 @@ rule Regin_Related_Malware {
 		$s8 = "d%ls%ls" fullword wide /* score: '7.005' */
 		$s9 = "Memory location: 0x%p, size 0x%08x" fullword wide /* score: '6.025' */
 	condition:
-		$s1 or 3 of ($s*)
+    ( $s1 or 3 of ($s*) ) and not uint16(0) == 0x2
 }

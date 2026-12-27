@@ -101,11 +101,11 @@ rule PP_CN_APT_ZeroT_6 {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://www.proofpoint.com/us/threat-insight/post/APT-targets-russia-belarus-zerot-plugx"
       date = "2017-02-03"
+      modified = "2026-12-27"
       hash1 = "a16078c6d09fcfc9d6ff7a91e39e6d72e2d6d6ab6080930e1e2169ec002b37d3"
       id = "2e3bb4bd-5e20-56e7-a82b-d717d83eaeeb"
    strings:
       $s1 = "jGetgQ|0h9=" fullword ascii
-      $s2 = "\\sfxrar32\\Release\\sfxrar.pdb"
    condition:
       uint16(0) == 0x5a4d and filesize < 1000KB and all of them
 }

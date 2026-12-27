@@ -5,6 +5,7 @@ rule EXPL_HKTL_macOS_Switcharoo_CVE_2022_46689_Dec22 {
       author = "Florian Roth (Nextron Systems)"
       reference = "Internal Research"
       date = "2022-12-19"
+      modified = "2026-12-03"
       score = 80
       hash1 = "64acd79a37b6f8443250dd33e95bd933ee39fc6d4f35ba6a987dae878d017386"
       hash2 = "6c2ace75000de8a7e8786f28b1b41eed72816991a0961475c6800753bfe9278c"
@@ -33,7 +34,7 @@ rule EXPL_HKTL_macOS_Switcharoo_CVE_2022_46689_Dec22 {
    condition:
       ( filesize < 400KB and 1 of ($x*) ) or
       (
-         ( uint16(0) == 0xfacf or ( uint16(0) == 0xfeca or uint16(0) == 0xfacf or uint32(0) == 0xbebafeca ) ) and 
+         (uint16(0) == 0xfeca or uint16(0) == 0xfacf or uint32(0) == 0xbebafeca) and
          filesize < 400KB and
          2 of them
       )

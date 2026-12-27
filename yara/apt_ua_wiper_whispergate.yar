@@ -62,15 +62,17 @@ rule APT_HKTL_Wiper_WhisperGate_Stage3_Jan22 {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://twitter.com/juanandres_gs/status/1482827018404257792"
       date = "2022-01-16"
+      modified = "2026-12-21"
       hash1 = "9ef7dbd3da51332a78eff19146d21c82957821e464e8133e9594a07d716d892d"
       id = "d5d562cd-03ef-5450-8044-3f538cea32d0"
    strings:
-      $xc1 = { 65 31 63 70 00 31 79 72 61 72 62 69 4c 73 73 61 6c 43 00 6e 69 61 4d }
+      $xc1 = { 65 31 63 70 00 31 79 72 61 72 62 69 4C 73 73 61 6C 43 00 6E 69 61 4D }
 
-      $s1 = "lld." wide
+      $s1 = "%s%,%&%" ascii fullword
    condition:
-      uint16(filesize-2) == 0x4d5a and
-      filesize < 5000KB and all of them
+      uint16(filesize - 2) == 0x4d5a
+      and filesize < 1024000
+      and all of them
 }
 
 rule MAL_OBFUSC_Unknown_Jan22_1 {

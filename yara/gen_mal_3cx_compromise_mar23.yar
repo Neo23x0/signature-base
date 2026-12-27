@@ -6,7 +6,7 @@ rule APT_MAL_NK_3CX_Malicious_Samples_Mar23_1 {
       author = "X__Junior, Florian Roth (Nextron Systems)"
       reference = "https://www.reddit.com/r/crowdstrike/comments/125r3uu/20230329_situational_awareness_crowdstrike/"
       date = "2023-03-29"
-      modified = "2023-04-20"
+      modified = "2026-12-26"
       score = 85
       hash1 = "7986bbaee8940da11ce089383521ab420c443ab7b15ed42aed91fd31ce833896"
       hash2 = "c485674ee63ec8d4e8fde9800788175a8b02d3f9416d0e763360fff7f8eb4e02"
@@ -25,7 +25,7 @@ rule APT_MAL_NK_3CX_Malicious_Samples_Mar23_1 {
     condition:
       uint16(0) == 0x5a4d
       and filesize < 5MB
-      and pe.characteristics & pe.DLL
+      and pe.characteristics & pe.DLL == 0x2000
       and ( 2 of ($opa*) or 2 of ($opb*) )
 }
 

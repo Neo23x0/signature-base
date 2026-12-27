@@ -26,7 +26,7 @@ rule Susp_Indicators_EXE {
       $s5 = "PROPSYS" fullword ascii
       $s6 = "APPHELP" fullword ascii
    condition:
-   uint16(0) == 0x5A4D and uint32(uint32(0x3c)) == 0x4550 and filesize < 700KB and all of them
+   uint16(0) == 0x5A4D and uint32(uint32(0x3C)) == 0x00004550 and filesize < 700KB and all of them
 }
 
 rule Suspicious_BAT_Strings {

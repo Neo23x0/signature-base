@@ -50,7 +50,7 @@ rule SUSP_AnyDesk_Compromised_Certificate_Jan24_2 {
       $f1 = "AnyDesk Software GmbH" wide
    condition:
       uint16(0) == 0x5a4d
-      and filesize < 20000KB
+      and filesize < 20MB
       and all of ($s*)
       and not 1 of ($f*)
 }

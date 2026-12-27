@@ -94,10 +94,12 @@ rule power_pe_injection
       description      = "PowerShell with PE Reflective Injection"
       author         = "Benjamin DELPY (gentilkiwi)"
       id = "a71fe9f2-9c2a-5650-a5c7-116b76f10db6"
+      date = "2014-10-01"
+      modified = "2026-12-26"
    strings:
-      $str_loadlib   = "0x53, 0x48, 0x89, 0xe3, 0x48, 0x83, 0xec, 0x20, 0x66, 0x83, 0xe4, 0xc0, 0x48, 0xb9"
+      $x1 = "= @(0x53, 0x48, 0x89, 0xe3, 0x48, 0x83, 0xec, 0x20, 0x66, 0x83, 0xe4, 0xc0, 0x48, 0xb9" ascii wide
    condition:
-      $str_loadlib
+      $x1
 }
 
 rule Mimikatz_Logfile
@@ -108,14 +110,16 @@ rule Mimikatz_Logfile
       author = "Florian Roth (Nextron Systems)"
       score = 80
       date = "2015/03/31"
+      modified = "2026-12-27"
       id = "921d85fc-fb4d-57ed-b4ac-203d5c6f1e8e"
    strings:
       $s1 = "SID               :" ascii fullword
       $s2 = "* NTLM     :" ascii fullword
       $s3 = "Authentication Id :" ascii fullword
       $s4 = "wdigest :" ascii fullword
+      $s5 = " : (null)"
    condition:
-      all of them
+      not uint16(0) == 0x5a4d and filesize < 2MB and all of them
 }
 
 rule Mimikatz_Strings {
@@ -125,6 +129,7 @@ rule Mimikatz_Strings {
       author = "Florian Roth (Nextron Systems)"
       reference = "not set"
       date = "2016-06-08"
+      modified = "2026-12-21"
       score = 65
       id = "d8f63b71-c66c-5c10-9268-2d8970f7c8a1"
    strings:
@@ -145,12 +150,19 @@ rule Mimikatz_Strings {
       $x15 = "** Session key is NULL! It means allowtgtsessionkey is not set to 1 **" fullword wide
       $x16 = "[masterkey] with DPAPI_SYSTEM (machine, then user): " fullword wide
    condition:
-      (
-         ( uint16(0) == 0x5a4d and 1 of ($x*) ) or
-         ( 3 of them )
+      filesize < 41943040
+      and (
+         (
+            uint16(0) == 0x5a4d
+            and 1 of ($x*)
+         )
+         or 3 of them
       )
       /* exclude false positives */
-      and not pe.imphash() == "77eaeca738dd89410a432c6bd6459907"
+      and not (
+         pe.is_pe
+         and pe.imphash() == "77eaeca738dd89410a432c6bd6459907"
+      )
 }
 
 rule AppInitHook {

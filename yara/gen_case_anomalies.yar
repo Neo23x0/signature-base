@@ -49,6 +49,7 @@ rule PowerShell_Case_Anomaly {
       $fp2 = "Microsoft Corporation" ascii
       $fp3 = "Microsoft.Azure.Commands.ContainerInstance" wide
       $fp4 = "# Localized PSGet.Resource.psd1" wide
+      $fp5 = "Winetricks" ascii
    condition:
       filesize < 800KB and (
          // find all 'powershell' occurrences and ignore the expected cases

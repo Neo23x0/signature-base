@@ -64,8 +64,11 @@ rule Vermin_Keylogger_Jan18_1 {
       $s6 = "Client.exe" fullword wide
       $s7 = "xClient.Core.ReverseProxy.Packets" fullword ascii
    condition:
-      uint16(0) == 0x5a4d and filesize < 800KB and (
-        1 of ($x*) or
-        3 of them
+      uint16(0) == 0x5a4d
+      and filesize < 800KB
+      and (
+         1 of ($x*)
+         or 3 of them
       )
+      or 2 of ($x*)
 }

@@ -36,7 +36,7 @@ rule UBoatRAT {
       $vprotect = { 2E 76 6D 70 30 }
    condition:
       /* MZ and PE */
-      uint16(0) == 0x5a4d and uint32(uint32(0x3c)) == 0x4550 and
+      uint16(0) == 0x5a4d and uint32(uint32(0x3C)) == 0x00004550 and
       /* Expected file size */
       filesize < 1400KB and filesize > 800KB and (
          /* Imports */

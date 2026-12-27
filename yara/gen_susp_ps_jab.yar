@@ -5,6 +5,7 @@ rule SUSP_PS1_JAB_Pattern_Jun22_1 {
       author = "Florian Roth (Nextron Systems)"
       reference = "Internal Research"
       date = "2022-06-10"
+      modified = "2026-12-27"
       score= 70
       id = "9ecca7d9-3b63-5615-a223-5efa1c53510e"
    strings:
@@ -24,6 +25,10 @@ rule SUSP_PS1_JAB_Pattern_Jun22_1 {
       $xc3 = { 4a 41 42 ?? 41 44 30 41 }
       /* UTF-16 encoded */
       $xc4 = { 4a 00 41 00 42 00 ?? 00 41 00 44 00 30 00 41 }
+
+      $fp1 = "JABTAFQAQQBUAFUAUwAgAD0AIAAiAG8AawAiAC" ascii
+      $fp2 = "Copyright (c) Microsoft Corporation." ascii
+
    condition:
-      filesize < 30MB and 1 of them
+      filesize < 30MB and 1 of ($x*) and not 1 of ($fp*)
 }
