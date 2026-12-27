@@ -456,6 +456,7 @@ rule Empire_PowerShell_Framework_Gen3 {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://github.com/adaptivethreat/Empire"
       date = "2016-11-05"
+      modified = "2026-12-26"
       super_rule = 1
       hash1 = "1be3e3ec0e364db0c00fad2c59c7041e23af4dd59c4cc7dc9dcf46ca507cd6c8"
       hash2 = "4725a57a5f8b717ce316f104e9472e003964f8eae41a67fd8c16b4228e3d00b3"
@@ -466,7 +467,7 @@ rule Empire_PowerShell_Framework_Gen3 {
       $s1 = "if (($PEInfo.FileType -ieq \"DLL\") -and ($RemoteProcHandle -eq [IntPtr]::Zero))" fullword ascii
       $s2 = "remote DLL injection" ascii
    condition:
-      ( uint16(0) == 0x7566 and filesize < 4000KB and 1 of them ) or all of them
+      ( uint16(0) == 0x7566 and filesize < 7168000 and 1 of them ) or all of them
 }
 
 rule Empire_Invoke_InveighRelay_Gen {

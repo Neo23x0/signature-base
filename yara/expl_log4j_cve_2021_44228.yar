@@ -71,7 +71,7 @@ rule EXPL_Log4j_CVE_2021_44228_Dec21_Soft : FILE {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://twitter.com/h113sdx/status/1469010902183661568?s=20"
       date = "2021-12-10"
-      modified = "2025-03-24"
+      modified = "2026-12-27"
       score = 50
       id = "87e536a5-cc11-528a-b100-4fa3b2b7bc0c"
    strings:
@@ -87,8 +87,11 @@ rule EXPL_Log4j_CVE_2021_44228_Dec21_Soft : FILE {
 
       $fp1 = "<html"
       $fp2 = "/nessus}"
+      $fp3 = "nessus.org/nessus"
+      $fp4 = "\n```"
+
    condition:
-      1 of ($x*) and not 1 of ($fp*)
+      filesize < 20MB and 1 of ($x*) and not 1 of ($fp*)
 }
 
 rule EXPL_Log4j_CVE_2021_44228_Dec21_OBFUSC {

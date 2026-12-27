@@ -34,6 +34,7 @@ rule WoolenGoldfish_Generic_1 {
 		author = "Florian Roth (Nextron Systems)"
 		reference = "http://goo.gl/NpJpVZ"
 		date = "2015/03/25"
+    modified = "2026-12-27"
 		score = 90
 		super_rule = 1
 		hash0 = "5d334e0cb4ff58859e91f9e7f1c451ffdc7544c3"
@@ -52,8 +53,6 @@ rule WoolenGoldfish_Generic_1 {
 		$s5 = "set oShellLink = WshShell.CreateShortcut(strSTUP & \"\\WinDefender.lnk\")" fullword
 		$s6 = "wlg.dat" fullword
 		$s7 = "woolger" fullword wide
-		$s8 = "[Enter]" fullword
-		$s9 = "[Control]" fullword
 	condition:
 		( 1 of ($x*) and 2 of ($s*) ) or
 		( 6 of ($s*) )

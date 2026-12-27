@@ -78,14 +78,16 @@ rule APT_UA_Hermetic_Wiper_Scheduled_Task_Feb22_1 {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://symantec-enterprise-blogs.security.com/blogs/threat-intelligence/ukraine-wiper-malware-russia"
       date = "2022-02-25"
+      modified = "2026-12-26"
       score = 85
       id = "a628f773-9c71-5979-a4db-37b6b6bd6a56"
    strings:
-      $a0 = "<Task version=" ascii wide
+      $a1 = "xmlns=\"http://schemas.microsoft.com/windows/2004/02/mit/task\"" ascii wide
 
       $sa1 = "CSIDL_SYSTEM_DRIVE\\temp" ascii wide
       $sa2 = "postgresql.exe 1> \\\\127.0.0.1\\ADMIN$" ascii wide
       $sa3 = "cmd.exe /Q /c move CSIDL_SYSTEM_DRIVE" ascii wide
    condition:
-      $a0 and 1 of ($s*)
+      uint16(0) == 0xfeff and filesize < 500KB and $a1
+      and 1 of ($s*)
 }

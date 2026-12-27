@@ -22,12 +22,15 @@ rule HKTL_NET_NAME_WMIPersistence {
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
         author = "Arnim Rupp"
         date = "2021-01-22"
+        modified = "2026-12-27"
         id = "7a674596-c697-569d-a16c-3cefe4ff752a"
     strings:
         $name = "WMIPersistence" ascii wide
         $compile = "AssemblyTitle" ascii wide
+
+        $fp1 = "NGAV.Logging" ascii wide
     condition:
-        (uint16(0) == 0x5A4D and uint32(uint32(0x3C)) == 0x00004550) and all of them
+        (uint16(0) == 0x5A4D and uint32(uint32(0x3C)) == 0x00004550) and $name and $compile and not 1 of ($fp*)
 }
 
 /*
@@ -743,12 +746,16 @@ rule HKTL_NET_NAME_reconness {
         license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
         author = "Arnim Rupp"
         date = "2021-01-22"
+        modified = "2026-12-27"
         id = "a30188e4-d96a-59d0-9f51-d7a7e07b14ba"
     strings:
-        $name = "reconness" ascii wide
-        $compile = "AssemblyTitle" ascii wide
+        $s1 = "reconness" fullword ascii wide
+        $s2 = "AssemblyTitle" ascii wide
+
+        $fp1 = "Schneider Electric" ascii fullword
+        $fp2 = "Invantive Software" ascii
     condition:
-        (uint16(0) == 0x5A4D and uint32(uint32(0x3C)) == 0x00004550) and all of them
+        (uint16(0) == 0x5A4D and uint32(uint32(0x3C)) == 0x00004550) and all of ($s*) and not 1 of ($fp*)
 }
 
 rule HKTL_NET_NAME_tvasion {

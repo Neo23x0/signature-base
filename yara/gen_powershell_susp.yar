@@ -34,19 +34,20 @@ rule Suspicious_PowerShell_Code_1 : FILE {
       description = "Detects suspicious PowerShell code"
       license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
       author = "Florian Roth (Nextron Systems)"
-		score = 60
+      score = 60
       reference = "Internal Research"
       date = "2017-02-22"
+      modified = "2026-12-26"
       id = "ec3c3682-d2de-52b7-bb49-b021ddf7f8ac"
    strings:
-      $s1 = /$[a-z]=new-object net.webclient/ ascii
-      $s2 = /$[a-z].DownloadFile\("http:/ ascii
       $s3 = /IEX $[a-zA-Z]{1,8}.downloadstring\(["']http/ ascii nocase
-		$s4 = "powershell.exe -w hidden -ep bypass -Enc" ascii
-		$s5 = "-w hidden -noni -nop -c \"iex(New-Object" ascii
-		$s6 = "powershell.exe reg add HKCU\\software\\microsoft\\windows\\currentversion\\run" nocase
+      $s4 = "powershell.exe -w hidden -ep bypass -Enc" ascii nocase
+      $s5 = "-w hidden -noni -nop -c \"iex(New-Object" ascii nocase
+
+      $fp1 = "com/kaspersky" ascii
    condition:
-      1 of them
+      1 of ($s*)
+      and not 1 of ($fp*)
 }
 
 rule Suspicious_PowerShell_WebDownload_1 : HIGHVOL FILE {
@@ -57,7 +58,7 @@ rule Suspicious_PowerShell_WebDownload_1 : HIGHVOL FILE {
       score = 60
       reference = "Internal Research"
       date = "2017-02-22"
-      modified = "2024-04-03"
+      modified = "2026-12-26"
       nodeepdive = 1
       id = "a763fb82-c840-531b-b631-f282bf035020"
    strings:
@@ -86,6 +87,13 @@ rule Suspicious_PowerShell_WebDownload_1 : HIGHVOL FILE {
       $fpg6 = "<?xml"
       $fpg7 = "Help" fullword
       $fpg8 = "COPYRIGHT" fullword
+      $fp11 = ".DownloadFile('https://winbootstrap.saltproject.io"
+      $fp12 = ".DownloadString('https://get.scoop.sh" ascii
+      $fp13 = ".DownloadString('https://raw.githubusercontent.com/ansible/"
+      $fp14 = ".DownloadString('https://ela.st/"
+      $fp15 = ".DownloadString('https://raw.githubusercontent.com/chroma-core/"
+      $fp16 = "::FromBase64String('{{ MANIFEST }}')"
+
    condition:
       1 of ($s*) and not 1 of ($fp*)
 }
@@ -108,14 +116,24 @@ rule PowerShell_in_Word_Doc {
       author = "Florian Roth (Nextron Systems)"
       reference = "Internal Research - ME"
       date = "2017-06-27"
+      modified = "2026-12-26"
       score = 50
       hash1 = "4fd4a7b5ef5443e939015276fc4bf8ffa6cf682dd95845ef10fdf8158fdd8905"
       id = "c9d073ff-25c6-5751-92bf-e22ae7cfd5f5"
    strings:
-      $s1 = "POwErSHELl.ExE" fullword ascii nocase
-      $s2 = "BYPASS" fullword ascii nocase
+      $s1 = "powershell" ascii nocase fullword
+      $s2 = " bypass " ascii nocase
+      $s3 = " hidden " ascii nocase
+      /* MSI */
+
+      $r1 = { 84 10 0C 00 00 00 00 00 C0 00 00 00 00 00 00 46 }  /* Class ID */
+      $r2 = "msi.dll" ascii fullword
+      $r3 = "MsiPatchMetadata" ascii
    condition:
-      ( uint16(0) == 0xcfd0 and filesize < 1000KB and all of them )
+      uint16(0) == 0xcfd0
+      and filesize < 1024000
+      and all of ($s*)
+      and not 1 of ($r*)
 }
 
 /*

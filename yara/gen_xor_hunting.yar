@@ -33,7 +33,7 @@ rule SUSP_XORed_MSDOS_Stub_Message {
       author = "Florian Roth"
       reference = "https://yara.readthedocs.io/en/latest/writingrules.html#xor-strings"
       date = "2019-10-28"
-      modified = "2023-10-11"
+      modified = "2026-12-27"
       score = 55
       id = "9ab52434-9162-5fd5-bf34-8b163f6aeec4"
    strings:
@@ -51,6 +51,12 @@ rule SUSP_XORed_MSDOS_Stub_Message {
       $fp11 = "syntevo GmbH" wide fullword /* Program Files (x86)/DeepGit/bin/deepgit64.exe */
       $fp13 = "SophosClean" ascii /* ProgramData/Sophos/Update Manager/Update Manager/Warehouse/4d7da8cfbfbb16664dac79e78273a1e8x000.dat */
       $fp14 = "SophosHomeClean" wide
+      $fp15 = "AntiVir Qua" ascii
+      $fp16 = "AvastVps" ascii
+      $fp17 = "Setup Factory Runtime" wide
+      $fp18 = "markdownpad2-setup.ini" wide
+      $fp19 = "RAIDar Application" wide
+      $fp20 = "ClassicShellSetup%d_%d_%d_%d.msi" wide
    condition:
       1 of ($x*)
       and not 1 of ($fp*)

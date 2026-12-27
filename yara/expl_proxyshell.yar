@@ -38,12 +38,13 @@ rule WEBSHELL_ASPX_ProxyShell_Aug21_2 {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://www.bleepingcomputer.com/news/microsoft/microsoft-exchange-servers-are-getting-hacked-via-proxyshell-exploits/"
       date = "2021-08-13"
+      modified = "2026-12-27"
       id = "a351a466-695e-570e-8c7f-9c6c0534839c"
    strings:
       $s1 = "Page Language=" ascii nocase
    condition:
       uint32(0) == 0x4e444221  /* PST header: !BDN */
-      and filesize < 2MB
+      and filesize < 358400
       and $s1
 }
 

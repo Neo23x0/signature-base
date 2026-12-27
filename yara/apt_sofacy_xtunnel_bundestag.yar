@@ -105,12 +105,13 @@ rule Sofacy_Bundestag_Batch {
       author = "Florian Roth (Nextron Systems)"
         reference = "http://dokumente.linksfraktion.de/inhalt/report-orig.pdf"
         date = "2015-06-19"
+        modified = "2026-12-27"
         score = 70
         id = "869dafec-1387-5640-b608-b84cf0d43342"
     strings:
-        $s1 = "for %%G in (.pdf, .xls, .xlsx, .doc, .docx)" ascii
+        $s1 = "for %%G in (.pdf, .xls, .xlsx, .doc, .docx) do (" ascii
         $s2 = "cmd /c copy"
         $s3 = "forfiles"
     condition:
-        filesize < 10KB and 2 of them
+        filesize < 10KB and all of them
 }

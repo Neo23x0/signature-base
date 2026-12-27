@@ -2029,327 +2029,332 @@ rule WEBSHELL_PHP_Dynamic
         and not 1 of ($fp*)
 }
 
-rule WEBSHELL_PHP_Dynamic_Big
-{
-    meta:
-        description = "PHP webshell using $a($code) for kind of eval with encoded blob to decode, e.g. b374k"
-        license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
-        author = "Arnim Rupp (https://github.com/ruppde)"
-        reference = "Internal Research"
-        date = "2021/02/07"
-        modified = "2025-08-18"
-        score = 50
-        hash = "6559bfc4be43a55c6bb2bd867b4c9b929713d3f7f6de8111a3c330f87a9b302c"
-        hash = "9e82c9c2fa64e26fd55aa18f74759454d89f968068d46b255bd4f41eb556112e"
-        hash = "6def5296f95e191a9c7f64f7d8ac5c529d4a4347ae484775965442162345dc93"
-        hash = "dadfdc4041caa37166db80838e572d091bb153815a306c8be0d66c9851b98c10"
-        hash = "0a4a292f6e08479c04e5c4fdc3857eee72efa5cd39db52e4a6e405bf039928bd"
-        hash = "4326d10059e97809fb1903eb96fd9152cc72c376913771f59fa674a3f110679e"
-        hash = "b49d0f942a38a33d2b655b1c32ac44f19ed844c2479bad6e540f69b807dd3022"
-        hash = "575edeb905b434a3b35732654eedd3afae81e7d99ca35848c509177aa9bf9eef"
-        hash = "ee34d62e136a04e2eaf84b8daa12c9f2233a366af83081a38c3c973ab5e2c40f"
+rule EXT_WEBSHELL_PHP_Dynamic_Big {
+   meta:
+      id = "a5caab93-7b94-59d7-bbca-f9863e81b9e5"
+      description = "PHP webshell using $a($code) for kind of eval with encoded blob to decode, e.g. b374k"
+      license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
+      author = "Arnim Rupp (https://github.com/ruppde)"
+      reference = "Internal Research"
+      date = "2021-02-07"
+      modified = "2026-12-26"
+      score = 50
+      hash = "6559bfc4be43a55c6bb2bd867b4c9b929713d3f7f6de8111a3c330f87a9b302c"
+      hash = "9e82c9c2fa64e26fd55aa18f74759454d89f968068d46b255bd4f41eb556112e"
+      hash = "6def5296f95e191a9c7f64f7d8ac5c529d4a4347ae484775965442162345dc93"
+      hash = "dadfdc4041caa37166db80838e572d091bb153815a306c8be0d66c9851b98c10"
+      hash = "0a4a292f6e08479c04e5c4fdc3857eee72efa5cd39db52e4a6e405bf039928bd"
+      hash = "4326d10059e97809fb1903eb96fd9152cc72c376913771f59fa674a3f110679e"
+      hash = "b49d0f942a38a33d2b655b1c32ac44f19ed844c2479bad6e540f69b807dd3022"
+      hash = "575edeb905b434a3b35732654eedd3afae81e7d99ca35848c509177aa9bf9eef"
+      hash = "ee34d62e136a04e2eaf84b8daa12c9f2233a366af83081a38c3c973ab5e2c40f"
+   strings:
+      //strings from private rule capa_bin_files
+      $dex1 = "dex\n0"
+      $dex2 = "dey\n0"
+      $pack = { 50 41 43 4b 00 00 00 02 00 }
 
-        id = "a5caab93-7b94-59d7-bbca-f9863e81b9e5"
-    strings:
-        //strings from private rule capa_bin_files
-        $dex1 = "dex\n0"
-        $dex2 = "dey\n0"
-        $pack  = { 50 41 43 4b 00 00 00 02 00 }
+      //strings from private rule capa_php_new_long
+      // no <?=
+      $new_php2 = "<?php" nocase wide ascii
+      $new_php3 = "<script language=\"php" nocase wide ascii
+      $php_short = "<?"
 
-        //strings from private rule capa_php_new_long
-        // no <?=
-        $new_php2 = "<?php" nocase wide ascii
-        $new_php3 = "<script language=\"php" nocase wide ascii
-        $php_short = "<?"
+      //strings from private rule capa_php_dynamic
+      // php variable regex from https://www.php.net/manual/en/language.variables.basics.php
+      $dynamic1 = /\$[a-zA-Z_\x80-\xff][a-zA-Z0-9_\x80-\xff\[\]'"]{0,20}\s{0,20}\(\$/ wide ascii
+      $dynamic2 = /\$[a-zA-Z_\x80-\xff][a-zA-Z0-9_\x80-\xff\[\]'"]{0,20}\s{0,20}\("/ wide ascii
+      $dynamic3 = /\$[a-zA-Z_\x80-\xff][a-zA-Z0-9_\x80-\xff\[\]'"]{0,20}\s{0,20}\('/ wide ascii
+      $dynamic4 = /\$[a-zA-Z_\x80-\xff][a-zA-Z0-9_\x80-\xff\[\]'"]{0,20}\s{0,20}\(str/ wide ascii
+      $dynamic5 = /\$[a-zA-Z_\x80-\xff][a-zA-Z0-9_\x80-\xff\[\]'"]{0,20}\s{0,20}\(\)/ wide ascii
+      $dynamic6 = /\$[a-zA-Z_\x80-\xff][a-zA-Z0-9_\x80-\xff\[\]'"]{0,20}\s{0,20}\(@/ wide ascii
+      $dynamic7 = /\$[a-zA-Z_\x80-\xff][a-zA-Z0-9_\x80-\xff\[\]'"]{0,20}\s{0,20}\(base64_decode/ wide ascii
+      $dynamic8 = "eval(" wide ascii
 
-        //strings from private rule capa_php_dynamic
-        // php variable regex from https://www.php.net/manual/en/language.variables.basics.php
-        $dynamic1 = /\$[a-zA-Z_\x80-\xff][a-zA-Z0-9_\x80-\xff\[\]'"]{0,20}\s{0,20}\(\$/ wide ascii
-        $dynamic2 = /\$[a-zA-Z_\x80-\xff][a-zA-Z0-9_\x80-\xff\[\]'"]{0,20}\s{0,20}\("/ wide ascii
-        $dynamic3 = /\$[a-zA-Z_\x80-\xff][a-zA-Z0-9_\x80-\xff\[\]'"]{0,20}\s{0,20}\('/ wide ascii
-        $dynamic4 = /\$[a-zA-Z_\x80-\xff][a-zA-Z0-9_\x80-\xff\[\]'"]{0,20}\s{0,20}\(str/ wide ascii
-        $dynamic5 = /\$[a-zA-Z_\x80-\xff][a-zA-Z0-9_\x80-\xff\[\]'"]{0,20}\s{0,20}\(\)/ wide ascii
-        $dynamic6 = /\$[a-zA-Z_\x80-\xff][a-zA-Z0-9_\x80-\xff\[\]'"]{0,20}\s{0,20}\(@/ wide ascii
-        $dynamic7 = /\$[a-zA-Z_\x80-\xff][a-zA-Z0-9_\x80-\xff\[\]'"]{0,20}\s{0,20}\(base64_decode/ wide ascii
-        $dynamic8 = "eval(" wide ascii
+      //strings from private rule capa_gen_sus
 
-        //strings from private rule capa_gen_sus
+      // these strings are just a bit suspicious, so several of them are needed, depending on filesize
+      $gen_bit_sus1 = /:\s{0,20}eval}/ nocase wide ascii
+      $gen_bit_sus2 = /\.replace\(\/\w\/g/ nocase wide ascii
+      $gen_bit_sus6 = "self.delete"
+      $gen_bit_sus9 = "\"cmd /c" nocase
+      $gen_bit_sus10 = "\"cmd\"" nocase
+      $gen_bit_sus11 = "\"cmd.exe" nocase
+      $gen_bit_sus12 = "%comspec%" wide ascii
+      $gen_bit_sus13 = "%COMSPEC%" wide ascii
+      //TODO:$gen_bit_sus12 = ".UserName" nocase
+      $gen_bit_sus18 = "Hklm.GetValueNames();" nocase
+      // bonus string for proxylogon exploiting webshells
+      $gen_bit_sus19 = "http://schemas.microsoft.com/exchange/" wide ascii
+      $gen_bit_sus21 = "\"upload\"" wide ascii
+      $gen_bit_sus22 = "\"Upload\"" wide ascii
+      $gen_bit_sus23 = "UPLOAD" fullword wide ascii
+      $gen_bit_sus24 = "fileupload" wide ascii
+      $gen_bit_sus25 = "file_upload" wide ascii
+      $gen_bit_sus27 = "zuncomp" wide ascii
+      $gen_bit_sus28 = "ase6" wide ascii
+      // own base64 or base32 func
+      $gen_bit_sus29 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789" fullword wide ascii
+      $gen_bit_sus29b = "abcdefghijklmnopqrstuvwxyz234567" fullword wide ascii
+      $gen_bit_sus30 = "serv-u" wide ascii
+      $gen_bit_sus31 = "Serv-u" wide ascii
+      $gen_bit_sus32 = "Army" fullword wide ascii
+      // single letter paramweter
+      $gen_bit_sus33 = /\$_(GET|POST|REQUEST)\["\w"\]/ fullword wide ascii
+      $gen_bit_sus34 = "Content-Transfer-Encoding: Binary" wide ascii
+      $gen_bit_sus35 = "crack" fullword wide ascii
 
-        // these strings are just a bit suspicious, so several of them are needed, depending on filesize
-        $gen_bit_sus1  = /:\s{0,20}eval}/ nocase wide ascii
-        $gen_bit_sus2  = /\.replace\(\/\w\/g/ nocase wide ascii
-        $gen_bit_sus6  = "self.delete"
-        $gen_bit_sus9  = "\"cmd /c" nocase
-        $gen_bit_sus10 = "\"cmd\"" nocase
-        $gen_bit_sus11 = "\"cmd.exe" nocase
-        $gen_bit_sus12 = "%comspec%" wide ascii
-        $gen_bit_sus13 = "%COMSPEC%" wide ascii
-        //TODO:$gen_bit_sus12 = ".UserName" nocase
-        $gen_bit_sus18 = "Hklm.GetValueNames();" nocase
-        // bonus string for proxylogon exploiting webshells
-        $gen_bit_sus19 = "http://schemas.microsoft.com/exchange/" wide ascii
-        $gen_bit_sus21 = "\"upload\"" wide ascii
-        $gen_bit_sus22 = "\"Upload\"" wide ascii
-        $gen_bit_sus23 = "UPLOAD" fullword wide ascii
-        $gen_bit_sus24 = "fileupload" wide ascii
-        $gen_bit_sus25 = "file_upload" wide ascii
-        $gen_bit_sus27 = "zuncomp" wide ascii
-        $gen_bit_sus28 = "ase6" wide ascii
-        // own base64 or base32 func
-        $gen_bit_sus29 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789" fullword wide ascii
-        $gen_bit_sus29b = "abcdefghijklmnopqrstuvwxyz234567" fullword wide ascii
-        $gen_bit_sus30 = "serv-u" wide ascii
-        $gen_bit_sus31 = "Serv-u" wide ascii
-        $gen_bit_sus32 = "Army" fullword wide ascii
-        // single letter paramweter
-        $gen_bit_sus33 = /\$_(GET|POST|REQUEST)\["\w"\]/ fullword wide ascii
-        $gen_bit_sus34 = "Content-Transfer-Encoding: Binary" wide ascii
-        $gen_bit_sus35 = "crack" fullword wide ascii
+      $gen_bit_sus44 = "<pre>" wide ascii
+      $gen_bit_sus45 = "<PRE>" wide ascii
+      $gen_bit_sus46 = "shell_" wide ascii
+      //fp: $gen_bit_sus47 = "Shell" fullword wide ascii
+      $gen_bit_sus50 = "bypass" wide ascii
+      $gen_bit_sus52 = " ^ $" wide ascii
+      $gen_bit_sus53 = ".ssh/authorized_keys" wide ascii
+      $gen_bit_sus55 = /\w'\.'\w/ wide ascii
+      $gen_bit_sus56 = /\w\"\.\"\w/ wide ascii
+      $gen_bit_sus57 = "dumper" wide ascii
+      $gen_bit_sus59 = "'cmd'" wide ascii
+      $gen_bit_sus60 = "\"execute\"" wide ascii
+      $gen_bit_sus61 = "/bin/sh" wide ascii
+      $gen_bit_sus62 = "Cyber" wide ascii
+      $gen_bit_sus63 = "portscan" fullword wide ascii
+      $gen_bit_sus65 = "whoami" fullword wide ascii
+      $gen_bit_sus67 = "$password='" fullword wide ascii
+      $gen_bit_sus68 = "$password=\"" fullword wide ascii
+      $gen_bit_sus69 = "$cmd" fullword wide ascii
+      $gen_bit_sus70 = "\"?>\"." fullword wide ascii
+      $gen_bit_sus71 = "Hacking" fullword wide ascii
+      $gen_bit_sus72 = "hacking" fullword wide ascii
+      $gen_bit_sus73 = ".htpasswd" wide ascii
+      $gen_bit_sus74 = /\btouch\(\$[^,]{1,30},/ wide ascii
+      $gen_bit_sus99 = "$password = " wide ascii
+      $gen_bit_sus100 = "();$" wide ascii
 
-        $gen_bit_sus44 = "<pre>" wide ascii
-        $gen_bit_sus45 = "<PRE>" wide ascii
-        $gen_bit_sus46 = "shell_" wide ascii
-        //fp: $gen_bit_sus47 = "Shell" fullword wide ascii
-        $gen_bit_sus50 = "bypass" wide ascii
-        $gen_bit_sus52 = " ^ $" wide ascii
-        $gen_bit_sus53 = ".ssh/authorized_keys" wide ascii
-        $gen_bit_sus55 = /\w'\.'\w/ wide ascii
-        $gen_bit_sus56 = /\w\"\.\"\w/ wide ascii
-        $gen_bit_sus57 = "dumper" wide ascii
-        $gen_bit_sus59 = "'cmd'" wide ascii
-        $gen_bit_sus60 = "\"execute\"" wide ascii
-        $gen_bit_sus61 = "/bin/sh" wide ascii
-        $gen_bit_sus62 = "Cyber" wide ascii
-        $gen_bit_sus63 = "portscan" fullword wide ascii
-        $gen_bit_sus65 = "whoami" fullword wide ascii
-        $gen_bit_sus67 = "$password='" fullword wide ascii
-        $gen_bit_sus68 = "$password=\"" fullword wide ascii
-        $gen_bit_sus69 = "$cmd" fullword wide ascii
-        $gen_bit_sus70 = "\"?>\"." fullword wide ascii
-        $gen_bit_sus71 = "Hacking" fullword wide ascii
-        $gen_bit_sus72 = "hacking" fullword wide ascii
-        $gen_bit_sus73 = ".htpasswd" wide ascii
-        $gen_bit_sus74 = /\btouch\(\$[^,]{1,30},/ wide ascii
-        $gen_bit_sus99 = "$password = " wide ascii
-        $gen_bit_sus100 = "();$" wide ascii
+      // very suspicious strings, one is enough
+      $gen_much_sus7 = "Web Shell" nocase
+      $gen_much_sus8 = "WebShell" nocase
+      $gen_much_sus3 = "hidded shell"
+      $gen_much_sus4 = "WScript.Shell.1" nocase
+      $gen_much_sus5 = "AspExec"
+      $gen_much_sus14 = "\\pcAnywhere\\" nocase
+      $gen_much_sus15 = "antivirus" nocase
+      $gen_much_sus16 = "McAfee" nocase
+      $gen_much_sus17 = "nishang"
+      $gen_much_sus18 = "\"unsafe" fullword wide ascii
+      $gen_much_sus19 = "'unsafe" fullword wide ascii
+      $gen_much_sus24 = "exploit" fullword wide ascii
+      $gen_much_sus25 = "Exploit" fullword wide ascii
+      $gen_much_sus26 = "TVqQAAMAAA" wide ascii
+      $gen_much_sus30 = "Hacker" wide ascii
+      $gen_much_sus31 = "HACKED" fullword wide ascii
+      $gen_much_sus32 = "hacked" fullword wide ascii
+      $gen_much_sus33 = "hacker" wide ascii
+      $gen_much_sus34 = "grayhat" nocase wide ascii
+      $gen_much_sus35 = "Microsoft FrontPage" wide ascii
+      $gen_much_sus36 = "Rootkit" wide ascii
+      $gen_much_sus37 = "rootkit" wide ascii
+      $gen_much_sus38 = "/*-/*-*/" wide ascii
+      $gen_much_sus39 = "u\"+\"n\"+\"s" wide ascii
+      $gen_much_sus40 = "\"e\"+\"v" wide ascii
+      $gen_much_sus41 = "a\"+\"l\"" wide ascii
+      $gen_much_sus42 = "\"+\"(\"+\"" wide ascii
+      $gen_much_sus43 = "q\"+\"u\"" wide ascii
+      $gen_much_sus44 = "\"u\"+\"e" wide ascii
+      $gen_much_sus45 = "/*//*/" wide ascii
+      $gen_much_sus46 = "(\"/*/\"" wide ascii
+      $gen_much_sus47 = "eval(eval(" wide ascii
+      // self remove
+      $gen_much_sus48 = "unlink(__FILE__)" wide ascii
+      $gen_much_sus49 = "Shell.Users" wide ascii
+      $gen_much_sus50 = "PasswordType=Regular" wide ascii
+      $gen_much_sus51 = "-Expire=0" wide ascii
+      $gen_much_sus60 = "_=$$_" wide ascii
+      $gen_much_sus61 = "_=$$_" wide ascii
+      $gen_much_sus62 = "++;$" wide ascii
+      $gen_much_sus63 = "++; $" wide ascii
+      $gen_much_sus64 = "_.=$_" wide ascii
+      $gen_much_sus70 = "-perm -04000" wide ascii
+      $gen_much_sus71 = "-perm -02000" wide ascii
+      $gen_much_sus72 = "grep -li password" wide ascii
+      $gen_much_sus73 = "-name config.inc.php" wide ascii
+      // touch without parameters sets the time to now, not malicious and gives fp
+      $gen_much_sus75 = "password crack" wide ascii
+      $gen_much_sus76 = "mysqlDll.dll" wide ascii
+      $gen_much_sus77 = "net user" wide ascii
+      $gen_much_sus80 = "fopen(\".htaccess\",\"w" wide ascii
+      $gen_much_sus81 = /strrev\(['"]/ wide ascii
+      $gen_much_sus82 = "PHPShell" fullword wide ascii
+      $gen_much_sus821 = "PHP Shell" fullword wide ascii
+      $gen_much_sus83 = "phpshell" fullword wide ascii
+      $gen_much_sus84 = "PHPshell" fullword wide ascii
+      $gen_much_sus87 = "deface" wide ascii
+      $gen_much_sus88 = "Deface" wide ascii
+      $gen_much_sus89 = "backdoor" wide ascii
+      $gen_much_sus90 = "r00t" fullword wide ascii
+      $gen_much_sus91 = "xp_cmdshell" fullword wide ascii
+      $gen_much_sus92 = "DEFACE" fullword wide ascii
+      $gen_much_sus93 = "Bypass" fullword wide ascii
+      $gen_much_sus94 = /eval\s{2,20}\(/ nocase wide ascii
+      $gen_much_sus100 = "rot13" wide ascii
+      $gen_much_sus101 = "ini_set('error_log'" wide ascii
+      $gen_much_sus102 = "base64_decode(base64_decode(" wide ascii
+      $gen_much_sus103 = "=$_COOKIE;" wide ascii
+      // {1}.$ .. |{9}.$
+      $gen_much_sus104 = { C0 A6 7B 3? 7D 2E 24 }
+      $gen_much_sus105 = "$GLOBALS[\"__" wide ascii
+      // those calculations don't make really sense :)
+      $gen_much_sus106 = ")-0)" wide ascii
+      $gen_much_sus107 = "-0)+" wide ascii
+      $gen_much_sus108 = "+0)+" wide ascii
+      $gen_much_sus109 = "+(0/" wide ascii
+      $gen_much_sus110 = "+(0+" wide ascii
+      $gen_much_sus111 = "extract($_REQUEST)" wide ascii
+      $gen_much_sus112 = "<?php\t\t\t\t\t\t\t\t\t\t\t" wide ascii
+      $gen_much_sus113 = "\t\t\t\t\t\t\t\t\t\t\textract" wide ascii
+      $gen_much_sus114 = "\" .\"" wide ascii
+      $gen_much_sus115 = "end($_POST" wide ascii
 
-        // very suspicious strings, one is enough
-        $gen_much_sus7  = "Web Shell" nocase
-        $gen_much_sus8  = "WebShell" nocase
-        $gen_much_sus3  = "hidded shell"
-        $gen_much_sus4  = "WScript.Shell.1" nocase
-        $gen_much_sus5  = "AspExec"
-        $gen_much_sus14 = "\\pcAnywhere\\" nocase
-        $gen_much_sus15 = "antivirus" nocase
-        $gen_much_sus16 = "McAfee" nocase
-        $gen_much_sus17 = "nishang"
-        $gen_much_sus18 = "\"unsafe" fullword wide ascii
-        $gen_much_sus19 = "'unsafe" fullword wide ascii
-        $gen_much_sus24 = "exploit" fullword wide ascii
-        $gen_much_sus25 = "Exploit" fullword wide ascii
-        $gen_much_sus26 = "TVqQAAMAAA" wide ascii
-        $gen_much_sus30 = "Hacker" wide ascii
-        $gen_much_sus31 = "HACKED" fullword wide ascii
-        $gen_much_sus32 = "hacked" fullword wide ascii
-        $gen_much_sus33 = "hacker" wide ascii
-        $gen_much_sus34 = "grayhat" nocase wide ascii
-        $gen_much_sus35 = "Microsoft FrontPage" wide ascii
-        $gen_much_sus36 = "Rootkit" wide ascii
-        $gen_much_sus37 = "rootkit" wide ascii
-        $gen_much_sus38 = "/*-/*-*/" wide ascii
-        $gen_much_sus39 = "u\"+\"n\"+\"s" wide ascii
-        $gen_much_sus40 = "\"e\"+\"v" wide ascii
-        $gen_much_sus41 = "a\"+\"l\"" wide ascii
-        $gen_much_sus42 = "\"+\"(\"+\"" wide ascii
-        $gen_much_sus43 = "q\"+\"u\"" wide ascii
-        $gen_much_sus44 = "\"u\"+\"e" wide ascii
-        $gen_much_sus45 = "/*//*/" wide ascii
-        $gen_much_sus46 = "(\"/*/\"" wide ascii
-        $gen_much_sus47 = "eval(eval(" wide ascii
-        // self remove
-        $gen_much_sus48 = "unlink(__FILE__)" wide ascii
-        $gen_much_sus49 = "Shell.Users" wide ascii
-        $gen_much_sus50 = "PasswordType=Regular" wide ascii
-        $gen_much_sus51 = "-Expire=0" wide ascii
-        $gen_much_sus60 = "_=$$_" wide ascii
-        $gen_much_sus61 = "_=$$_" wide ascii
-        $gen_much_sus62 = "++;$" wide ascii
-        $gen_much_sus63 = "++; $" wide ascii
-        $gen_much_sus64 = "_.=$_" wide ascii
-        $gen_much_sus70 = "-perm -04000" wide ascii
-        $gen_much_sus71 = "-perm -02000" wide ascii
-        $gen_much_sus72 = "grep -li password" wide ascii
-        $gen_much_sus73 = "-name config.inc.php" wide ascii
-        // touch without parameters sets the time to now, not malicious and gives fp
-        $gen_much_sus75 = "password crack" wide ascii
-        $gen_much_sus76 = "mysqlDll.dll" wide ascii
-        $gen_much_sus77 = "net user" wide ascii
-        $gen_much_sus80 = "fopen(\".htaccess\",\"w" wide ascii
-        $gen_much_sus81 = /strrev\(['"]/ wide ascii
-        $gen_much_sus82 = "PHPShell" fullword wide ascii
-        $gen_much_sus821= "PHP Shell" fullword wide ascii
-        $gen_much_sus83 = "phpshell" fullword wide ascii
-        $gen_much_sus84 = "PHPshell" fullword wide ascii
-        $gen_much_sus87 = "deface" wide ascii
-        $gen_much_sus88 = "Deface" wide ascii
-        $gen_much_sus89 = "backdoor" wide ascii
-        $gen_much_sus90 = "r00t" fullword wide ascii
-        $gen_much_sus91 = "xp_cmdshell" fullword wide ascii
-        $gen_much_sus92 = "DEFACE" fullword wide ascii
-        $gen_much_sus93 = "Bypass" fullword wide ascii
-        $gen_much_sus94 = /eval\s{2,20}\(/ nocase wide ascii
-        $gen_much_sus100 = "rot13" wide ascii
-        $gen_much_sus101 = "ini_set('error_log'" wide ascii
-        $gen_much_sus102 = "base64_decode(base64_decode(" wide ascii
-        $gen_much_sus103 = "=$_COOKIE;" wide ascii
-        // {1}.$ .. |{9}.$
-        $gen_much_sus104 = { C0 A6 7B 3? 7D 2E 24 }
-        $gen_much_sus105 = "$GLOBALS[\"__" wide ascii
-        // those calculations don't make really sense :)
-        $gen_much_sus106 = ")-0)" wide ascii
-        $gen_much_sus107 = "-0)+" wide ascii
-        $gen_much_sus108 = "+0)+" wide ascii
-        $gen_much_sus109 = "+(0/" wide ascii
-        $gen_much_sus110 = "+(0+" wide ascii
-        $gen_much_sus111 = "extract($_REQUEST)" wide ascii
-        $gen_much_sus112 = "<?php\t\t\t\t\t\t\t\t\t\t\t" wide ascii
-        $gen_much_sus113 = "\t\t\t\t\t\t\t\t\t\t\textract" wide ascii
-        $gen_much_sus114 = "\" .\"" wide ascii
-        $gen_much_sus115 = "end($_POST" wide ascii
+      $weevely1 = /';\n\$\w\s?=\s?'/ wide ascii
+      $weevely2 = /';\x0d\n\$\w\s?=\s?'/ wide ascii  // same with \r\n
+      $weevely3 = /';\$\w{1,2}='/ wide ascii
+      $weevely4 = "str_replace" fullword wide ascii
 
-        $weevely1 = /';\n\$\w\s?=\s?'/ wide ascii
-        $weevely2 = /';\x0d\n\$\w\s?=\s?'/ wide ascii // same with \r\n
-        $weevely3 = /';\$\w{1,2}='/ wide ascii
-        $weevely4 = "str_replace" fullword wide ascii
+      $gif = "GIF8" ascii
 
-        $gif = { 47 49 46 38 }
+      $fp1 = "# Some examples from obfuscated malware:" ascii
+      $fp2 = "* @package   PHP_CodeSniffer" ascii
+      $fp3 = ".jQuery===" ascii
+      $fp4 = "* @param string $lstat encoded LStat string" ascii
+      $fp5 = "' => array('horde:"
+      $fp6 = "$messages['fileuploaderror'] = '"
 
-        $fp1 = "# Some examples from obfuscated malware:" ascii
-        $fp2 = "* @package   PHP_CodeSniffer" ascii
-        $fp3 = ".jQuery===" ascii
-        $fp4 = "* @param string $lstat encoded LStat string" ascii
-        $fp5 = "' => array('horde:"
-        $fp6 = "$messages['fileuploaderror'] = '"
-    condition:
-        //any of them or
-        not (
-            uint16(0) == 0x5a4d or
-            // <?xml
-            uint32be(0) == 0x3c3f786d  or
-            // <?XML
-            uint32be(0) == 0x3c3f584d  or
-            $dex1 at 0 or
-            $dex2 at 0 or
-            $pack at 0 or
-            // fp on jar with zero compression
-            uint16(0) == 0x4b50 or
-            1 of ($fp*)
-        )
-        and (
-            any of ( $new_php* ) or
-            $php_short at 0
-        )
-        and (
-            any of ( $dynamic* )
-        )
-        and
+      $md = "\n```"  // markdown
+   condition:
+      //any of them or
+      not (
+         uint16(0) == 0x5a4d or
+         // <?xml
+         uint32be(0) == 0x3c3f786d or
+         // <?XML
+         uint32be(0) == 0x3c3f584d or
+         $dex1 at 0 or
+         $dex2 at 0 or
+         $pack at 0 or
+         // fp on jar with zero compression
+         uint16(0) == 0x4b50 or
+         1 of ($fp*)
+      )
+      and not (
+         $md  // exclude markdown
+         and uint16(0) != 0x3F3C  // markdown inside PHP
+      )
+      and (
+         any of ($new_php*) or
+         $php_short at 0
+      )
+      and (
+         any of ($dynamic*)
+      )
+      and
+      (
+         $gif at 0 or
+         (
             (
-            $gif at 0 or
-        (
-            (
-                filesize < 1KB and
-                (
-                    1 of ( $gen_much_sus* )
-                )
+               filesize < 1KB and
+               (
+                  1 of ($gen_much_sus*)
+               )
             ) or (
-                filesize < 2KB and
-                (
-                    ( #weevely1 + #weevely2 + #weevely3 ) > 2 and
-                    #weevely4 > 1
-                )
+               filesize < 2KB and
+               (
+                  (#weevely1 + #weevely2 + #weevely3) > 2 and
+                  #weevely4 > 1
+               )
             ) or (
-                filesize < 4000 and
-                (
-                    1 of ( $gen_much_sus* ) or
-                    2 of ( $gen_bit_sus* )
-                )
+               // cheap fix for FP in https://github.com/Neo23x0/signature-base/issues/309
+               filesize < 4000 and
+               (
+                  1 of ($gen_much_sus*) or
+                  2 of ($gen_bit_sus*)
+               )
             ) or (
-                filesize < 20KB and
-                (
-                    2 of ( $gen_much_sus* ) or
-                    4 of ( $gen_bit_sus* )
-                )
+               filesize < 20KB and
+               (
+                  2 of ($gen_much_sus*) or
+                  4 of ($gen_bit_sus*)
+               )
             ) or (
-                filesize < 50KB and
-                (
-                    3 of ( $gen_much_sus* ) or
-                    5 of ( $gen_bit_sus* )
-                )
+               filesize < 50KB and
+               (
+                  3 of ($gen_much_sus*) or
+                  5 of ($gen_bit_sus*)
+               )
             ) or (
-                filesize < 100KB and
-                (
-                    3 of ( $gen_much_sus* ) or
-                    6 of ( $gen_bit_sus* )
-                )
+               filesize < 100KB and
+               (
+                  3 of ($gen_much_sus*) or
+                  6 of ($gen_bit_sus*)
+               )
             ) or (
-                filesize < 160KB and
-                (
-                    3 of ( $gen_much_sus* ) or
-                    7 of ( $gen_bit_sus* ) or
-                    (
-                        // php files which use strings in the full ascii8 spectrum have a much hioher deviation than normal php-code
-                        // e.g. 4057005718bb18b51b02d8b807265f8df821157ac47f78ace77f21b21fc77232
-                        math.deviation(500, filesize-500, 89.0) > 70
-                        // uncomment and include an "and" above for debugging, also import on top of file. needs yara 4.2.0
-                        //console.log("high deviation") and
-                        //console.log(math.deviation(500, filesize-500, 89.0))
-                    )
-                    // TODO: requires yara 4.2.0 so wait a bit until that's more common
-                    //or
-                    //(
-                        // big file and just one line = minified
-                        //filesize > 10KB and
-                        //math.count(0x0A) < 2
-                    //)
-                )
+               filesize < 160KB and
+               (
+                  3 of ($gen_much_sus*) or
+                  7 of ($gen_bit_sus*) or
+                  (
+                     // php files which use strings in the full ascii8 spectrum have a much hioher deviation than normal php-code
+                     // e.g. 4057005718bb18b51b02d8b807265f8df821157ac47f78ace77f21b21fc77232
+                     math.deviation(500, filesize - 500, 89.0) > 70
+                     // uncomment and include an "and" above for debugging, also import on top of file. needs yara 4.2.0
+                     //console.log("high deviation") and
+                     //console.log(math.deviation(500, filesize-500, 89.0))
+                  )
+                  // TODO: requires yara 4.2.0 so wait a bit until that's more common
+                  //or
+                  //(
+                  // big file and just one line = minified
+                  //filesize > 10KB and
+                  //math.count(0x0A) < 2
+                  //)
+               )
             ) or (
-                filesize < 500KB and
-                (
-                    4 of ( $gen_much_sus* ) or
-                    8 of ( $gen_bit_sus* ) or
-                    #gen_much_sus104 > 4
+               filesize < 500KB and
+               (
+                  4 of ($gen_much_sus*) or
+                  8 of ($gen_bit_sus*) or
+                  #gen_much_sus104 > 4
 
-                )
+               )
             )
-        ) or (
+         ) or (
             // file shouldn't be too small to have big enough data for math.entropy
             filesize > 2KB and filesize < 1MB and
             (
-                (
-                    // base64 :
-                    // ignore first and last 500bytes because they usually contain code for decoding and executing
-                    math.entropy(500, filesize-500) >= 5.7 and
-                    // encoded text has a higher mean than text or code because it's missing the spaces and special chars with the low numbers
-                    math.mean(500, filesize-500) > 80 and
-                    // deviation of base64 is ~20 according to CyberChef_v9.21.0.html#recipe=Generate_Lorem_Ipsum(3,'Paragraphs')To_Base64('A-Za-z0-9%2B/%3D')To_Charcode('Space',10)Standard_Deviation('Space')
-                    // lets take a bit more because it might not be pure base64 also include some xor, shift, replacement, ...
-                    // 89 is the mean of the base64 chars
-                    math.deviation(500, filesize-500, 89.0) < 23
-                ) or (
-                    // gzinflated binary sometimes used in php webshells
-                    // ignore first and last 500bytes because they usually contain code for decoding and executing
-                    math.entropy(500, filesize-500) >= 7.7 and
-                    // encoded text has a higher mean than text or code because it's missing the spaces and special chars with the low numbers
-                    math.mean(500, filesize-500) > 120 and
-                    math.mean(500, filesize-500) < 136 and
-                    // deviation of base64 is ~20 according to CyberChef_v9.21.0.html#recipe=Generate_Lorem_Ipsum(3,'Paragraphs')To_Base64('A-Za-z0-9%2B/%3D')To_Charcode('Space',10)Standard_Deviation('Space')
-                    // lets take a bit more because it might not be pure base64 also include some xor, shift, replacement, ...
-                    // 89 is the mean of the base64 chars
-                    math.deviation(500, filesize-500, 89.0) > 65
-                )
+               (
+                  // base64 :
+                  // ignore first and last 500bytes because they usually contain code for decoding and executing
+                  math.entropy(500, filesize - 500) >= 5.7 and
+                  // encoded text has a higher mean than text or code because it's missing the spaces and special chars with the low numbers
+                  math.mean(500, filesize - 500) > 80 and
+                  // deviation of base64 is ~20 according to CyberChef_v9.21.0.html#recipe=Generate_Lorem_Ipsum(3,'Paragraphs')To_Base64('A-Za-z0-9%2B/%3D')To_Charcode('Space',10)Standard_Deviation('Space')
+                  // lets take a bit more because it might not be pure base64 also include some xor, shift, replacement, ...
+                  // 89 is the mean of the base64 chars
+                  math.deviation(500, filesize - 500, 89.0) < 23
+               ) or (
+                  // gzinflated binary sometimes used in php webshells
+                  // ignore first and last 500bytes because they usually contain code for decoding and executing
+                  math.entropy(500, filesize - 500) >= 7.7 and
+                  // encoded text has a higher mean than text or code because it's missing the spaces and special chars with the low numbers
+                  math.mean(500, filesize - 500) > 120 and
+                  math.mean(500, filesize - 500) < 136 and
+                  // deviation of base64 is ~20 according to CyberChef_v9.21.0.html#recipe=Generate_Lorem_Ipsum(3,'Paragraphs')To_Base64('A-Za-z0-9%2B/%3D')To_Charcode('Space',10)Standard_Deviation('Space')
+                  // lets take a bit more because it might not be pure base64 also include some xor, shift, replacement, ...
+                  // 89 is the mean of the base64 chars
+                  math.deviation(500, filesize - 500, 89.0) > 65
+               )
             )
-        )
-        )
+         )
+      )
 }
 
 rule WEBSHELL_PHP_Encoded_Big
@@ -5103,7 +5108,7 @@ rule WEBSHELL_ASP_Runtime_Compile : FILE {
         author = "Arnim Rupp (https://github.com/ruppde)"
         reference = "https://github.com/antonioCoco/SharPyShell"
         date = "2021/01/11"
-        modified = "2023-04-05"
+        modified = "2026-12-27"
         score = 75
         hash = "e826c4139282818d38dcccd35c7ae6857b1d1d01"
         hash = "e20e078d9fcbb209e3733a06ad21847c5c5f0e52"
@@ -5116,7 +5121,7 @@ rule WEBSHELL_ASP_Runtime_Compile : FILE {
         hash = "8ce4eaf111c66c2e6c08a271d849204832713f8b66aceb5dadc293b818ccca9e"
         id = "5da9318d-f542-5603-a111-5b240f566d47"
     strings:
-        $payload_reflection1 = "System" fullword nocase wide ascii
+        $payload_reflection1 = "System." ascii nocase wide
         $payload_reflection2 = "Reflection" fullword nocase wide ascii
         $payload_reflection3 = "Assembly" fullword nocase wide ascii
         $payload_load_reflection1 = /[."']Load\b/ nocase wide ascii
@@ -5205,19 +5210,18 @@ rule EXT_WEBSHELL_ASP_SQL
         reference = "Internal Research"
         score = 75
         date = "2021/03/14"
-        modified = "2023-07-05"
+        modified = "2026-12-26"
         hash = "216c1dd950e0718e35bc4834c5abdc2229de3612"
         hash = "ffe44e9985d381261a6e80f55770833e4b78424b"
         hash = "3d7cd32d53abc7f39faed133e0a8f95a09932b64"
         hash = "f19cc178f1cfad8601f5eea2352cdbd2d6f94e7e"
         hash = "cafc4ede15270ab3f53f007c66e82627a39f4d0f"
-
         id = "e534dcb9-40ab-544f-ae55-89fb21c422e9"
     strings:
         $sql1 = "SqlConnection" fullword wide ascii
         $sql2 = "SQLConnection" fullword wide ascii
-        $sql3 = "System" fullword wide ascii
-        $sql4 = "Data" fullword wide ascii
+        $sql3 = "System." ascii wide
+        $sql4 = ".Data." ascii wide
         $sql5 = "SqlClient" fullword wide ascii
         $sql6 = "SQLClient" fullword wide ascii
         $sql7 = "Open" fullword wide ascii

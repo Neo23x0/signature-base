@@ -333,12 +333,13 @@ rule SUSP_SFX_cmd {
       author = "Florian Roth (Nextron Systems)"
       reference = "Internal Research"
       date = "2018-09-27"
+      modified = "2026-12-27"
       hash1 = "965129e5d0c439df97624347534bc24168935e7a71b9ff950c86faae3baec403"
       id = "87e75fe6-c2d7-5cb4-9432-7c37dbfe94b8"
    strings:
-      $s1 = /RunProgram=\"hidcon:[a-zA-Z0-9]{1,16}.cmd/ fullword ascii
+      $s1 = /RunProgram="hidcon:[0-9a-zA-Z_-]{1,20}\.(cmd|vbs|ps1|bat)"/ ascii
    condition:
-      uint16(0) == 0x5a4d and filesize < 2000KB and 1 of them
+      uint16(0) == 0x5a4d and filesize < 6144000 and 1 of them
 }
 
 rule SUSP_XMRIG_Reference {

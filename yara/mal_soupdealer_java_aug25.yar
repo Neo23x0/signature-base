@@ -3,13 +3,13 @@ rule SUSP_Scheduled_Task_Java_JAR_Aug25 {
       description = "Detects scheduled tasks that execute Java JAR files, which is suspicious but not necessarily malicious"
       author = "Florian Roth"
       date = "2025-08-07"
+      modified = "2026-12-26"
       score = 60
       reference = "Internal Research"
       hash = "7c5999082d9c5f3dd342ca05191311ddd1e24ba7675d1e9763fb4d962be3a933"
       id = "b06df47a-529f-54d0-86ce-6739d45b4837"
    strings:
-      $a0 = "<Task version=" wide
-      $a1 = "xmlns=\"http://schemas.microsoft.com/windows/" wide
+      $a1 = "xmlns=\"http://schemas.microsoft.com/windows/2004/02/mit/task\"" wide
 
       $sa1 = "java.exe</Command>" wide
       $sa2 = "javaw.exe</Command>" wide
@@ -18,7 +18,7 @@ rule SUSP_Scheduled_Task_Java_JAR_Aug25 {
    condition:
       uint16(0) == 0xfeff
       and filesize < 500KB
-      and all of ($a*)
+      and $a1
       and 1 of ($sa*)
       and 1 of ($sb*)
 }

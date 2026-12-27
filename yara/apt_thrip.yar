@@ -216,6 +216,7 @@ rule APT_Thrip_Sample_Jun18_12 {
       author = "Florian Roth (Nextron Systems)"
       reference = "https://www.symantec.com/blogs/threat-intelligence/thrip-hits-satellite-telecoms-defense-targets "
       date = "2018-06-21"
+      modified = "2026-12-26"
       hash1 = "33c01d3266fe6a70e8785efaf10208f869ae58a17fd9cdb2c6995324c9a01062"
       id = "b24b8042-b6a3-5af8-9fcf-6d042bdb9524"
    strings:
@@ -224,7 +225,7 @@ rule APT_Thrip_Sample_Jun18_12 {
       $s3 = "\\CryptBase.dll" ascii
       $s4 = "gupdate.exe" fullword ascii
       $s5 = "wusa.exe" fullword ascii
-      $s6 = " %s %s /quiet /extract:%s\\%s\\" ascii
+      $s6 = "/c %s %s /quiet /extract:%s\\%s\\" ascii
       $s7 = "%s%s.dll.cab" fullword ascii
       $s8 = "/c %s\\%s\\%s%s %s" fullword ascii
       $s9 = "ReleaseEvildll" fullword ascii

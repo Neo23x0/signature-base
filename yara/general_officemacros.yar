@@ -5,6 +5,7 @@ rule Office_AutoOpen_Macro {
 		license = "Detection Rule License 1.1 https://github.com/Neo23x0/signature-base/blob/master/LICENSE"
 		author = "Florian Roth (Nextron Systems)"
 		date = "2015-05-28"
+    modified = "2026-12-27"
 		score = 40
 		hash1 = "4d00695d5011427efc33c9722c61ced2"
 		hash2 = "63f6b20cb39630b13c14823874bd3743"
@@ -15,14 +16,19 @@ rule Office_AutoOpen_Macro {
 		hash7 = "25285b8fe2c41bd54079c92c1b761381"
 		id = "9774d96c-4d15-5a54-8fe2-e06372d9c4ec"
 	strings:
-		$s1 = "AutoOpen" ascii fullword
-		$s2 = "Macros" wide fullword
-	condition:
-		(
-			uint32be(0) == 0xd0cf11e0 or 	// DOC, PPT, XLS
-			uint32be(0) == 0x504b0304		// DOCX, PPTX, XLSX (PKZIP)
-		)
-		and all of ($s*) and filesize < 300000
+      $s1 = "AutoOpen" ascii fullword
+      $s2 = "Workbook_Open" ascii fullword
+      $s3 = "Auto_Open" ascii fullword
+
+      $x1 = "Macros" wide fullword
+
+      $fp1 = "Makro erstellt am" ascii
+   condition:
+      uint32be(0) == 0xd0cf11e0
+      and filesize < 300KB
+      and 1 of ($s*)
+      and $x1
+      and not 1 of ($fp*)
 }
 
 rule Office_as_MHTML {

@@ -4,7 +4,7 @@ rule SUSP_PS1_Msdt_Execution_May22 {
       description = "Detects suspicious calls of msdt.exe as seen in CVE-2022-30190 / Follina exploitation"
       author = "Nasreddine Bencherchali, Christian Burkard"
       date = "2022-05-31"
-      modified = "2025-03-21"
+      modified = "2026-12-27"
       reference = "https://doublepulsar.com/follina-a-microsoft-office-code-execution-vulnerability-1a47fce5629e"
       score = 65
       id = "a1863582-87a2-5d07-a549-ef4a31bf0ed2"
@@ -26,6 +26,13 @@ rule SUSP_PS1_Msdt_Execution_May22 {
       $fp2 = "FilesFullTrust" wide
       $fp3 = "Cisco Spark" ascii wide
       $fp4 = "author: " ascii
+      $fp13 = "category: process_creation" ascii
+      $fp5 = "Atomic Red Teaming:" ascii
+      $fp6 = "ID=\"IT_LaunchMethod\"><Value>CompatTab</Value></Interaction><Interaction ID=\"IT_BrowseForFile\"><Value>{0}" wide
+      $fp8 = "Longbow Converter - Setup runnin" ascii wide
+      $fp7 = "P0c Patch / Fix 0day CVE-2022-30190 follina" ascii
+      $fp11 = "author = " ascii
+      $fp12 = "Mitre:" ascii
    condition:
       filesize < 10MB
       and $a
@@ -34,6 +41,7 @@ rule SUSP_PS1_Msdt_Execution_May22 {
       and not 1 of ($fp*)
       // not JSON
       and not uint8(0) == 0x7B
+      and not uint32be(0) == 0x7f454c46
 }
 
 rule SUSP_Doc_WordXMLRels_May22 {

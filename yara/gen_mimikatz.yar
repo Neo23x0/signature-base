@@ -94,10 +94,12 @@ rule power_pe_injection
       description      = "PowerShell with PE Reflective Injection"
       author         = "Benjamin DELPY (gentilkiwi)"
       id = "a71fe9f2-9c2a-5650-a5c7-116b76f10db6"
+      date = "2014-10-01"
+      modified = "2026-12-26"
    strings:
-      $str_loadlib   = "0x53, 0x48, 0x89, 0xe3, 0x48, 0x83, 0xec, 0x20, 0x66, 0x83, 0xe4, 0xc0, 0x48, 0xb9"
+      $x1 = "= @(0x53, 0x48, 0x89, 0xe3, 0x48, 0x83, 0xec, 0x20, 0x66, 0x83, 0xe4, 0xc0, 0x48, 0xb9" ascii wide
    condition:
-      $str_loadlib
+      $x1
 }
 
 rule Mimikatz_Logfile
@@ -108,14 +110,16 @@ rule Mimikatz_Logfile
       author = "Florian Roth (Nextron Systems)"
       score = 80
       date = "2015/03/31"
+      modified = "2026-12-27"
       id = "921d85fc-fb4d-57ed-b4ac-203d5c6f1e8e"
    strings:
       $s1 = "SID               :" ascii fullword
       $s2 = "* NTLM     :" ascii fullword
       $s3 = "Authentication Id :" ascii fullword
       $s4 = "wdigest :" ascii fullword
+      $s5 = " : (null)"
    condition:
-      all of them
+      not uint16(0) == 0x5a4d and filesize < 2MB and all of them
 }
 
 rule Mimikatz_Strings {

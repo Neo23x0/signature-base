@@ -12,6 +12,7 @@ rule Emissary_APT_Malware_1 {
 		author = "Florian Roth (Nextron Systems)"
 		reference = "http://goo.gl/V0epcf"
 		date = "2016-01-02"
+    modified = "2026-12-26"
 		score = 75
 		hash1 = "9420017390c598ee535c24f7bcbd39f40eca699d6c94dc35bcf59ddf918c59ab"
 		hash2 = "70561f58c9e5868f44169854bcc906001947d98d15e9b4d2fbabd1262d938629"
@@ -28,16 +29,12 @@ rule Emissary_APT_Malware_1 {
 		hash13 = "fbcb401cf06326ab4bb53fb9f01f1ca647f16f926811ea66984f1a1b8cf2f7bb"
 		id = "ae6ff471-9255-52a3-89d2-452eb2556184"
 	strings:
-		$s1 = "cmd.exe /c %s > %s" fullword ascii
 		$s2 = "execute cmd timeout." fullword ascii
 		$s3 = "rundll32.exe \"%s\",Setting" fullword ascii
-		$s4 = "DownloadFile - exception:%s." fullword ascii
-		$s5 = "CDllApp::InitInstance() - Evnet create successful." fullword ascii
+		$s5 = "CDllApp::InitInstance() - Evnet " fullword ascii
 		$s6 = "UploadFile - EncryptBuffer Error" fullword ascii
-		$s7 = "WinDLL.dll" fullword wide
 		$s8 = "DownloadFile - exception:%s,code:0x%08x." fullword ascii
 		$s9 = "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 5.1)" fullword ascii
-		$s10 = "CDllApp::InitInstance() - Evnet already exists." fullword ascii
 	condition:
-		uint16(0) == 0x5a4d and filesize < 250KB and 3 of them
+		uint16(0) == 0x5a4d and filesize < 250KB and 4 of them
 }

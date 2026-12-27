@@ -350,6 +350,7 @@ rule Equation_Kaspersky_SuspiciousString {
 		author = "Florian Roth (Nextron Systems)"
 		reference = "http://goo.gl/ivt8EW"
 		date = "2015/02/17"
+    modified = "2026-12-26"
 		score = 60
 		id = "a5f203a7-0c50-5658-89f4-44533ed4eef0"
 	strings:
@@ -357,7 +358,7 @@ rule Equation_Kaspersky_SuspiciousString {
 		$s2 = "Performing UR-specific post-install..."
 		$s3 = "Timeout waiting for the \"canInstallNow\" event from the implant-specific EXE!"
 		$s4 = "STRAITSHOOTER30.exe"
-		$s5 = "standalonegrok_2.1.1.1"
+		$s5 = "co\\standalonegrok_2.1.1.1"
 		$s6 = "c:\\users\\rmgree5\\"
 	condition:
 		uint16(0) == 0x5a4d and filesize < 500000 and all of ($s*)

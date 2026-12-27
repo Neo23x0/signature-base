@@ -14,7 +14,7 @@ rule Mirai_Botnet_Malware {
 		author = "Florian Roth (Nextron Systems)"
 		reference = "Internal Research"
 		date = "2016-10-04"
-      modified = "2023-01-27"
+    modified = "2026-12-26"
 		hash1 = "05c78c3052b390435e53a87e3d31e9fb17f7c76bb4df2814313bca24735ce81c"
 		hash2 = "05c78c3052b390435e53a87e3d31e9fb17f7c76bb4df2814313bca24735ce81c"
 		hash3 = "20683ff7a5fec1237fc09224af40be029b9548c62c693844624089af568c89d4"
@@ -30,9 +30,10 @@ rule Mirai_Botnet_Malware {
 		hash13 = "fb713ccf839362bf0fbe01aedd6796f4d74521b133011b408e42c1fd9ab8246b"
 		id = "a678e9f7-d516-5bdb-962e-b9d39d8a64bb"
 	strings:
-		$x1 = "POST /cdn-cgi/" ascii
+    $x1 = "POST /cdn-cgi/" ascii fullword
 		$x2 = "/dev/misc/watchdog" fullword ascii
 		$x3 = "/dev/watchdog" ascii
+    $x4 = "\\POST /cdn-cgi/" ascii
 		$x5 = ".mdebug.abi32" fullword ascii
 
 		$s1 = "LCOGQGPTGP" fullword ascii

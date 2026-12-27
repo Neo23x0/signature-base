@@ -35,7 +35,7 @@ rule Hacktool_Strings_p0wnedShell : FILE {
       author = "Florian Roth"
       reference = "https://github.com/Cn33liz/p0wnedShell"
       date = "2017-01-14"
-      modified = "2023-02-10"
+      modified = "2026-12-27"
       hash1 = "e1f35310192416cd79e60dba0521fc6eb107f3e65741c344832c46e9b4085e60"
       nodeepdive = 1
       id = "0846039d-1e00-5224-9560-55ab18034d54"
@@ -55,6 +55,9 @@ rule Hacktool_Strings_p0wnedShell : FILE {
       $fp3 = "Attack Information: Invoke-Mimikatz" ascii /* Check Point help files */
       $fp4 = "a30226 || INDICATOR-SHELLCODE Metasploit windows/meterpreter stage transfer attempt" /* snort message ID */
       $fp5 = "use strict"
+      $fp6 = "-- This file is released under the Nmap license; see:" ascii
+      $fp7 = "<html" ascii
+      $fp8 = "<!DOCTYPE html" ascii
    condition:
       filesize < 20MB
       and 1 of ($x*)

@@ -223,17 +223,14 @@ rule ms10048_x86 {
 		author = "Florian Roth (Nextron Systems)"
 		reference = "http://tools.zjqhr.com/"
 		date = "2015-06-13"
+    modified = "2026-12-27"
 		hash = "e57b453966e4827e2effa4e153f2923e7d058702"
 		id = "373f0419-5a7d-5f01-968c-5d3e7b1c0670"
 	strings:
-		$s1 = "[ ] Resolving PsLookupProcessByProcessId" fullword ascii
-		$s2 = "The target is most likely patched." fullword ascii
-		$s3 = "Dojibiron by Ronald Huizer, (c) master@h4cker.us ." fullword ascii
 		$s4 = "[ ] Creating evil window" fullword ascii
-		$s5 = "%sHANDLEF_INDESTROY" fullword ascii
 		$s6 = "[+] Set to %d exploit half succeeded" fullword ascii
 	condition:
-		uint16(0) == 0x5a4d and filesize < 100KB and 4 of them
+		uint16(0) == 0x5a4d and filesize < 100KB and 1 of them
 }
 
 rule Dos_ch {
@@ -697,10 +694,11 @@ rule FreeVersion_debug {
 		author = "Florian Roth (Nextron Systems)"
 		reference = "http://tools.zjqhr.com/"
 		date = "2015-06-13"
+    modified = "2026-12-27"
 		hash = "d11e6c6f675b3be86e37e50184dadf0081506a89"
 		id = "2d69a39a-0da5-56ca-87a5-9116dea6c950"
 	strings:
-		$s0 = "c:\\Documents and Settings\\Administrator\\" ascii
+		$s0 = "\\Documents and Settings\\Administrator\\" ascii
 		$s1 = "Got WMI process Pid: %d" ascii
 		$s2 = "This exploit will execute" ascii
 		$s6 = "Found token %s " ascii
