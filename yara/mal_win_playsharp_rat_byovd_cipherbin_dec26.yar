@@ -17,15 +17,14 @@ rule MAL_Win_PlaySharp_CipherBin_HOLYALMA_Packer_Dec26 {
       score = 80
       id = "8f4b2c1e-7d3a-4e9b-9c12-5a6f8e0d1b2c"
    strings:
-      $key_movabs_rax = { 48 B8 41 4D 4C 41 59 4C 4F 48 }
       $key_raw_le = { 41 4D 4C 41 59 4C 4F 48 }
-      $sec_bootc = ".bootc" ascii fullword
-      $sec_bootp = ".bootp" ascii fullword
-      $sec_sharp = ".sharp" ascii fullword
-      $sec_fptable = ".fptable" ascii fullword
+      $sec_bootc = ".bootc" ascii
+      $sec_bootp = ".bootp" ascii
+      $sec_sharp = ".sharp" ascii
+      $sec_fptable = ".fptable" ascii
    condition:
       uint16(0) == 0x5a4d
-      and ($key_movabs_rax or $key_raw_le)
+      and $key_raw_le
       and 2 of ($sec_*)
 }
 
@@ -39,18 +38,13 @@ rule MAL_Win_PlaySharp_CheatCore_RAT_Wiper_Dec26 {
       score = 85
       id = "3a9d7e54-1c2b-4f88-b5e1-9d0c4a2f7e81"
    strings:
-      $s_mtx = "PlaySharpCore.Mtx" ascii wide
-      $s_dll = "PlaySharpCore.dll" ascii wide
-      $s_env = "PS_NO_AUTOSPREAD" ascii wide
-      $s_ransom_hdr = "PSAES256" ascii wide
-      $s_ransom_ext = ".pslocked" ascii wide
-      $s_beacon = "/api/v1/beacon" ascii wide
-      $s_hdr = "X-PS-Key" ascii wide
-      $s_uefi = "bootmgfw.efi" ascii wide
+      $s1 = "PlaySharp Cheat Core" ascii
+      $s2 = "PS-HWID-SALT-2026-V2" ascii
+      $s3 = "\\PlaySharp\\PlaySharpCore.cfg" ascii
    condition:
       uint16(0) == 0x5a4d
       and filesize < 15MB
-      and 5 of ($s_*)
+      and all of them
 }
 
 rule MAL_Win_PlaySharp_BYOVD_Miy0mi_Mi4ra_Dec26 {
@@ -64,22 +58,15 @@ rule MAL_Win_PlaySharp_BYOVD_Miy0mi_Mi4ra_Dec26 {
       score = 80
       id = "2b7e8f14-9c31-4a5d-8e2f-6a1d9c4b0e31"
    strings:
-      $x1 = "\Device\Miy0mi" wide
-      $x2 = "\DosDevices\Miy0mi" wide
-      $x3 = "\Device\Mi4ra" wide
-      $x4 = "\DosDevices\Mi4ra" wide
-      $x5 = "RivaTesu\OneDrive\Documents\GitHub\My\Driver\x64\Release\Driver.pdb" ascii
-      $imp1 = "MmMapIoSpaceEx" ascii fullword
-      $imp2 = "MmCopyMemory" ascii fullword
-      $imp3 = "MmGetPhysicalMemoryRanges" ascii fullword
-      $imp4 = "RtlFindExportedRoutineByName" ascii fullword
+      $x1 = "\\Device\\Miy0mi" wide
+      $x2 = "\\DosDevices\\Miy0mi" wide
+      $x3 = "\\Device\\Mi4ra" wide
+      $x4 = "\\DosDevices\\Mi4ra" wide
+      $x5 = "RivaTesu\\OneDrive\\Documents\\GitHub\\My\\Driver\\x64\\Release\\Driver.pdb" ascii
    condition:
       uint16(0) == 0x5a4d
       and filesize < 5MB
-      and (
-         1 of ($x*)
-         and 2 of ($imp*)
-      )
+      and 1 of them
 }
 
 rule MAL_Win_PlaySharp_DrvCooler_UEFI_Rootkit_Dec26 {
@@ -98,7 +85,7 @@ rule MAL_Win_PlaySharp_DrvCooler_UEFI_Rootkit_Dec26 {
       $s3 = "RtlDeleteElementGenericTableAvl" ascii fullword
       $s4 = "MmMapIoSpace" ascii fullword
       $s5 = "MmCopyMemory" ascii fullword
-      $w1 = "\Driver\storahci" wide
+      $w1 = "\\Driver\\storahci" wide
    condition:
       uint16(0) == 0x5a4d
       and filesize < 500KB
@@ -106,30 +93,4 @@ rule MAL_Win_PlaySharp_DrvCooler_UEFI_Rootkit_Dec26 {
          ($pdb and 2 of ($s*))
          or (all of ($s*) and $w1)
       )
-}
-
-rule MAL_Win_PlaySharp_DriverPlaySharp_Beta_Dec26 {
-   meta:
-      description = "Detects unsigned PlaySharp Stage-2 companion kernel driver (DriverPlaySharp_Beta.sys / DriverPlaySharp.sys) importing FLTMGR and WFP APIs"
-      author = "ccsimplyspolit"
-      date = "2026-12-27"
-      reference = "https://github.com/magicsword-io/LOLDrivers/issues/544"
-      hash = "e5acc73c4e4a0066ee8076e36c90b2a9018707e1856aa944ab0191632ccdb82b"
-      score = 75
-      id = "6c4a1d92-3f80-4e17-b5a2-8d9e0f2c4a78"
-   strings:
-      $sec = "fothk" ascii
-      $flt_sys = "FLTMGR.SYS" ascii nocase
-      $flt1 = "FltGetFilterFromName" ascii fullword
-      $flt2 = "FltEnumerateInstances" ascii fullword
-      $wfp_sys = "fwpkclnt.sys" ascii nocase
-      $wfp1 = "FwpmEngineOpen0" ascii fullword
-      $wfp2 = "FwpmFilterAdd0" ascii fullword
-      $wfp3 = "FwpmProviderAdd0" ascii fullword
-      $nt1 = "PsInitialSystemProcess" ascii fullword
-      $nt2 = "RtlIpv4StringToAddressExA" ascii fullword
-   condition:
-      uint16(0) == 0x5a4d
-      and filesize < 2MB
-      and all of them
 }
