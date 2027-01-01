@@ -7,6 +7,7 @@ rule gen_Excel_xll_addin_suspicious
         license = "https://creativecommons.org/licenses/by-nc/4.0/"
         author = "@JohnLaTwC"
         date = "2020-10-16"
+        modified = "2026-12-09"
         reference1="https://twitter.com/JohnLaTwC/status/1315287078855352326"
         reference2="https://labs.f-secure.com/archive/add-in-opportunities-for-office-persistence/"
         reference3="https://gist.github.com/ryhanson/227229866af52e2d963cf941af135a52"
@@ -38,8 +39,8 @@ rule gen_Excel_xll_addin_suspicious
         and pe.characteristics & pe.DLL
         and pe.exports("xlAutoOpen")
         and (
-              ((pe.imports("KERNEL32.dll", "LookupPrivilegeValueW") or pe.imports("KERNEL32.dll", "LookupPrivilegeValueA"))
-                and pe.imports("KERNEL32.dll", "AdjustTokenPrivileges")
+              ((pe.imports("ADVAPI32.dll", "LookupPrivilegeValueW") or pe.imports("ADVAPI32.dll", "LookupPrivilegeValueA"))
+                and pe.imports("ADVAPI32.dll", "AdjustTokenPrivileges")
                 and pe.imports("KERNEL32.dll", "OpenProcess")
                 and $debug)
              or (pe.imports("ADVAPI32.dll", "CryptDecrypt")
